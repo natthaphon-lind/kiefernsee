@@ -547,6 +547,9 @@ RITA = [
     ("F", "Frau Schäfer, Sie haben Herrn Brandner gefunden. Erzählen Sie bitte."),
     ("A", "Um 6:42. Ich fahr jeden Morgen die Brötchen aus, mit dem Lastenrad am Ufer lang. Da seh ich die "
           "Chantal im Schilf hängen. Und daneben im Wasser … den Herrn Brandner. Ich hab sofort die 110 angerufen."),
+    ("F", "Kennen Sie die Stelle am Schilf?"),
+    ("A", "Na klar, da fahr ich jeden Tag vorbei. Da hinten riecht's im Sommer immer so komisch nach Benzin. Hab ich dem Chef "
+          "schon hundertmal gesagt. Der meint, das kommt von den Motorbooten am anderen Ufer."),
     ("F", "Ist Ihnen in der Nacht etwas aufgefallen?"),
     ("A", "Ich wohn ja auf Parzelle 3, gleich oberhalb vom Steg. So gegen halb zwei hat's da unten richtig laut PLATSCH "
           "gemacht. Ich hab noch gedacht: Jetzt ist einer reingefallen."),

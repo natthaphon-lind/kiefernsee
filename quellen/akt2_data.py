@@ -134,6 +134,7 @@ TAUCHER_INTRO = ("Die Taucher der Feuerwehr haben am Samstag den Fundort im Schi
                  "Wo das war, weiß Akte Blau.")
 TAUCHER = [
     ("Einsatz", "Samstag, 26.09., 13:00–15:30 Uhr, Feuerwehr Seebrück, Tauchgruppe"),
+    ("Auftrag", "Absuche des Fundorts nach der vermissten roten Ledermappe, dem fehlenden Bootsschlüssel und einem möglichen Tatwerkzeug."),
     ("Suchgebiet", "Schilfgürtel am Nordostufer, Fundort und Umgebung, Wassertiefe 0,4 bis 1,8 m"),
     ("Befund", "Beim Abtasten des Grunds stößt ein Taucher auf Metall. Unter dem dichten Schilf liegen 12 Stahlfässer "
                "à 200 Liter, 30 bis 60 cm tief im Schlamm versunken – von oben nicht zu sehen. Stark verrostet, teils undicht, "
@@ -246,7 +247,7 @@ SOLUTION = [
     ("Frage 2: Alte Ölfässer im Schilf.",
      "Das Gutachten von 1996 (B-6) sagt, dass rund 12 Fässer Altöl im Schilf versenkt wurden. Die Karte (B-7) zeigt die Stelle, "
      "die Taucher haben alle 12 Fässer gefunden (R-10). Eine Sanierung hätte viel Geld gekostet – genau das meinte Brandner mit "
-     "„drückt den Preis“ (B-3). Auf dem Zettel aus Chalet 3 steht es auch: „was Ihr Gutachter nicht weiß“ (R-9)."),
+     "„drückt den Preis“ (B-3). Auf dem Zettel aus Chalet 3 steht es auch: „was Ihr Gutachter nicht weiß“ (R-9). Und Rita hat es schon in Akt 1 gerochen: Am Schilf riecht es nach Benzin (R-4)."),
     ("Frage 3: Marco Lenz hat gelogen.",
      "Er sagt, er lag ab 22 Uhr allein im Bett (R-6). Aber um 23:02 Uhr schreibt er Nova: „Bin da“ (B-9). "
      "Und Böttcher? Er braucht das Geld dringend (B-8) – aber er sagt die Wahrheit: Den Karton seines Vaters hat er nie geöffnet."),
