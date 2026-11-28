@@ -244,79 +244,12 @@ def b6():
 
 
 def b7():
+    import karte1996
     B.flip(); B.akte_tab("blau")
-    y = B.doc_head("B-7  ·  AKTE BLAU", "Anlage 3: Lageplan von 1996", "Von Hand gezeichnet, Ingenieurbüro Hartwig")
+    y = B.doc_head("B-7  ·  AKTE BLAU", "Anlage 3: Lageplan von 1996", "Flurkarten-Auszug mit Handeintragungen, Ingenieurbüro Hartwig")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.KARTE_INTRO, "Serif", 10.2, 14) - 10
-    mw = B.W - B.ML - B.MR - 40; mh = min(y - 80, mw * 0.95)
-    x0, y0 = B.ML, y - mh
-    c.setFillColorRGB(0.95, 0.92, 0.82); c.setStrokeColorRGB(0.5, 0.42, 0.3); c.setLineWidth(1.2)
-    c.rect(x0, y0, mw, mh, fill=1, stroke=1)
-    ink = (0.22, 0.2, 0.35)
-
-    def P(u, v):
-        return x0 + u * mw, y0 + (1 - v) * mh
-    # See (wie im Luftbild: oben rechts)
-    pts = [(0.5, 0.11), (0.62, 0.09), (0.8, 0.1), (1.0, 0.12), (1.0, 0.56), (0.9, 0.6), (0.75, 0.56), (0.6, 0.48), (0.52, 0.38), (0.5, 0.25)]
-    p = c.beginPath(); p.moveTo(*P(*pts[0]))
-    for q in pts[1:]:
-        p.lineTo(*P(*q))
-    p.close()
-    c.setFillColorRGB(0.78, 0.86, 0.9); c.setStrokeColorRGB(*ink); c.setLineWidth(1.1); c.drawPath(p, fill=1, stroke=1)
-    # Wellen
-    c.setStrokeColorRGB(0.45, 0.6, 0.72); c.setLineWidth(0.6)
-    for (u, v) in [(0.72, 0.25), (0.82, 0.4), (0.66, 0.38), (0.9, 0.2)]:
-        a, b = P(u, v); c.bezier(a, b, a + 8, b + 4, a + 16, b - 4, a + 24, b)
-    # Schilf oben (Nordufer) und Nordostecke
-    c.setStrokeColorRGB(0.3, 0.45, 0.25); c.setLineWidth(0.7)
-    random.seed(4)
-    for k in range(70):
-        u = 0.5 + random.random() * 0.5; v = 0.09 + random.random() * 0.05
-        a, b = P(u, v); c.line(a, b, a + random.uniform(-2, 2), b + 7)
-    for k in range(40):
-        u = 0.8 + random.random() * 0.19; v = 0.12 + random.random() * 0.1
-        a, b = P(u, v); c.line(a, b, a + random.uniform(-2, 2), b + 7)
-    c.setFillColorRGB(*ink); c.setFont("SerifI", 9); c.drawString(*P(0.56, 0.16), "Schilf")
-    # Tankstelle + Fasslager (Nordost)
-    tx, ty = P(0.84, 0.045)
-    c.setStrokeColorRGB(*ink); c.setLineWidth(1); c.setFillColorRGB(0.9, 0.85, 0.72)
-    c.rect(tx - 10, ty - 6, 34, 18, fill=1, stroke=1)
-    c.setFillColorRGB(*ink); c.setFont("SerifBI", 9); c.drawRightString(tx - 16, ty, "Bootstankstelle (1990–95)")
-    fx, fy = P(0.89, 0.18)
-    c.setStrokeColorRGB(0.65, 0.1, 0.1); c.setLineWidth(2)
-    c.line(fx - 8, fy - 8, fx + 8, fy + 8); c.line(fx - 8, fy + 8, fx + 8, fy - 8)
-    c.setFillColorRGB(0.65, 0.1, 0.1); c.setFont("SerifBI", 10); c.drawRightString(fx - 14, fy - 4, "Fasslager im Schilf")
-    c.setFont("SerifI", 8); c.drawRightString(fx - 14, fy - 16, "„ca. 12 Fässer – nicht betreten“")
-    c.setFillColorRGB(0.3, 0.45, 0.6); c.setFont("SerifBI", 15); c.drawString(*P(0.68, 0.36), "Kiefernsee")
-    # Bäume (Wald am Westrand)
-    c.setStrokeColorRGB(0.3, 0.45, 0.25); c.setLineWidth(0.7)
-    random.seed(7)
-    for k in range(26):
-        u = random.uniform(0.02, 0.4); v = random.uniform(0.2, 0.36)
-        a, b = P(u, v); c.circle(a, b, 5, fill=0, stroke=1)
-    # Steg (Westufer des Sees)
-    sx, sy = P(0.47, 0.25)
-    c.setStrokeColorRGB(*ink); c.setLineWidth(3); c.line(sx, sy, sx + 0.12 * mw, sy)
-    c.setFillColorRGB(*ink); c.setFont("SerifI", 9); c.drawString(sx + 4, sy + 6, "Steg")
-    # Gaststätte oben links
-    gx, gy = P(0.06, 0.1)
-    c.setLineWidth(1); c.setFillColorRGB(0.9, 0.85, 0.72); c.rect(gx, gy - 20, 70, 28, fill=1, stroke=1)
-    c.setFillColorRGB(*ink); c.setFont("SerifI", 9); c.drawString(gx + 4, gy - 30, "Gaststätte")
-    # Badestrand
-    c.setFont("SerifI", 9); c.drawString(*P(0.58, 0.62), "Strand")
-    # Zeltwiese / Dauercamper links
-    c.setFont("SerifI", 9); c.drawString(*P(0.08, 0.45), "Zeltwiese")
-    c.setFont("SerifI", 9); c.drawString(*P(0.1, 0.62), "(später Dauerparzellen)")
-    # Zufahrt unten links
-    c.setStrokeColorRGB(*ink); c.setLineWidth(0.8); c.setDash(4, 3)
-    a, b = P(0.18, 1.0); a2, b2 = P(0.18, 0.72); c.line(a, b, a2, b2); c.setDash()
-    c.setFont("SerifI", 9); c.drawString(*P(0.2, 0.94), "Zufahrt / Rezeption")
-    # Nordpfeil
-    nx, ny = P(0.06, 0.92)
-    c.setLineWidth(1); c.line(nx, ny - 14, nx, ny + 14)
-    p = c.beginPath(); p.moveTo(nx, ny + 18); p.lineTo(nx - 5, ny + 8); p.lineTo(nx + 5, ny + 8); p.close(); c.drawPath(p, fill=1, stroke=0)
-    c.setFont("SerifB", 10); c.drawCentredString(nx, ny + 22, "N")
-    c.setFont("SerifI", 8); c.drawRightString(x0 + mw - 8, y0 + 8, "Hartwig, März 1996 · nicht maßstäblich")
-    c.setFillGray(0)
+    mw = B.W - B.ML - B.MR - 40; mh = min(y - 70, mw * 1.0)
+    karte1996.draw(c, B.ML, y - mh, mw, mh)
     B.new_page()
 
 

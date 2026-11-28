@@ -177,7 +177,7 @@ GUTACHTEN = [
 ]
 GUTACHTEN_NOTE = "Randnotiz in Bleistift: „Erst mal nicht. Zu teuer. – W. B.“"
 
-KARTE_INTRO = ("Anlage 3 zum Gutachten: Lageplan von 1996, von Hand gezeichnet. Damals sah der Platz noch anders aus – "
+KARTE_INTRO = ("Anlage 3 zum Gutachten: ein Auszug aus der Flurkarte von 1996. Ingenieur Hartwig hat das Fasslager von Hand eingezeichnet. Damals sah der Platz noch anders aus – "
                "die Tankstelle wurde 2001 abgerissen. Beschreibt Akte Rot genau, wo das Fasslager lag. "
                "Akte Rot zeigt die Stelle in der Web-App auf dem heutigen Luftbild (R-10).")
 
