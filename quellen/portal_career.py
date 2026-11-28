@@ -13,6 +13,11 @@ SETUP_HTML = '''<div id="welcomeBack" class="msg ok" hidden></div>
 <fieldset class="anrede"><legend>Wie soll euch die Web-App ansprechen?</legend>
 <label><input type="radio" name="anrede" value="w"> Kommissarin</label>
 <label><input type="radio" name="anrede" value="m"> Kommissar</label></fieldset>
+<div class="phset"><div class="phprev" id="phPrev" aria-hidden="true"></div>
+<div style="display:flex;flex-direction:column;gap:6px;flex:1"><b style="font-size:14px">Foto für euren Ermittlerausweis (freiwillig)</b>
+<label class="btnlike">📷 Selfie machen<input id="phCam" type="file" accept="image/*" capture="user" hidden></label>
+<label class="btnlike ghost">🖼 Foto auswählen<input id="phPick" type="file" accept="image/*" hidden></label>
+<span class="small">Das Foto bleibt nur auf diesem Handy. Es wird nirgends hochgeladen.</span></div></div>
 <details id="dnBox"><summary>Schon einen Ermittlerausweis aus einem anderen Fall? Dienstnummer eingeben</summary>
 <p class="small">Die Dienstnummer steht auf eurem Ausweis und hinten im Buch eures letzten Falls.</p>
 <input id="dnIn" type="text" autocomplete="off" autocapitalize="characters" placeholder="DN-XXXX-XXXX" maxlength="14">
@@ -22,6 +27,9 @@ VIEW_HTML = '''<section id="v-ausweis" class="card alle" hidden>
 <span class="lab"><span class="tag alle">PERSÖNLICH</span> Eure Laufbahn</span><h2>Mein Ermittlerausweis</h2>
 <p>Mit jedem gelösten Fall der Reihe sammelt ihr Sterne und werdet befördert. Die Beförderungen gibt es am Ende des Falls – nach Akt 3.</p>
 <div id="idCard"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btnlike ghost">📷 Neues Selfie<input id="phCam2" type="file" accept="image/*" capture="user" hidden></label>
+<label class="btnlike ghost">🖼 Anderes Foto<input id="phPick2" type="file" accept="image/*" hidden></label>
+<button id="phDel" type="button" class="ghost">Foto entfernen</button></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="idSave" type="button">Ausweis als Bild speichern</button>
 <button id="idCopy" type="button" class="ghost">Dienstnummer kopieren</button></div>
 <div id="idMsg" class="msg" hidden></div>
@@ -50,6 +58,12 @@ details#dnBox{display:flex;flex-direction:column;gap:8px}
 .idc .f div{display:flex;justify-content:space-between;gap:8px}
 .idc .sig{font-style:italic;font-family:Georgia,serif;color:#15233a;font-size:14px}
 .idc .ft{background:#e8dfc6;color:#6b6248;font-size:11px;text-align:center;padding:5px}
+.phset{display:flex;gap:12px;align-items:center}
+.phprev{width:72px;height:96px;border-radius:8px;background:#dfe5ea center/cover no-repeat;border:1px solid #b9c3cc;flex:none;display:flex;align-items:center;justify-content:center;font-size:34px;color:#8a98a5}
+.phprev:not(.has)::before{content:"👤"}
+label.btnlike{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;padding:11px 14px;border-radius:8px;background:var(--ink,#1d2428);color:#fff;cursor:pointer}
+label.btnlike.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+#idCard canvas{width:100%;max-width:520px;height:auto;border-radius:14px;box-shadow:0 6px 22px rgba(0,0,0,.28);display:block}
 .rankchip{text-align:left;font-size:14px;padding:8px 12px;background:#fbf7ec;color:#7a2a22;border:1px solid #c9b98f;border-radius:4px;cursor:pointer;font-weight:600}
 .rankrow{display:flex;justify-content:space-between;padding:5px 8px;border-bottom:1px solid #d8d2c4}
 .rankrow.me{background:#f6e3df;color:#a83228;font-weight:700}
@@ -85,6 +99,20 @@ def js(portal):
     var f=Number((x>>22n)&3n);return {form:f===1?"w":f===2?"m":"",stars:Number((x>>16n)&63n),cases:Number(x&0xFFFFn)}}
   window.__dn={enc:enc,dec:dec};
 
+  // ---------- Foto (nur lokal) ----------
+  var PHKEY="ermittler-foto"+SFX, phImg=null;
+  function phLoad(cb){ var d=null; try{d=localStorage.getItem(PHKEY)}catch(e){}
+    if(!d){ phImg=null; cb&&cb(); return } var im=new Image(); im.onload=function(){ phImg=im; cb&&cb() }; im.onerror=function(){ phImg=null; cb&&cb() }; im.src=d }
+  function phShow(){ var d=null; try{d=localStorage.getItem(PHKEY)}catch(e){} var b=$("phPrev"); if(!b) return;
+    b.style.backgroundImage=d?"url("+d+")":""; b.classList.toggle("has",!!d) }
+  function phTake(file){ if(!file) return; var r=new FileReader(); r.onload=function(){ var im=new Image(); im.onload=function(){
+      var tw=360,th=480,c=document.createElement("canvas"); c.width=tw; c.height=th; var g=c.getContext("2d");
+      var s=Math.max(tw/im.width,th/im.height), w=im.width*s, h=im.height*s; g.drawImage(im,(tw-w)/2,(th-h)/2.6,w,h);
+      try{ localStorage.setItem(PHKEY,c.toDataURL("image/jpeg",0.82)) }catch(e){}
+      phShow(); phLoad(render) }; im.src=r.result }; r.readAsDataURL(file) }
+  ["phCam","phPick","phCam2","phPick2"].forEach(function(id){ var el=$(id); if(el) el.addEventListener("change",function(){ phTake(el.files&&el.files[0]); el.value="" }) });
+  $("phDel").addEventListener("click",function(){ try{localStorage.removeItem(PHKEY)}catch(e){} phShow(); phLoad(render) });
+
   // ---------- Einrichtung ----------
   function fill(){
     var p=load(); if(!p) return;
@@ -106,41 +134,85 @@ def js(portal):
 
   // ---------- Ausweis ----------
   function caseList(c){var o=[];for(var k in CASES){if(c&(1<<+k))o.push(CASES[k])}return o}
+  function issued(p){ if(!p.iss){ var d=new Date(); p.iss=("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear(); save(p) } return p.iss }
+  function drawCard(p){
+    var i=rankIdx(p.stars), cs=caseList(p.cases), W=1012, H=638, c=document.createElement("canvas"); c.width=W; c.height=H; var x=c.getContext("2d");
+    function rr(X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+    rr(0,0,W,H,38); x.save(); x.clip();
+    // Untergrund
+    var g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,"#e9eef0"); g.addColorStop(.45,"#f4efe4"); g.addColorStop(1,"#dde7ea"); x.fillStyle=g; x.fillRect(0,0,W,H);
+    // Guillochen
+    x.lineWidth=.7;
+    for(var k=0;k<46;k++){ x.strokeStyle="rgba(40,90,120,"+(.10+.06*(k%3))+")"; x.beginPath();
+      for(var t=0;t<=Math.PI*2+.01;t+=.02){ var r=250+k*7+18*Math.sin(9*t+k*.35)+10*Math.cos(14*t), px=760+r*Math.cos(t), py=330+r*.62*Math.sin(t); t?x.lineTo(px,py):x.moveTo(px,py) } x.stroke() }
+    for(var k=0;k<26;k++){ x.strokeStyle="rgba(150,90,60,.12)"; x.beginPath();
+      for(var u=0;u<=W;u+=6){ var py=120+k*18+9*Math.sin(u/38+k*.6)+5*Math.sin(u/13); u?x.lineTo(u,py):x.moveTo(u,py) } x.stroke() }
+    // Mikroschrift
+    x.fillStyle="rgba(30,70,100,.16)"; x.font="9px sans-serif";
+    var mt="ERMITTLUNGSFALL · SPIELAUSWEIS · NATTHAPHON LIND · KEIN AMTLICHES DOKUMENT · "; for(var yy=128;yy<H-70;yy+=56){ var s0=""; while(x.measureText(s0).width<W) s0+=mt; x.fillText(s0,(yy*7)%60-60,yy) }
+    // Kopfband
+    var hb=x.createLinearGradient(0,0,W,0); hb.addColorStop(0,"#0f2b46"); hb.addColorStop(1,"#1d4a6e"); x.fillStyle=hb; x.fillRect(0,0,W,104);
+    x.fillStyle="#c9a24a"; x.fillRect(0,104,W,5);
+    // eigenes Wappen: Schild mit Kiefer und Lupe (frei erfunden)
+    x.save(); x.translate(64,52);
+    x.beginPath(); x.moveTo(-30,-36); x.lineTo(30,-36); x.lineTo(30,6); x.quadraticCurveTo(30,30,0,42); x.quadraticCurveTo(-30,30,-30,6); x.closePath();
+    x.fillStyle="#c9a24a"; x.fill(); x.lineWidth=3; x.strokeStyle="#f3e2b0"; x.stroke();
+    x.fillStyle="#123a2a"; x.beginPath(); x.moveTo(-6,-26); x.lineTo(-20,2); x.lineTo(8,2); x.closePath(); x.fill(); x.fillRect(-9,2,6,10);
+    x.strokeStyle="#0f2b46"; x.lineWidth=4; x.beginPath(); x.arc(10,8,11,0,7); x.stroke(); x.beginPath(); x.moveTo(18,16); x.lineTo(26,26); x.lineWidth=5; x.stroke();
+    x.restore();
+    x.fillStyle="#f3ead2"; x.font="600 17px system-ui,sans-serif"; x.fillText("KRIMINALPOLIZEI SEEBRÜCK  ·  FIKTIVE DIENSTSTELLE",112,40);
+    x.fillStyle="#ffffff"; x.font="800 40px system-ui,sans-serif"; x.fillText("ERMITTLERAUSWEIS",112,84);
+    x.fillStyle="#c9a24a"; x.font="600 15px system-ui,sans-serif"; var et="INVESTIGATOR CARD"; x.fillText(et,W-36-x.measureText(et).width,84);
+    // Foto
+    var fx=40,fy=140,fw=250,fh=330;
+    x.save(); rr(fx,fy,fw,fh,14); x.clip(); x.fillStyle="#cfd8de"; x.fillRect(fx,fy,fw,fh);
+    if(phImg){ x.drawImage(phImg,fx,fy,fw,fh) } else { x.fillStyle="#9fb0bd"; x.beginPath(); x.arc(fx+fw/2,fy+125,62,0,7); x.fill(); x.beginPath(); x.ellipse(fx+fw/2,fy+fh+20,115,130,0,Math.PI,0); x.fill() }
+    x.restore(); x.strokeStyle="rgba(15,43,70,.5)"; x.lineWidth=2; rr(fx,fy,fw,fh,14); x.stroke();
+    // Geisterbild
+    if(phImg){ x.save(); x.globalAlpha=.22; x.filter="grayscale(1)"; rr(828,330,120,160,10); x.clip(); x.drawImage(phImg,828,330,120,160); x.restore(); x.filter="none" }
+    // Felder
+    var X0=320;
+    function fld(de,en,val,y,font,col){ x.fillStyle="#4a5c6a"; x.font="600 15px system-ui,sans-serif"; x.fillText(de+" / "+en,X0,y); x.fillStyle=col||"#13212c"; x.font=font||"700 30px system-ui,sans-serif"; x.fillText(val,X0,y+34) }
+    fld("Vorname","Given name",(p.name||"ohne Namen").toUpperCase(),158);
+    fld("Dienstgrad","Rank",title(i,p.form),232,"700 27px system-ui,sans-serif","#8f2a22");
+    x.fillStyle="#4a5c6a"; x.font="600 15px system-ui,sans-serif"; x.fillText("Sterne / Stars",X0,306);
+    var n=Math.min(p.stars,10); for(var k=0;k<10;k++){ x.fillStyle=k<n?"#c9a24a":"rgba(74,92,106,.25)"; x.font="26px system-ui,sans-serif"; x.fillText("★",X0+k*29,340) }
+    x.fillStyle="#13212c"; x.font="600 17px system-ui,sans-serif"; x.fillText(p.stars+(p.stars===1?" Stern":" Sterne"),X0+10*29+12,338);
+    fld("Dienstnummer","Service No.",enc(p),380,"700 28px ui-monospace,Menlo,Consolas,monospace");
+    x.fillStyle="#4a5c6a"; x.font="600 15px system-ui,sans-serif"; x.fillText("Ausgestellt / Issued",X0,458); x.fillText("Gelöste Fälle / Cases",X0+230,458);
+    x.fillStyle="#13212c"; x.font="600 20px system-ui,sans-serif"; x.fillText(issued(p),X0,486); x.fillText(cs.length?cs.join(", "):"noch keiner",X0+230,486);
+    // Chip
+    var cx0=850,cy0=150; var cg=x.createLinearGradient(cx0,cy0,cx0+80,cy0+62); cg.addColorStop(0,"#f1d98c"); cg.addColorStop(.5,"#c9a24a"); cg.addColorStop(1,"#e9cf7e");
+    x.fillStyle=cg; rr(cx0,cy0,84,64,10); x.fill(); x.strokeStyle="rgba(110,80,20,.6)"; x.lineWidth=1.5;
+    [[cx0,cy0+21,cx0+30,cy0+21],[cx0,cy0+43,cx0+30,cy0+43],[cx0+54,cy0+21,cx0+84,cy0+21],[cx0+54,cy0+43,cx0+84,cy0+43],[cx0+30,cy0,cx0+30,cy0+64],[cx0+54,cy0,cx0+54,cy0+64]].forEach(function(l){x.beginPath();x.moveTo(l[0],l[1]);x.lineTo(l[2],l[3]);x.stroke()});
+    // Hologramm
+    var hx=880,hy=268; var hg=x.createLinearGradient(hx-55,hy-55,hx+55,hy+55);
+    ["rgba(255,120,200,.55)","rgba(120,220,255,.55)","rgba(160,255,160,.5)","rgba(255,230,120,.55)","rgba(190,140,255,.55)"].forEach(function(cc,k,a){hg.addColorStop(k/(a.length-1),cc)});
+    x.fillStyle=hg; x.beginPath(); x.arc(hx,hy,52,0,7); x.fill(); x.strokeStyle="rgba(255,255,255,.7)"; x.lineWidth=1;
+    for(var k=0;k<8;k++){ x.beginPath(); x.arc(hx,hy,8+k*6,0,7); x.stroke() }
+    x.fillStyle="rgba(255,255,255,.85)"; x.font="800 34px system-ui,sans-serif"; x.fillText("★",hx-15,hy+12);
+    // Unterschrift
+    x.strokeStyle="rgba(15,43,70,.35)"; x.lineWidth=1; x.beginPath(); x.moveTo(40,540); x.lineTo(330,540); x.stroke();
+    x.fillStyle="#1b3c8f"; x.font="italic 600 34px 'Segoe Script','Brush Script MT','Snell Roundhand',cursive"; x.fillText("J. Wendland",52,532);
+    x.fillStyle="#4a5c6a"; x.font="600 13px system-ui,sans-serif"; x.fillText("Erste Kriminalhauptkommissarin · Kripo Seebrück",40,560);
+    // Stempel SPIELAUSWEIS
+    x.save(); x.translate(640,560); x.rotate(-.12); x.strokeStyle="rgba(170,40,34,.75)"; x.lineWidth=4; rr(-150,-30,300,56,8); x.stroke();
+    x.fillStyle="rgba(170,40,34,.8)"; x.font="900 30px system-ui,sans-serif"; x.textAlign="center"; x.fillText("SPIELAUSWEIS",0,10); x.restore(); x.textAlign="left";
+    // Fußzeile
+    x.fillStyle="#0f2b46"; x.fillRect(0,H-46,W,46); x.fillStyle="#e4d8b4"; x.font="600 15px ui-monospace,Menlo,Consolas,monospace";
+    var ft="SPIELAUSWEIS<<ERMITTLUNGSFALL<<KEIN<AMTLICHES<DOKUMENT<<NATTHAPHON<LIND"; x.fillText(ft,(W-x.measureText(ft).width)/2,H-17);
+    x.restore();
+    x.strokeStyle="rgba(15,43,70,.35)"; x.lineWidth=2; rr(1,1,W-2,H-2,38); x.stroke();
+    return c;
+  }
   function render(){
-    var p=load()||{v:1,name:"",form:"",stars:0,cases:0}, i=rankIdx(p.stars), cs=caseList(p.cases);
-    $("idCard").innerHTML='<div class="idc"><div class="h"><span>KRIPO SEEBRÜCK · ERMITTLERAUSWEIS</span><span>★</span></div>'+
-      '<div class="b"><div class="ph" aria-hidden="true">🕵</div><div><div class="k">Name</div><div class="n">'+esc(p.name||"ohne Namen")+'</div>'+
-      '<div class="k">Dienstgrad</div><div class="r">'+esc(title(i,p.form))+'</div><div>'+"★".repeat(Math.min(p.stars,10))+' <span class="k">'+p.stars+' Sterne</span></div></div></div>'+
-      '<div class="f"><div><span class="k">Gelöste Fälle</span><span>'+esc(cs.length?cs.join(", "):"noch keiner")+'</span></div>'+
-      '<div><span class="k">Dienstnummer</span><b style="font-family:monospace">'+enc(p)+'</b></div>'+
-      '<div style="align-items:end"><span class="sig">J. Wendland, EKHK’in</span><span class="k">Spielausweis</span></div></div>'+
-      '<div class="ft">Spielausweis · Ermittlungsfall-Reihe von Natthaphon Lind · kein amtliches Dokument</div></div>';
+    var p=load()||{v:1,name:"",form:"",stars:0,cases:0}, i=rankIdx(p.stars);
+    var box=$("idCard"); box.innerHTML=""; box.appendChild(drawCard(p));
     var h="";for(var k=RANKS.length-1;k>=0;k--){h+='<div class="rankrow'+(k===i?" me":"")+'"><span>'+esc(title(k,p.form))+'</span><span>ab '+RANKS[k][0]+' Sternen</span></div>'}
     $("rankList").innerHTML=h;
     var s=$("rankLine"); if(s) s.textContent=title(i,p.form)+(p.name?" "+p.name:"")+" · "+p.stars+" Sterne · Mein Ausweis";
   }
-  function toImage(){
-    var p=load()||{v:1,name:"",form:"",stars:0,cases:0}, i=rankIdx(p.stars), cs=caseList(p.cases);
-    var W=900,H=560,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
-    x.fillStyle="#fbf7ec";x.fillRect(0,0,W,H);x.strokeStyle="#c9b98f";x.lineWidth=4;x.strokeRect(2,2,W-4,H-4);
-    x.fillStyle="#15233a";x.fillRect(0,0,W,70);x.fillStyle="#f3ead2";x.font="bold 26px sans-serif";x.fillText("KRIPO SEEBRÜCK · ERMITTLERAUSWEIS",30,45);
-    x.fillStyle="#f2c14e";x.fillText("★",W-60,45);
-    x.fillStyle="#e8dfc6";x.fillRect(30,100,140,175);x.strokeStyle="#c9b98f";x.lineWidth=2;x.strokeRect(30,100,140,175);
-    x.font="80px sans-serif";x.fillText("🕵",55,215);
-    function lab(t,y){x.fillStyle="#6b6248";x.font="20px sans-serif";x.fillText(t,200,y)}
-    lab("Name",120);x.fillStyle="#2c2c2a";x.font="bold 40px sans-serif";x.fillText(p.name||"ohne Namen",200,162);
-    lab("Dienstgrad",200);x.fillStyle="#a83228";x.font="bold 32px sans-serif";x.fillText(title(i,p.form),200,238);
-    x.fillStyle="#b8860b";x.font="30px sans-serif";x.fillText("★".repeat(Math.min(p.stars,10))+"  ",200,282);
-    x.fillStyle="#6b6248";x.font="20px sans-serif";x.fillText(p.stars+" Sterne",200+Math.min(p.stars,10)*30+(p.stars?10:0),280);
-    x.strokeStyle="#c9b98f";x.setLineDash([8,6]);x.beginPath();x.moveTo(30,310);x.lineTo(W-30,310);x.stroke();x.setLineDash([]);
-    function row(k,v,y,mono){x.fillStyle="#6b6248";x.font="22px sans-serif";x.fillText(k,30,y);x.fillStyle="#2c2c2a";x.font=(mono?"bold 26px monospace":"24px sans-serif");var w=x.measureText(v).width;x.fillText(v,W-30-w,y)}
-    row("Gelöste Fälle",cs.length?cs.join(", "):"noch keiner",350);row("Dienstnummer",enc(p),395,true);
-    x.fillStyle="#15233a";x.font="italic 28px Georgia, serif";x.fillText("J. Wendland, EKHK’in",30,455);
-    x.fillStyle="#a83228";x.beginPath();x.arc(W-70,440,38,0,7);x.fill();x.fillStyle="#fbf7ec";x.font="bold 30px sans-serif";x.fillText("★",W-82,451);
-    x.fillStyle="#e8dfc6";x.fillRect(0,H-60,W,60);x.fillStyle="#6b6248";x.font="20px sans-serif";
-    var t="Spielausweis · Ermittlungsfall-Reihe von Natthaphon Lind · kein amtliches Dokument";x.fillText(t,(W-x.measureText(t).width)/2,H-24);
-    return c;
-  }
+  function toImage(){ return drawCard(load()||{v:1,name:"",form:"",stars:0,cases:0}) }
   $("idSave").addEventListener("click",function(){
     var c=toImage(), m=$("idMsg");
     c.toBlob(function(b){
@@ -164,6 +236,6 @@ def js(portal):
     return {already:false,before:before,after:rankIdx(p.stars),stars:stars,title:title(rankIdx(p.stars),p.form),name:p.name};
   }
   window.__career={fromSetup:fromSetup,fill:fill,render:render,award:award,profile:load,title:function(){var p=load();return p?title(rankIdx(p.stars),p.form):title(0,"")}};
-  fill(); render();
+  fill(); phShow(); render(); phLoad(render);
 })();
 </script>'''

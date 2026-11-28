@@ -83,7 +83,7 @@ def page_start(B):
                        "Tippt dann auf den Link, der erscheint."),
         (2, "Kennwort eingeben", "Das Kennwort steht ganz unten im Brief. Tippt es ein und dann auf "
                                  "„Akte öffnen“."),
-        (3, "Namen eintragen", "Vornamen eintragen, „Kommissarin“ oder „Kommissar“ wählen. Schon einen Ermittlerausweis? Dann hier die Dienstnummer eingeben."),
+        (3, "Namen eintragen", "Vornamen eintragen, „Kommissarin“ oder „Kommissar“ wählen, gern ein Selfie für den Ausweis. Schon einen Ausweis? Dann hier die Dienstnummer eingeben."),
         (4, "Farbe wählen", "Einer tippt auf Akte Rot, der andere auf Akte Blau – jeder auf seinem Handy."),
     ]
     imgs = [None, _crop("1_login.png", 470, 960), _crop("2_rolle.png", 20, 245), _crop("2_rolle.png", 255, 455)]
@@ -154,8 +154,8 @@ def page_play(B):
         bx, byy = at(im2, h2, px, py, x1, y2); badge(B, bx, byy, n)
     items2 = [(5, "Akt 1 lösen", "Hier prüft ihr eure drei Antworten."),
               (6, "Hinweise", "Kleiner Tipp, großer Tipp, Lösung. Nur einer öffnet!"),
-              (7, "Akt 1 abschließen", "Verdacht versiegeln, Akte Blau übergibt an Akte Rot."),
-              (8, "Mein Ausweis", "Dienstgrad, Sterne und Dienstnummer – als Bild speichern."),
+              (7, "Akt abschließen", "Nach jedem Akt: Verdacht versiegeln, Akte Blau übergibt an Akte Rot."),
+              (8, "Mein Ausweis", "Mit Foto, Dienstgrad, Sternen und Dienstnummer – als Bild speichern."),
               (9, "Neues Spiel", "Löscht den Spielstand. Euer Dienstgrad bleibt.")]
     ly = y2 + h2 + 6
     for n, t, d in items2:
