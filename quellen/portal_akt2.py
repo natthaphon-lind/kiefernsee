@@ -58,7 +58,7 @@ S["r7"] = card("r7", "R-7 · " + A.BOETTCHER_HEAD, "Vernehmung Mark Böttcher",
                  '<p class="small">Lest Akte Blau die Handynummer vor – damit öffnet sie seine Mailbox (B-8).</p>', "rot")
 
 fund = "".join(f'<li><b class="mono">{E(f)}</b> <span>{E(s)}</span></li>' for f, s in A.KASTEN_FUND)
-log = "".join(f"<tr><td>{E(d)}</td><td>{E(t)}</td><td>{E(c)}</td><td>{E(f)}</td></tr>" for d, t, c, f in A.KASTEN_LOG)
+log = "".join(f"<tr><td style=\"white-space:nowrap\">{E(d)}</td><td>{E(t)}</td><td>{E(f)}</td></tr>" for d, t, c, f in A.KASTEN_LOG)
 S["r8"] = card("r8", "R-8 · Flur der Rezeption · Spurensicherung, Samstag, 26.09.", "Der Schlüsselkasten",
                "".join(f"<p>{E(p)}</p>" for p in A.KASTEN_INTRO.split("\n"))
                + photo("kasten.jpg", "Grauer Schlüsselkasten mit Zahlenfeld, daneben gelber Spurenmarker 1",
@@ -72,7 +72,7 @@ S["r8"] = card("r8", "R-8 · Flur der Rezeption · Spurensicherung, Samstag, 26.
                  '<input id="uvPin" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="_ _ _ _">'
                  '<button type="submit">Code eingeben</button></form><div id="uvMsg" class="msg" hidden></div>'
                + f'<div id="uvOpen" hidden style="display:flex;flex-direction:column;gap:10px"><div class="msg ok">Der Kasten piept. Das Protokoll öffnet sich.</div>'
-                 f'<div class="scroll"><table class="mono"><thead><tr><th>Datum</th><th>Uhrzeit</th><th>Zugang</th><th>Aktion</th></tr></thead><tbody>{log}</tbody></table></div>'
+                 f'<div class="scroll"><table class="mono"><thead><tr><th>Datum</th><th>Zeit</th><th>Mit Code geöffnet</th></tr></thead><tbody>{log}</tbody></table></div>'
                  f'<p class="small mono">{E(A.KASTEN_LOG_NOTE)}</p></div>', "rot")
 
 zettel = "<br>".join(E(z) for z in A.ZETTEL)
@@ -215,10 +215,12 @@ JS = r'''<script>
       cx.save(); cx.beginPath(); cx.arc(lamp.x,lamp.y,70,0,Math.PI*2); cx.clip();
       cx.fillStyle="rgba(70,20,140,.55)"; cx.fillRect(0,0,300,400);
       KEYS.forEach(function(k,i){ var p=keyPos(i);
-        if(GLOW[k]){ var g=cx.createRadialGradient(p.x+4,p.y+3,2,p.x+4,p.y+3,30); g.addColorStop(0,"rgba(190,255,250,.95)"); g.addColorStop(.6,"rgba(120,230,255,.55)"); g.addColorStop(1,"rgba(120,230,255,0)");
+        if(GLOW[k]){ var g=cx.createRadialGradient(p.x+4,p.y+3,2,p.x+4,p.y+3,30); g.addColorStop(0,"rgba(190,255,250,.8)"); g.addColorStop(.6,"rgba(120,230,255,.45)"); g.addColorStop(1,"rgba(120,230,255,0)");
           cx.fillStyle=g; cx.beginPath(); cx.ellipse(p.x+4,p.y+3,28,22,.4,0,Math.PI*2); cx.fill();
           cx.strokeStyle="rgba(210,255,255,.5)"; cx.lineWidth=1; for(var r=6;r<22;r+=4){cx.beginPath(); cx.ellipse(p.x+4,p.y+3,r,r*.75,.4,0,Math.PI*2); cx.stroke()} }
-        cx.fillStyle="#c9b8ff"; cx.font="bold 26px system-ui,sans-serif"; cx.fillText(k,p.x,p.y) });
+        cx.font="bold 28px system-ui,sans-serif"; cx.textAlign="center"; cx.textBaseline="middle";
+        if(GLOW[k]){ cx.lineWidth=4; cx.strokeStyle="rgba(20,0,50,.85)"; cx.strokeText(k,p.x,p.y); cx.fillStyle="#ffffff" } else cx.fillStyle="#c9b8ff";
+        cx.fillText(k,p.x,p.y) });
       cx.restore();
       var gl=cx.createRadialGradient(lamp.x,lamp.y,50,lamp.x,lamp.y,74); gl.addColorStop(0,"rgba(150,90,255,0)"); gl.addColorStop(1,"rgba(150,90,255,.6)");
       cx.strokeStyle=gl; cx.lineWidth=6; cx.beginPath(); cx.arc(lamp.x,lamp.y,71,0,Math.PI*2); cx.stroke();

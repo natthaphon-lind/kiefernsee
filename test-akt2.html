@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Testzugang Akt 2</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#1d2428;color:#fff;margin:0;padding:24px;display:flex;flex-direction:column;gap:16px;max-width:460px;margin:auto}
+h1{font-size:22px;margin:0} p{margin:0;line-height:1.45;color:#cfd6da}
+button{font-size:18px;font-weight:700;padding:18px;border:0;border-radius:10px;cursor:pointer;color:#fff}
+.rot{background:#a8322a}.blau{background:#2f5d8a}.reset{background:#444;font-size:15px;padding:12px}
+</style></head><body>
+<h1>Testzugang Akt 2</h1>
+<p>Nur zum Testen. Akt 1 gilt hier als gelöst und versiegelt, Akt 2 ist sofort offen. Euer echter Spielstand bleibt unberührt.</p>
+<p>Öffnet diese Seite auf zwei Handys. Auf dem einen tippt ihr „Akte Rot“, auf dem anderen „Akte Blau“.</p>
+<button class="rot" data-r="rot">Akte Rot – Akt 2 testen</button>
+<button class="blau" data-r="blau">Akte Blau – Akt 2 testen</button>
+<button class="reset" id="reset">Test auf diesem Handy neu starten</button>
+<script>
+function seed(r, fresh){
+  var slot = r==="rot" ? "testrot" : "testblau", S="-"+slot;
+  if(fresh || !localStorage.getItem("kiefernsee-spiel"+S)){
+    ["kiefernsee-spiel","kiefernsee-raetsel"].forEach(function(k){ localStorage.removeItem(k+S) });
+    var g={v:1,ded:{},hints:{},solved:{1:1},seal:{1:{s:2,t:"20:00"}},blue:{}};
+    if(r==="rot") g.blue[1]={s:2,d:0,n:""};
+    localStorage.setItem("kiefernsee-spiel"+S, JSON.stringify(g));
+  }
+  localStorage.setItem("kiefernsee-fall1"+S,"1");
+  localStorage.setItem("kiefernsee-rolle"+S,r);
+  location.href="index.html?slot="+slot+"#"+(r==="rot"?"r6":"b6");
+}
+document.querySelectorAll("[data-r]").forEach(function(b){ b.onclick=function(){ seed(b.dataset.r,false) } });
+document.getElementById("reset").onclick=function(){
+  ["testrot","testblau"].forEach(function(s){ ["kiefernsee-spiel","kiefernsee-raetsel","kiefernsee-rolle","kiefernsee-name"].forEach(function(k){ localStorage.removeItem(k+"-"+s) }) });
+  alert("Test zurückgesetzt.");
+};
+</script>
+</body></html>
