@@ -78,7 +78,8 @@ S["r8"] = card("r8", "R-8 · Flur der Rezeption · Spurensicherung, Samstag, 26.
 zettel = "<br>".join(E(z) for z in A.ZETTEL)
 S["r9"] = card("r9", "R-9 · Asservat Nr. 9, Spurensicherung, Samstag, 26.09.", "Fundstück aus Mietchalet 3",
                f"<p>{E(A.ZETTEL_INTRO)}</p>"
-               f'<div class="zettel"><span class="zrest">{E(A.ZETTEL_REST)}</span><p>{zettel}</p></div>'
+               + photo("zettel.jpg", "Zerknitterter karierter Zettel mit krakeliger Blockschrift in blauem Kugelschreiber", "Lichtbild 6: Zettel aus dem Papierkorb, Asservat 9")
+               + f'<details><summary>Abschrift anzeigen</summary><p class="mono">{zettel}</p></details>'
                f'<p class="small mono">{E(A.ZETTEL_KT)}</p>', "rot")
 
 S["r10"] = card("r10", "R-10 · Suche am Fundort, Samstag, 26.09.", "Taucherbericht der Feuerwehr",

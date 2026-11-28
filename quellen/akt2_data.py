@@ -135,12 +135,13 @@ TAUCHER_INTRO = ("Die Taucher der Feuerwehr haben am Samstag den Fundort im Schi
 TAUCHER = [
     ("Einsatz", "Samstag, 26.09., 13:00–15:30 Uhr, Feuerwehr Seebrück, Tauchgruppe"),
     ("Suchgebiet", "Schilfgürtel am Nordostufer, Fundort und Umgebung, Wassertiefe 0,4 bis 1,8 m"),
-    ("Befund", "Im Schlamm unter dem Schilf: 12 Stahlfässer à 200 Liter, stark verrostet, teils undicht. Ölfilm beim "
-               "Bewegen. Aufschrift teils lesbar: „Altöl“, „Bootsbenzin“. Liegezeit geschätzt: mehr als 25 Jahre."),
+    ("Befund", "Beim Abtasten des Grunds stößt ein Taucher auf Metall. Unter dem dichten Schilf liegen 12 Stahlfässer "
+               "à 200 Liter, 30 bis 60 cm tief im Schlamm versunken – von oben nicht zu sehen. Stark verrostet, teils undicht, "
+               "Ölfilm erst beim Bewegen. Aufschrift teils lesbar: „Altöl“, „Bootsbenzin“. Liegezeit geschätzt: mehr als 25 Jahre."),
     ("Weitere Funde", "Keine. Keine Tasche, keine Mappe, keine Papiere."),
     ("Bewertung", "Altlast. Die Fässer müssen geborgen und der Boden saniert werden. Untere Wasserbehörde informiert."),
 ]
-TAUCHER_PHOTO_CAP = "Lichtbild 3: Fass Nr. 4 im Schilf, Sa 26.09., 14:10 Uhr"
+TAUCHER_PHOTO_CAP = "Lichtbild 3: Fass Nr. 4, aus dem Schlamm geborgen, Sa 26.09., 14:10 Uhr"
 
 STEG_INTRO = ("Weil die Lasur am Freitagabend noch nicht ganz trocken war (R-6), sind auf dem Steg Abdrücke geblieben. "
               "Die Spurensicherung hat sie am Samstagmorgen gesichert.")

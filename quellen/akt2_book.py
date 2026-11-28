@@ -178,33 +178,10 @@ def r9():
     B.akte_tab("rot")
     y = B.doc_head("R-9  ·  AKTE ROT", "Fundstück aus Mietchalet 3", "Asservat Nr. 9, Spurensicherung, Samstag, 26.09.")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.ZETTEL_INTRO, "Serif", 10.4, 14.6) - 14
-    zw, zh = 300, 250
-    x0 = B.ML + 60; y0 = y - zh - 10
-    c.saveState(); c.translate(x0 + zw / 2, y0 + zh / 2); c.rotate(2.5)
-    c.setFillColorRGB(0.2, 0.14, 0.08); c.setFillAlpha(0.22); c.rect(-zw / 2 + 5, -zh / 2 - 5, zw, zh, fill=1, stroke=0); c.setFillAlpha(1)
-    c.setFillColorRGB(0.985, 0.985, 0.97); c.rect(-zw / 2, -zh / 2, zw, zh, fill=1, stroke=0)
-    c.setStrokeColorRGB(0.72, 0.8, 0.88); c.setLineWidth(0.35)
-    for k in range(int(zw / 10) + 1):
-        c.line(-zw / 2 + k * 10, -zh / 2, -zw / 2 + k * 10, zh / 2 - 12)
-    for k in range(int(zh / 10)):
-        c.line(-zw / 2, -zh / 2 + k * 10, zw / 2, -zh / 2 + k * 10)
-    # gerissene Oberkante mit grünem Rest
-    random.seed(9)
-    p = c.beginPath(); p.moveTo(-zw / 2, zh / 2 - 12)
-    xx = -zw / 2
-    while xx < zw / 2:
-        xx += 6; p.lineTo(xx, zh / 2 - 12 + random.uniform(-3, 5))
-    p.lineTo(zw / 2, zh / 2 + 6); p.lineTo(-zw / 2, zh / 2 + 6); p.close()
-    c.setFillColorRGB(1, 1, 1); c.drawPath(p, fill=1, stroke=0)
-    c.setFillColorRGB(0.12, 0.45, 0.25); c.setFont("SansB", 9.5); c.drawString(-zw / 2 + 8, zh / 2 - 22, A.ZETTEL_REST)
-    c.setFillColorRGB(0.1, 0.2, 0.55)
-    yy = zh / 2 - 52
-    for i, ln in enumerate(A.ZETTEL):
-        c.saveState(); c.translate(-zw / 2 + 22 + (i % 2) * 3, yy); c.rotate(random.uniform(-1.5, 1.5))
-        c.setFont("MonoB", 15); c.drawString(0, 0, ln); c.restoreState()
-        yy -= 34
-    c.restoreState(); c.setFillGray(0)
-    B.stamp(x0 + zw + 40, y0 + zh - 30, "ASSERVAT 9", 8, 11)
+    zh = 400; zw = zh * 0.75
+    x0 = B.ML + (B.W - B.ML - B.MR - 40 - zw) / 2; y0 = y - zh - 4
+    B.photo("zettel.jpg", x0, y0, zw, zh, caption="Lichtbild 6: Zettel aus dem Papierkorb, Asservat 9")
+    y0 -= 14
     yk = y0 - 30
     c.setFont("FormB", 9.5); c.drawString(B.ML, yk, "Kriminaltechnik:")
     B.text(B.ML + 96, yk, B.W - B.ML - B.MR - 136, A.ZETTEL_KT.replace("Kriminaltechnik: ", ""), "Form", 9.6, 13)
