@@ -164,7 +164,8 @@ def page_play(B):
         ly = B.text(lx + 30, ly - 22, lw - 30, d, "Serif", 9.8, 13, gap=0) - 7
     # --- Wenn etwas nicht klappt
     by = min(y2, ly) - 14
-    tips = ["Falsche Farbe gewählt? Oben auf „Akte wechseln“ tippen.",
+    tips = ["Die QR-Codes im Buch sind nur Abkürzungen. Alles findet ihr auch im Menü der Web-App.",
+            "Falsche Farbe gewählt? Oben auf „Akte wechseln“ tippen.",
             "Web-App aus Versehen geschlossen? Einfach wieder einen QR-Code im Buch scannen – alles bleibt gespeichert.",
             "Scannen in der Web-App klappt nicht? Den Code mit der normalen Kamera-App scannen."]
     th = sum(B.lines_h(t, "Serif", 10, W - ML - MR - 44, 13.4) + 6 for t in tips) + 34

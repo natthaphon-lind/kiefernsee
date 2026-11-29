@@ -235,8 +235,8 @@ RULES = [
      "wenn ihr redet."),
     ("Buch und Ermittlerportal",
      "Das Buch ist eure Hauptakte: Hier stehen alle Spuren, euer Ermittlerbogen und die Auflösung. Das "
-     "Ermittlerportal ergänzt es mit Tonaufnahmen, Fotos und der Prüfung eurer Antworten. Scannt dafür die QR-Codes "
-     "im Buch mit der Handykamera – das Kennwort steht im Brief der Kommissarin. Jeder braucht dafür sein eigenes Handy."),
+     "Ermittlerportal ergänzt es mit Tonaufnahmen, Fotos und der Prüfung eurer Antworten. Zum Start scannt ihr "
+     "den QR-Code im Brief der Kommissarin, dort steht auch das Kennwort. Danach findet ihr alles im Menü der Web-App – die QR-Codes im Buch sind nur Abkürzungen. Jeder braucht dafür sein eigenes Handy."),
     ("Fragen und Hilfe",
      "Jeder Akt endet mit drei Fragen. Einigt euch auf die Antworten und prüft sie im Portal (Seite 21). "
      "Hängt ihr fest, helfen Hinweise in drei Stufen: kleiner Tipp, großer Tipp, Lösung."),
@@ -624,6 +624,7 @@ def r5():
     c.setFont("Mono", 8.2); c.setFillGray(0.35); c.drawString(ML + 10, y - body_h + 10, NOTRUF_FOOT); c.setFillGray(0)
     qr(ML + bw - 114, y - 22 - 100, 100, PORTAL + "#r5", "portal")
     c.setFont("SansB", 8.5); c.drawCentredString(ML + bw - 64, y - 22 - 100 - 34, "Original anhören")
+    c.setFont("Serif", 7.8); c.drawCentredString(ML + bw - 64, y - 22 - 100 - 45, "Web-App: R-5")
     new_page()
 
 
@@ -749,7 +750,7 @@ def b3():
     text(qx + 10, y - 76, qw - 20, vt, "Mono", 9, 12.4, gap=0)
     yq = y - 42 - vh - 30
     c.setFont("SansB", 12); c.drawString(qx, yq, "Original anhören")
-    text(qx, yq - 18, qw - 108, "Im Ermittlerportal. Ihr dürft sie Akte Rot vorspielen.", "Serif", 10, 14)
+    text(qx, yq - 18, qw - 108, "In der Web-App unter B-3 oder per Code. Ihr dürft sie Akte Rot vorspielen.", "Serif", 10, 14)
     qr(qx + qw - 100, yq - 112, 100, PORTAL + "#b3", "portal")
     new_page()
 
@@ -767,7 +768,7 @@ def b4():
     c.setStrokeGray(0); c.setLineWidth(1); c.rect(ML, y - 210, W - ML - MR - 30, 210, fill=0, stroke=1)
     c.setFont("SansB", 13); c.drawString(ML + 16, y - 28, "Novas Story ansehen")
     text(ML + 16, y - 50, 240,
-         "1. Code scannen – die Web-App öffnet Novas Story direkt.\n2. Beide Fotos genau ansehen: Uhrzeit, Ort, "
+         "1. In der Web-App B-4 öffnen (oder Code scannen) – dort ist Novas Story.\n2. Beide Fotos genau ansehen: Uhrzeit, Ort, "
          "Licht, was passiert.\n3. Beschreibt Akte Rot, was ihr seht.",
          "Serif", 10.4, 14.6, gap=3)
     qr(W - MR - 30 - 150, y - 186, 136, PORTAL + "#b4", "portal")
@@ -875,10 +876,10 @@ def code_page():
     bh = 180; bw = W - ML - MR
     fc(NIGHT); c.rect(ML, y - bh, bw, bh, fill=1, stroke=0)
     c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 9); c.drawString(ML + 18, y - 24, "SO GEHT'S")
-    c.setFillGray(1); c.setFont("SansB", 14); c.drawString(ML + 18, y - 44, "Einigt euch – dann scannen.")
+    c.setFillGray(1); c.setFont("SansB", 14); c.drawString(ML + 18, y - 44, "Einigt euch – dann prüfen.")
     yy = y - 70
     for i, t in enumerate(["Kreuzt gemeinsam je eine Antwort an.",
-                           "Einer von euch scannt den QR-Code und wählt dort dieselben Antworten aus. Ein Handy reicht.",
+                           "Einer von euch öffnet in der Web-App „Akt 1 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht.",
                            "Bei „Richtig!“ geht es auf Seite 24 weiter. Bei „Leider falsch“ zeigt euch die Web-App, "
                            "welche Frage noch nicht passt. Jeder Fehlversuch kostet 2 Punkte."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(ML + 18, yy, f"{i}.")
@@ -922,7 +923,7 @@ def hints_page():
     y -= 168
     top = y
     sw = W - ML - MR - 170
-    for i, t in enumerate(["Scannt den QR-Code und tippt bei der Frage, die klemmt, auf „Stufe 1“.",
+    for i, t in enumerate(["Öffnet in der Web-App „Hinweise Akt 1“ (oder scannt den Code) und tippt bei der Frage, die klemmt, auf „Stufe 1“.",
                            "Reicht das nicht, öffnet Stufe 2 – und erst ganz zum Schluss Stufe 3.",
                            "Jede geöffnete Stufe kostet euer Team 1 Punkt. Die Web-App zählt automatisch mit."], 1):
         y = num_step(i, ML, y, t, sw) - 14
@@ -972,7 +973,7 @@ def solution_page():
     c.setFillGray(1); c.setFont("SansB", 10.5); c.drawString(ML + 16, yy, "Bevor ihr weiterspielt")
     yy -= 18
     qtop = yy + 12
-    for i, t in enumerate(["Scannt den QR-Code: Jeder versiegelt geheim auf seinem Handy seinen Hauptverdacht.",
+    for i, t in enumerate(["In der Web-App „Akt abschließen“ öffnen (oder Code scannen): Jeder versiegelt geheim auf seinem Handy seinen Hauptverdacht.",
                            "Akte Blau zeigt danach den Übergabe-Code, Akte Rot scannt ihn. Das Handy von Akte Rot zeigt eure Punkte nach Akt 1.",
                            "Gönnt euch eine Pause. In Akt 2 „Wer lügt?“ nehmt ihr die Verdächtigen ins Verhör. Sterne und Beförderung gibt es nach Akt 3."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 10); c.drawString(ML + 16, yy, f"{i}.")

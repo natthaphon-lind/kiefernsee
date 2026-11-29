@@ -89,7 +89,7 @@ def task():
 def howto():
     y = B.doc_head("AKT 2  ·  FÜR BEIDE", "Versiegelte Akten", "So öffnet ihr sie – drei Rätsel in diesem Akt")
     items = [
-        ("R-8", "Die UV-Lampe", "Akte Rot scannt den Code bei R-8. In der Web-App fahrt ihr mit dem Finger eine UV-Lampe über das "
+        ("R-8", "Die UV-Lampe", "Akte Rot öffnet in der Web-App R-8. Dort fahrt ihr mit dem Finger eine UV-Lampe über das "
          "Zahlenfeld des Schlüsselkastens. Welche Tasten leuchten? In welcher Reihenfolge sie gehören, verrät eine Jahreszahl "
          "aus Akte Blau. Code eintippen – das Protokoll öffnet sich."),
         ("R-10", "Die alte Karte", "Akte Blau hat eine Karte von 1996 (B-7) und beschreibt sie. Akte Rot tippt bei R-10 in der "
@@ -126,7 +126,8 @@ def r6():
     qs = 84
     B.qr(B.W - B.MR - 40 - qs, y - qs + 8, qs, B.PORTAL + "#r6", "portal")
     c.setFont("SansB", 9); c.drawRightString(B.W - B.MR - 40 - qs - 10, y - 20, "Tonaufnahme anhören")
-    c.setFont("Serif", 8.6); c.drawRightString(B.W - B.MR - 40 - qs - 10, y - 33, "ihr dürft sie Akte Blau vorspielen")
+    c.setFont("Serif", 8.6); c.drawRightString(B.W - B.MR - 40 - qs - 10, y - 33, "in der Web-App unter R-6 oder per Code")
+    c.drawRightString(B.W - B.MR - 40 - qs - 10, y - 45, "ihr dürft sie Akte Blau vorspielen")
     B.new_page()
 
 
@@ -168,7 +169,7 @@ def r8():
         yy = B.text(tx + 50, yy, tw - 50, s, "Form", 9, 12, gap=0) - 6
     y -= ph + 40
     sealed_box(B.ML, y, B.W - B.ML - B.MR - 40, 220, "Protokoll des Kastens – versiegelt",
-               "Scannt den Code. Mit der UV-Lampe der Spurensicherung seht ihr, welche Tasten oft gedrückt werden. "
+               "Öffnet in der Web-App R-8 (oder scannt den Code). Mit der UV-Lampe der Spurensicherung seht ihr, welche Tasten oft gedrückt werden. "
                "Die Reihenfolge verrät euch Herr Lenz (R-6) zusammen mit der Chronik in Akte Blau (B-10). "
                "Code eintippen – das Protokoll öffnet sich.", "r8")
     B.new_page()
@@ -193,7 +194,7 @@ def r10():
     y = B.doc_head("R-10  ·  AKTE ROT", "Taucherbericht der Feuerwehr", "Suche am Fundort, Samstag, 26.09.")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.TAUCHER_INTRO, "Serif", 10.6, 15) - 16
     sealed_box(B.ML, y, B.W - B.ML - B.MR - 40, 330, "Taucherbericht – versiegelt",
-               "1. Akte Blau beschreibt euch die Karte von 1996 (B-7).\n2. Scannt den Code.\n3. Tippt im Luftbild auf die Stelle, "
+               "1. Akte Blau beschreibt euch die Karte von 1996 (B-7).\n2. Öffnet in der Web-App R-10 (oder scannt den Code).\n3. Tippt im Luftbild auf die Stelle, "
                "an der früher das Fasslager war.\nLiegt ihr richtig, öffnet sich der Bericht mit Foto.", "r10", qsize=110)
     B.new_page()
 
@@ -274,7 +275,7 @@ def b8():
     tx = px + pw + 30; tw = B.W - B.MR - 40 - tx
     c.setFont("SansB", 12); c.drawString(tx, y - 20, "So geht's")
     yy = B.text(tx, y - 40, tw, "1. Akte Rot liest euch die Handynummer von Böttchers Visitenkarte vor (R-7).\n"
-                "2. Scannt den Code und tippt die Nummer in der Web-App ein.\n3. Hört die Nachricht ab. Ihr dürft sie Akte Rot vorspielen.",
+                "2. Öffnet in der Web-App B-8 (oder scannt den Code) und tippt die Nummer ein.\n3. Hört die Nachricht ab. Ihr dürft sie Akte Rot vorspielen.",
                 "Serif", 10.4, 14.6, gap=5)
     B.qr(tx + (tw - 110) / 2, yy - 130, 110, B.PORTAL + "#b8", "portal")
     B.new_page()
@@ -396,10 +397,10 @@ def solve():
     bh = 170; bw = B.W - B.ML - B.MR
     B.fc(B.NIGHT); c.rect(B.ML, y - bh, bw, bh, fill=1, stroke=0)
     c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 9); c.drawString(B.ML + 18, y - 24, "SO GEHT'S")
-    c.setFillGray(1); c.setFont("SansB", 14); c.drawString(B.ML + 18, y - 44, "Einigt euch – dann scannen.")
+    c.setFillGray(1); c.setFont("SansB", 14); c.drawString(B.ML + 18, y - 44, "Einigt euch – dann prüfen.")
     yy = y - 70
     for i, t in enumerate(["Kreuzt gemeinsam je eine Antwort an.",
-                           "Einer von euch scannt den QR-Code und wählt dort dieselben Antworten aus. Ein Handy reicht.",
+                           "Einer von euch öffnet in der Web-App „Akt 2 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht.",
                            "Bei „Richtig!“ geht es auf Seite 44 weiter. Jeder Fehlversuch kostet 2 Punkte."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(B.ML + 18, yy, f"{i}.")
         yy = B.text(B.ML + 36, yy, bw - 36 - 160, t, "Serif", 10.6, 14.6, gray=1, gap=5)
@@ -413,7 +414,7 @@ def solve():
 def help_page():
     y = B.doc_head("AKT 2  ·  FÜR BEIDE", "Ihr steckt fest?", "Hinweise gibt es wie in Akt 1 in der Web-App")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 150,
-               "Zu jeder Frage gibt es drei Stufen: kleiner Tipp, großer Tipp, Lösung. Jede Stufe kostet 1 Punkt. Den Code rechts scannen.", "Serif", 10.6, 15) - 4
+               "Zu jeder Frage gibt es drei Stufen: kleiner Tipp, großer Tipp, Lösung. Jede Stufe kostet 1 Punkt. In der Web-App unter „Hinweise Akt 2“ (oder Code rechts scannen).", "Serif", 10.6, 15) - 4
     B.qr(B.W - B.MR - 112, y - 30, 104, B.PORTAL + "#hints2", "portal")
     y -= 40
     c.setFont("SansB", 12); c.drawString(B.ML, y, "Und wenn ein Rätsel klemmt?"); y -= 18
@@ -446,7 +447,7 @@ def solution():
     yy = B.text(B.ML + 16, y - 60, B.W - B.ML - B.MR - 32, A.WENDLAND_END, "SerifI", 10.1, 14, gray=1) - 4
     c.setFillGray(1); c.setFont("SansB", 10.5); c.drawString(B.ML + 16, yy, "Bevor ihr weiterspielt"); yy -= 17
     qtop = yy + 12
-    for i, t in enumerate(["Scannt den QR-Code: Jeder versiegelt geheim seinen Hauptverdacht nach Akt 2.",
+    for i, t in enumerate(["In der Web-App „Akt abschließen“ öffnen (oder Code scannen): Jeder versiegelt geheim seinen Hauptverdacht nach Akt 2.",
                            "Akte Blau zeigt den Übergabe-Code, Akte Rot scannt ihn. Das Handy von Akte Rot zeigt eure Punkte.",
                            "Pause! In Akt 3 „Die Wahrheit am Steg“ wird alles aufgedeckt."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 10); c.drawString(B.ML + 16, yy, f"{i}.")
