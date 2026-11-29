@@ -136,13 +136,16 @@ TAUCHER = [
     ("Einsatz", "Samstag, 26.09., 13:00–15:30 Uhr, Feuerwehr Seebrück, Tauchgruppe"),
     ("Auftrag", "Absuche des Fundorts nach der vermissten roten Ledermappe, dem fehlenden Bootsschlüssel und einem möglichen Tatwerkzeug."),
     ("Suchgebiet", "Schilfgürtel am Nordostufer, Fundort und Umgebung, Wassertiefe 0,4 bis 1,8 m"),
-    ("Befund", "Beim Abtasten des Grunds stößt ein Taucher auf Metall. Unter dem dichten Schilf liegen 12 Stahlfässer "
-               "à 200 Liter, 30 bis 60 cm tief im Schlamm versunken – von oben nicht zu sehen. Stark verrostet, teils undicht, "
-               "Ölfilm erst beim Bewegen. Aufschrift teils lesbar: „Altöl“, „Bootsbenzin“. Liegezeit geschätzt: mehr als 25 Jahre."),
-    ("Weitere Funde", "Keine. Keine Tasche, keine Mappe, keine Papiere."),
-    ("Bewertung", "Altlast. Die Fässer müssen geborgen und der Boden saniert werden. Untere Wasserbehörde informiert."),
+    ("Befund", "Beim Abtasten des Grunds stößt ein Taucher im Schilf auf Metall. Ein 200-Liter-Stahlfass wird geborgen "
+               "(Lichtbild 3): stark verrostet, undicht, riecht nach Benzin und Altöl. Aufschrift teils lesbar: „Altöl“. "
+               "Liegezeit geschätzt: mehr als 25 Jahre. Mit der Sondierstange ertasten die Taucher an mindestens neun weiteren "
+               "Stellen Metall, 30 bis 60 cm tief im Schlamm – von oben nicht zu sehen. Verdacht: weitere Fässer."),
+    ("Maßnahmen", "Bereich abgesperrt, Ölsperre ausgelegt, Untere Wasserbehörde informiert. Weitere Untersuchung und "
+                  "Bergung durch eine Fachfirma beantragt."),
+    ("Weitere Funde", "Keine Mappe, kein Bootsschlüssel, kein Tatwerkzeug."),
+    ("Bewertung", "Verdacht auf Altlast im Schilf. Werden weitere Fässer bestätigt, müssen sie geborgen und der Boden saniert werden."),
 ]
-TAUCHER_PHOTO_CAP = "Lichtbild 3: Fass Nr. 4, aus dem Schlamm geborgen, Sa 26.09., 14:10 Uhr"
+TAUCHER_PHOTO_CAP = "Lichtbild 3: Geborgenes Fass (Spur 4), Sa 26.09., 14:10 Uhr"
 
 STEG_INTRO = ("Weil die Lasur am Freitagabend noch nicht ganz trocken war (R-6), sind auf dem Steg Abdrücke geblieben. "
               "Die Spurensicherung hat sie am Samstagmorgen gesichert.")
@@ -246,7 +249,7 @@ SOLUTION = [
      "Schlüsselring. Novas Foto um 23:12 zeigt eine Person mit Taschenlampe genau vor der Rezeption (B-4)."),
     ("Frage 2: Alte Ölfässer im Schilf.",
      "Das Gutachten von 1996 (B-6) sagt, dass rund 12 Fässer Altöl im Schilf versenkt wurden. Die Karte (B-7) zeigt die Stelle, "
-     "die Taucher haben alle 12 Fässer gefunden (R-10). Eine Sanierung hätte viel Geld gekostet – genau das meinte Brandner mit "
+     "die Taucher haben dort ein altes Ölfass geborgen und weitere ertastet (R-10). Eine Sanierung hätte viel Geld gekostet – genau das meinte Brandner mit "
      "„drückt den Preis“ (B-3). Auf dem Zettel aus Chalet 3 steht es auch: „was Ihr Gutachter nicht weiß“ (R-9). Und Rita hat es schon in Akt 1 gerochen: Am Schilf riecht es nach Benzin (R-4)."),
     ("Frage 3: Marco Lenz hat gelogen.",
      "Er sagt, er lag ab 22 Uhr allein im Bett (R-6). Aber um 23:02 Uhr schreibt er Nova: „Bin da“ (B-9). "
