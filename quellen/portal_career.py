@@ -25,7 +25,7 @@ SETUP_HTML = '''<div id="welcomeBack" class="msg ok" hidden></div>
 
 VIEW_HTML = '''<section id="v-ausweis" class="card alle" hidden>
 <span class="lab"><span class="tag alle">PERSÖNLICH</span> Eure Laufbahn</span><h2>Mein Ermittlerausweis</h2>
-<p>Mit jedem gelösten Fall der Reihe sammelt ihr Sterne und werdet befördert. Die Beförderungen gibt es am Ende des Falls – nach Akt 3.</p>
+<p>Mit jedem gelösten Fall der Reihe sammelt ihr Sterne und werdet befördert. Die Beförderungen gibt es am Ende des Falls – nach dem Verhör im Finale.</p>
 <div id="idCard"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btnlike ghost">📷 Neues Selfie<input id="phCam2" type="file" accept="image/*" capture="user" hidden></label>
 <label class="btnlike ghost">🖼 Anderes Foto<input id="phPick2" type="file" accept="image/*" hidden></label>
@@ -36,7 +36,8 @@ VIEW_HTML = '''<section id="v-ausweis" class="card alle" hidden>
 <h3>So steigt ihr auf</h3>
 <ul class="small" style="margin:0;padding-left:18px;line-height:1.7">
 <li>Euer Verdacht stimmt schon nach Akt 1: 3 Sterne · nach Akt 2: 2 Sterne · nach Akt 3: 1 Stern</li>
-<li>Fall gelöst: +1 Stern · Team hat am Ende noch mindestens 7 Punkte: +1 Stern</li>
+<li>Richtige Täterin in der Anklage: +1 Stern · richtiger Tathergang: +1 Stern · Bonusfrage gelöst: +1 Stern</li>
+<li>Im Schnitt mindestens 7 von 10 Punkten pro Akt (mit Verhör): +1 Stern</li>
 <li>Jeder Fall zählt einmal. Neues Handy? Einfach die Dienstnummer eingeben.</li></ul>
 <div id="rankList" class="small"></div>
 </section>'''

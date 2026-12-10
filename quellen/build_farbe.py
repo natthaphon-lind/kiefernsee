@@ -165,7 +165,25 @@ def rule(y, x0=ML, x1=W - MR, wd=0.6, g=0):
     c.setStrokeGray(g); c.setLineWidth(wd); c.line(x0, y, x1, y)
 
 
+def akten_etikett(code):
+    """Kleines Aktenetikett oben rechts: Kurz-QR „KS:R14“ zum Scannen im Verhör (Finale)."""
+    q = 36
+    x = W - MR - q; y = 14
+    c.setFillColorRGB(0.97, 0.95, 0.88); c.setStrokeGray(0.6); c.setLineWidth(0.5)
+    c.rect(x - 52, y - 6, q + 60, q + 12, fill=1, stroke=1)
+    w = QrCodeWidget("KS:" + code.replace("-", "")); w.barWidth = q; w.barHeight = q; w.barBorder = 1
+    d = Drawing(q, q); d.add(w); renderPDF.draw(d, c, x, y)
+    c.setFillGray(0.35); c.setFont("FormB", 5.8); c.drawString(x - 47, y + q - 6, "AKTENETIKETT")
+    c.setFillGray(0); c.setFont("MonoB", 13); c.drawString(x - 47, y + 10, code)
+    c.setFillGray(0.35); c.setFont("Form", 5.2); c.drawString(x - 47, y + 1, "fürs Verhör")
+    c.setFillGray(0)
+
+
 def doc_head(no, title, sub):
+    import re as _re
+    m = _re.match(r"^([RB])-(\d+)\s", no)
+    if m:
+        akten_etikett(m.group(1) + "-" + m.group(2))
     y = H - MT - 10
     c.setFont("SansB", 9); fc({"rot": ROT, "blau": BLAU}.get(CUR[0], (0.45, 0.5, 0.55))); c.drawString(ML, y, no); c.setFillGray(0)
     y -= 26; c.setFont("SansB", 20); c.drawString(ML, y, title)
@@ -1009,5 +1027,7 @@ import akt2_book as A2B
 A2B.build(B_SELF)                  # 25 … 46
 import akt3_book as A3B
 A3B.build(B_SELF)                  # 47 … 64
+import finale_book as FB
+FB.build(B_SELF)                   # 65 … 78
 c.save()
 print("Seiten:", PAGE[0] - 1)
