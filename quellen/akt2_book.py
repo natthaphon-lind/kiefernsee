@@ -1,4 +1,4 @@
-"""Buchseiten für Akt 2 „Wer lügt?“ (Seite 25–44). Nutzt die Helfer aus build_farbe."""
+"""Buchseiten für Akt 2 „Wer lügt?“ (Seite 25–46). Nutzt die Helfer aus build_farbe."""
 import random
 from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics
@@ -19,6 +19,21 @@ def qa_block(y, rows, w=None, size=10, lead=14):
         c.setFont("MonoB", size + 0.2); c.drawString(B.ML, y, who + ":")
         y = B.text(B.ML + 30, y, w - 30, t, "MonoB" if who == "F" else "Mono", size, lead, gap=0) - 7
     return y
+
+
+def smudged(x, y, t, font, size, blot=(0.55, 0.38, 0.2)):
+    """Text zeichnen, jedes '?' wird zu einem unleserlichen Fleck."""
+    for ch in t:
+        w = pdfmetrics.stringWidth("0" if ch == "?" else ch, font, size)
+        if ch == "?":
+            c.saveState(); c.setFillColorRGB(*blot); c.setFillAlpha(0.55)
+            c.ellipse(x - 3, y - 4, x + w + 3, y + size * 1.0, fill=1, stroke=0)
+            c.setFillAlpha(0.3); c.ellipse(x - 6, y - 7, x + w + 7, y + size * 1.15, fill=1, stroke=0)
+            c.restoreState()
+        else:
+            c.setFont(font, size); c.drawString(x, y, ch)
+        x += w
+    return x
 
 
 def head_line(y, s, size=8.6):
@@ -65,7 +80,7 @@ def opener():
 def task():
     y = B.doc_head("AKT 2  ·  FÜR BEIDE", "Wer lügt?", "Euer Auftrag für Akt 2")
     y = B.text(B.ML, y, B.W - B.ML - B.MR,
-               "Blättert wie in Akt 1 durch die Akten (Seite 28 bis 39): links Rot, rechts Blau. Neu sind die versiegelten "
+               "Blättert wie in Akt 1 durch die Akten (Seite 28 bis 41): links Rot, rechts Blau. Neu sind die versiegelten "
                "Akten – ihr öffnet sie in der Web-App mit einem Rätsel. Dafür braucht ihr fast immer eine Spur vom anderen.",
                "Serif", 10.6, 15) - 6
     for (k, qq, opts) in A.Q:
@@ -81,7 +96,7 @@ def task():
             yy -= 22
         y -= bh + 14
     B.text(B.ML, y - 4, B.W - B.ML - B.MR,
-           "Habt ihr euch auf alle drei Antworten geeinigt? Dann prüft sie in der Web-App – wie, steht auf Seite 41. "
+           "Habt ihr euch auf alle drei Antworten geeinigt? Dann prüft sie in der Web-App – wie, steht auf Seite 43. "
            "Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
     B.new_page()
 
@@ -94,8 +109,8 @@ def howto():
          "aus Akte Blau. Code eintippen – das Protokoll öffnet sich."),
         ("R-10", "Die alte Karte", "Akte Blau hat eine Karte von 1996 (B-7) und beschreibt sie. Akte Rot tippt bei R-10 in der "
          "Web-App auf die richtige Stelle im heutigen Luftbild – dann öffnet sich der Taucherbericht."),
-        ("B-8", "Die Mailbox", "Akte Rot liest die Handynummer von der Visitenkarte vor (R-7). Akte Blau wählt sie bei B-8 in der "
-         "Web-App und hört die Mailbox ab."),
+        ("B-8", "Die Mailbox", "Akte Rot hat Böttchers Visitenkarte (R-7), aber zwei Ziffern sind verwischt. Akte Blau hat die Nummer "
+         "auch, nur nicht ganz. Setzt sie zusammen, dann wählt Akte Blau bei B-8 in der Web-App und hört die Mailbox ab."),
     ]
     for no, t, d in items:
         h = B.lines_h(d, "Serif", 10.4, B.W - B.ML - B.MR - 120, 14.6) + 40
@@ -147,11 +162,14 @@ def r7():
     c.setFillGray(0.1); c.setFont("SansB", 15); c.drawString(-cw / 2 + 16, ch / 2 - 40, n)
     c.setFont("Sans", 9); c.setFillGray(0.35); c.drawString(-cw / 2 + 16, ch / 2 - 56, t1)
     c.setFillGray(0.2); c.setFont("Sans", 9); c.drawString(-cw / 2 + 16, -ch / 2 + 36, t2)
-    c.setFont("SansB", 11); c.drawString(-cw / 2 + 16, -ch / 2 + 18, t3)
+    smudged(-cw / 2 + 16, -ch / 2 + 18, t3, "SansB", 11)
+    # Kaffeerand
+    c.setStrokeColorRGB(0.55, 0.38, 0.2); c.setStrokeAlpha(0.45); c.setLineWidth(3)
+    c.circle(cw / 2 - 52, -ch / 2 + 30, 34, fill=0, stroke=1); c.setStrokeAlpha(1)
     c.restoreState(); c.setFillGray(0)
     B.text(x0 + cw + 30, y0 + ch - 10, B.W - B.MR - 40 - (x0 + cw + 30),
-           "Die Visitenkarte gab Herr Böttcher bei der Vernehmung ab. Lest Akte Blau die Handynummer vor – damit öffnet "
-           "sie seine Mailbox (B-8).", "SerifI", 10, 14)
+           "Die Visitenkarte gab Herr Böttcher bei der Vernehmung ab. " + A.VISITENKARTE_NOTE +
+           " Lest Akte Blau vor, was ihr lesen könnt – damit öffnet sie seine Mailbox (B-8).", "SerifI", 10, 14)
     B.new_page()
 
 
@@ -274,7 +292,7 @@ def b8():
     c.setFillGray(1); c.setFont("SansB", 12); c.drawCentredString(px + pw / 2, py + 36, "☎" if False else "▶"); c.setFillGray(0)
     tx = px + pw + 30; tw = B.W - B.MR - 40 - tx
     c.setFont("SansB", 12); c.drawString(tx, y - 20, "So geht's")
-    yy = B.text(tx, y - 40, tw, "1. Akte Rot liest euch die Handynummer von Böttchers Visitenkarte vor (R-7).\n"
+    yy = B.text(tx, y - 40, tw, "1. Akte Rot liest euch die Visitenkarte vor (R-7). Zwei Ziffern fehlen dort. Sucht die Nummer auch in euren Akten.\n"
                 "2. Öffnet in der Web-App B-8 (oder scannt den Code) und tippt die Nummer ein.\n3. Hört die Nachricht ab. Ihr dürft sie Akte Rot vorspielen.",
                 "Serif", 10.4, 14.6, gap=5)
     B.qr(tx + (tw - 110) / 2, yy - 130, 110, B.PORTAL + "#b8", "portal")
@@ -332,7 +350,15 @@ def b10():
     c.setFont("SansB", 11.5); c.drawString(B.ML + 14, yy, "Wer hat welchen Schlüssel?"); yy -= 18
     for k, v in A.SCHLUESSEL:
         c.setFont("FormB", 8.8); c.drawString(B.ML + 14, yy, k.upper())
-        yy = B.text(B.ML + 200, yy, bw - 220, v, "Form", 9.4, 12.4, gap=0) - 7
+        if "?" in v:
+            nm, rest = v.split(", ", 1); nr, note = rest.split(" (", 1)
+            c.setFont("Form", 9.4); c.drawString(B.ML + 200, yy, nm + ",")
+            c.setFillGray(0.38)
+            xe = smudged(B.ML + 200 + pdfmetrics.stringWidth(nm + ", ", "Form", 9.4), yy, nr, "SerifBI", 10.4, blot=(0.8, 0.8, 0.8))
+            c.setFillGray(0); c.setFont("Form", 7.6); c.drawString(xe + 6, yy, "(" + note)
+            yy -= 19
+        else:
+            yy = B.text(B.ML + 200, yy, bw - 220, v, "Form", 9.4, 12.4, gap=0) - 7
     B.fc(B.INK); c.setFont("SerifBI", 14); c.drawString(B.ML + 14, y - bh + 22, "A. Wohlfahrt"); c.setFillGray(0)
     c.setFont("Form", 8.4); c.drawString(B.ML + 120, y - bh + 22, "Schriftführerin")
     B.new_page()
@@ -374,6 +400,75 @@ def b11():
     B.new_page()
 
 
+def r12():
+    B.akte_tab("rot")
+    y = B.doc_head("R-12  ·  AKTE ROT", "Wem gehört Spur C?", "Kriminaltechnik Seebrück · Abgleich der Schuhspuren, Sonntag, 27.09.")
+    y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.SCHUH_INTRO, "Serif", 10.4, 14.6) - 8
+    bw = B.W - B.ML - B.MR - 40
+    c.setFont("SansB", 11.5); c.drawString(B.ML, y, "Befund Spur C"); y -= 18
+    for k, v in A.SCHUH_BEFUND:
+        c.setFont("FormB", 9); c.drawString(B.ML, y, k.upper())
+        y = B.text(B.ML + 90, y, bw - 90, v, "Form", 9.6, 13, gap=0) - 8
+    y -= 4
+    c.setFont("SansB", 11.5); c.drawString(B.ML, y, "Schuhgrößen der Personen in der Tatnacht"); y -= 8
+    rh = 21; th = rh * (len(A.SCHUH_LISTE) + 1)
+    c.setStrokeGray(0.6); c.setLineWidth(0.6)
+    cols = [B.ML, B.ML + 190, B.ML + 260, B.ML + bw]
+    c.setFillColorRGB(0.92, 0.92, 0.9); c.rect(B.ML, y - rh, bw, rh, fill=1, stroke=0); c.setFillGray(0)
+    for i, hd in enumerate(["Person", "Größe", "Zuordnung"]):
+        c.setFont("FormB", 9); c.drawString(cols[i] + 8, y - 14.5, hd.upper())
+    yy = y - rh
+    for n, g, z in A.SCHUH_LISTE:
+        if g in ("37", "38"):
+            c.setFillColorRGB(1, 0.95, 0.75); c.rect(B.ML, yy - rh, bw, rh, fill=1, stroke=0); c.setFillGray(0)
+        c.setFont("Form", 9.8); c.drawString(cols[0] + 8, yy - 14.5, n)
+        c.setFont("MonoB", 10); c.drawString(cols[1] + 8, yy - 14.5, g)
+        c.setFont("Form", 9.2); c.setFillGray(0.35); c.drawString(cols[2] + 8, yy - 14.5, z); c.setFillGray(0)
+        yy -= rh
+    for k in range(len(A.SCHUH_LISTE) + 2):
+        c.line(B.ML, y - k * rh, B.ML + bw, y - k * rh)
+    for x in cols:
+        c.line(x, y, x, y - th)
+    y -= th + 22
+    c.setFillColorRGB(0.99, 0.95, 0.85); h = B.lines_h(A.SCHUH_NOTE, "Serif", 10.2, bw - 28, 14) + 26
+    c.roundRect(B.ML, y - h, bw, h, 6, fill=1, stroke=0); c.setFillGray(0)
+    B.text(B.ML + 14, y - 18, bw - 28, A.SCHUH_NOTE, "Serif", 10.2, 14, gap=0)
+    B.new_page()
+
+
+def b12():
+    B.flip(); B.akte_tab("blau")
+    y = B.doc_head("B-12  ·  AKTE BLAU", "Gaststätte Seeklause", "Kassenbon Tisch 4 und Befragung des Wirts")
+    y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.BON_INTRO, "SerifI", 10.2, 14) - 10
+    # Kassenbon
+    rw, lh = 190, 13.5
+    rh = lh * len(A.BON) + 30
+    x0 = B.ML + 10
+    c.saveState(); c.translate(x0 + rw / 2, y - rh / 2); c.rotate(2)
+    c.setFillColorRGB(0.2, 0.14, 0.08); c.setFillAlpha(0.2); c.rect(-rw / 2 + 4, -rh / 2 - 4, rw, rh, fill=1, stroke=0); c.setFillAlpha(1)
+    c.setFillColorRGB(0.995, 0.99, 0.97); c.setStrokeGray(0.85); c.rect(-rw / 2, -rh / 2, rw, rh, fill=1, stroke=1)
+    yy = rh / 2 - 22
+    for t, st in A.BON:
+        c.setFillGray(0.15)
+        if st == "c":
+            c.setFont("Mono", 8.6); c.drawCentredString(0, yy, t)
+        elif st == "b":
+            c.setFont("MonoB", 9.4); c.drawString(-rw / 2 + 14, yy, t)
+        elif t:
+            c.setFont("Mono", 8.6); c.drawString(-rw / 2 + 14, yy, t)
+        yy -= lh
+    c.restoreState(); c.setFillGray(0)
+    tx = x0 + rw + 34; tw = B.W - B.MR - 40 - tx
+    c.setFont("SansB", 11.5); c.drawString(tx, y - 12, "Was wir wissen")
+    B.text(tx, y - 30, tw, "Die Kasse der Seeklause druckt die Uhrzeit, wenn ein Tisch bezahlt. Tisch 4 ist der Ecktisch am Fenster, "
+           "von dort sieht man auf den Parkplatz – nicht auf den Steg.", "Serif", 10.2, 14)
+    y -= rh + 34
+    c.setFont("SansB", 11.5); c.drawString(B.ML, y, "Befragung des Wirts")
+    y = head_line(y - 16, A.WIRT_HEAD, 8.4)
+    qa_block(y, A.WIRT, size=9.6, lead=13.2)
+    B.new_page()
+
+
 # ---------------- Gemeinsam hinten ----------------
 def sheet():
     y = B.doc_head("AKT 2  ·  FÜR BEIDE", "Ermittlerbogen", "Wer sagt die Wahrheit – und wer nicht?")
@@ -401,7 +496,7 @@ def solve():
     yy = y - 70
     for i, t in enumerate(["Kreuzt gemeinsam je eine Antwort an.",
                            "Einer von euch öffnet in der Web-App „Akt 2 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht.",
-                           "Bei „Richtig!“ geht es auf Seite 44 weiter. Jeder Fehlversuch kostet 2 Punkte."], 1):
+                           "Bei „Richtig!“ geht es auf Seite 46 weiter. Jeder Fehlversuch kostet 2 Punkte."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(B.ML + 18, yy, f"{i}.")
         yy = B.text(B.ML + 36, yy, bw - 36 - 160, t, "Serif", 10.6, 14.6, gray=1, gap=5)
     c.setFillGray(0)
@@ -418,10 +513,12 @@ def help_page():
     B.qr(B.W - B.MR - 112, y - 30, 104, B.PORTAL + "#hints2", "portal")
     y -= 40
     c.setFont("SansB", 12); c.drawString(B.ML, y, "Und wenn ein Rätsel klemmt?"); y -= 18
-    tips = [("UV-Lampe (R-8)", "Leuchten drei verschiedene Tasten, aber der Code hat vier Stellen? Dann kommt eine Ziffer zweimal vor. "
-             "Herr Lenz sagt, welches Jahr es ist. Die Chronik in Akte Blau nennt es."),
-            ("Alte Karte (R-10)", "Norden ist auf beiden Bildern oben. Sucht auf dem Luftbild dieselbe Ecke des Sees wie auf der Karte."),
-            ("Mailbox (B-8)", "Die Nummer hat 11 Ziffern und beginnt mit 0171. Leerzeichen sind egal.")]
+    tips = [("UV-Lampe (R-8)", "Drei Tasten leuchten, der Code hat vier Stellen: Eine Ziffer kommt zweimal vor. "
+             "Vorsicht, in der Chronik (B-10) passen zwei Jahre. Herr Lenz (R-6) sagt genau, welches gemeint ist. Ab dem zweiten Fehlversuch kostet jeder Versuch 1 Punkt."),
+            ("Alte Karte (R-10)", "Norden ist auf beiden Bildern oben. Den Steg gab es 1996 noch nicht – orientiert euch an der Gaststätte "
+             "und der alten Tankstelle. Jeder Fehltipp kostet 1 Punkt."),
+            ("Mailbox (B-8)", "Die Nummer hat 11 Ziffern. „+49“ ist die Vorwahl für Deutschland und ersetzt die erste 0. "
+             "Legt beide Bruchstücke untereinander.")]
     for t, d in tips:
         c.setFont("SansB", 10.8); c.drawString(B.ML, y, t)
         y = B.text(B.ML, y - 15, B.W - B.ML - B.MR - 150, d, "Serif", 10.2, 14, gap=0) - 12
@@ -469,6 +566,7 @@ def build(mod):
     r9(); b9()               # 34 | 35
     r10(); b10()             # 36 | 37
     r11(); b11()             # 38 | 39
-    sheet(); solve()         # 40 | 41
-    help_page(); B.notes_page()   # 42 | 43
-    solution()               # 44
+    r12(); b12()             # 40 | 41
+    sheet(); solve()         # 42 | 43
+    help_page(); B.notes_page()   # 44 | 45
+    solution()               # 46
