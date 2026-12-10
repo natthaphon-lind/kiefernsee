@@ -94,13 +94,13 @@ VERHOER_INTRO = ("Vernehmungsraum 2, Kriminalpolizei Seebrück. Dienstag, 10:00 
 VERHOER = [
     ("Ich war die ganze Nacht ni am Steg. Ums Vorzelt rum, bis zu den Mülltonnen, Hubert suchen. Mehr ni.",
      ["B-13", "B-14"],
-     "(Sie schaut auf das Bild. Ihre Hände rutschen von der Handtasche.) Des … des kann jeder sein, da auf dem Film.",
+     "(Sie schaut auf das Bild. Ihre Hände rutschen von der Handtasche.) Das … das kann jeder sein, da auf dem Film.",
      "Zeigt ihr, dass sie um Mitternacht unterwegs zum Steg war – oder dass der Steg an ihr klebt."),
     ("Und den Zettel? Den kann jeder geschrieben haben. Die Blöcke lagen doch bei der Versammlung auf allen Tischen.",
      ["R-14"],
      "(Lange Pause.) Aus meinem Block. Nu ja. Ich schreib ja viel.",
      "Woher stammt der Zettel genau? Es gibt einen Block, in dem er noch steckt."),
-    ("Ich hab den Mann ni angefasst. Der is ausgerutscht, auf der nassen Farbe. Des war doch alles noch ni trocken.",
+    ("Ich hab den Mann ni angefasst. Der is ausgerutscht, auf der nassen Farbe. Das war doch alles noch ni trocken.",
      ["R-17"],
      "(Sie greift an den Ärmel ihrer Strickjacke.) Ich wollt doch nur, dass er weggeht von mir.",
      "Was sagt die Rechtsmedizin über die Verletzungen an seiner Brust und unter seinen Fingernägeln?"),
@@ -114,10 +114,10 @@ VERHOER = [
      "Wo war Hubert, und was steckte in ihm?"),
 ]
 BLOCKS = [
-    "Nu und? Des beweist gar nischt.",
-    "Da gucken Se mal genauer hin, Frau Kommissarin. Des hat mit mir nischt zu tun.",
-    "Sie wollen mir was anhängen, gell? Weil ich ne alte Frau bin.",
-    "Des kenn ich ni. Was soll ich denn dazu sagen?",
+    "Nu und? Das beweist gar nischt.",
+    "Da gucken Se mal genauer hin, Frau Kommissarin. Das hat mit mir nischt zu tun.",
+    "Sie wollen mir was anhängen, nu? Weil ich ne alte Frau bin.",
+    "Das kenn ich ni. Was soll ich denn dazu sagen?",
 ]
 GESTAENDNIS = [
     ("Teil 1 · Warum",
