@@ -72,7 +72,10 @@ ROT=(0.76,0.16,0.14); BLAU=(0.15,0.36,0.63); NIGHT=(0.07,0.13,0.22); LAKE=(0.60,
 GRASS=(0.87,0.93,0.82); SAND=(0.96,0.89,0.70); INK=(0.10,0.20,0.55); CUR=[None]
 def fc(col): c.setFillColorRGB(*col)
 def sc(col): c.setStrokeColorRGB(*col)
-c = SymCanvas(OUT, pagesize=(W, H))
+# Alle Schriften eingebettet (KDP): Standard-Schrift der Seite und der QR-Grafiken auf eigene TTF umstellen
+from reportlab.graphics import shapes as _shapes
+_shapes.STATE_DEFAULTS["fontName"] = "Form"
+c = SymCanvas(OUT, pagesize=(W, H), initialFontName="Form", initialFontSize=10)
 c.setTitle("Ermittlungsfall Campingplatz – Akt 1 und 2 (Prototyp)")
 c.setAuthor("Natthaphon Lind")
 PAGE = [1]
@@ -261,15 +264,17 @@ RULES = [
      "Das Buch ist eure Hauptakte: Hier stehen alle Spuren, euer Ermittlerbogen und die Auflösung. Das "
      "Ermittlerportal ergänzt es mit Tonaufnahmen, Fotos und der Prüfung eurer Antworten. Zum Start scannt ihr "
      "den QR-Code im Brief der Kommissarin, dort steht auch das Kennwort. Danach findet ihr alles im Menü der Web-App – die QR-Codes im Buch sind nur Abkürzungen. Jeder braucht dafür sein eigenes Handy."),
-    ("Fragen und Hilfe",
+    ("Vier Teile: drei Akte und das Finale",
      "Jeder Akt endet mit drei Fragen. Einigt euch auf die Antworten und prüft sie im Portal (Seite 21). "
-     "Hängt ihr fest, helfen Hinweise in drei Stufen: kleiner Tipp, großer Tipp, Lösung."),
+     "Hängt ihr fest, helfen Hinweise in drei Stufen: kleiner Tipp, großer Tipp, Lösung. Im Finale schreibt ihr "
+     "die Anklage und sitzt mit im Verhör: Bei jeder Lüge legt ihr das passende Beweisstück vor – per Aktenetikett "
+     "unten rechts auf jeder Akte."),
     ("Das Duell",
      "Jeder Akt startet mit 10 Punkten. Jeder Fehlversuch beim Prüfen kostet 2 Punkte, jede Hinweisstufe 1 Punkt – das "
      "Portal zählt automatisch mit. Nach jedem Akt versiegelt jeder im Portal geheim seinen Hauptverdacht. Akte Rot "
      "ist die Spielleitung: Akte Blau übergibt Verdacht und Punkte per QR-Code an Akte Rot."),
     ("Eure Laufbahn",
-     "Ihr startet als Kommissaranwärterin oder Kommissaranwärter. Am Ende des Falls gibt es Sterne – die meisten für den, "
+     "Ihr startet als Kommissaranwärterin oder Kommissaranwärter. Nach dem Finale gibt es Sterne – die meisten für den, "
      "der am frühesten richtig lag – und mit genug Sternen eure Beförderung samt Ermittlerausweis. Jeder Fall der Reihe "
      "zählt: Auf demselben Handy macht die Web-App automatisch weiter, auf einem neuen gebt ihr eure Dienstnummer ein."),
 ]
@@ -281,7 +286,7 @@ def rules_page():
         fc(NIGHT); c.circle(ML + 11, y + 4, 11, fill=1, stroke=0)
         c.setFillGray(1); c.setFont("SansB", 11); c.drawCentredString(ML + 11, y, str(i)); c.setFillGray(0)
         c.setFont("SansB", 12); c.drawString(ML + 32, y, h)
-        y = text(ML + 32, y - 17, W - MR - ML - 32, t, "Serif", 10.2, 14.1) - 6
+        y = text(ML + 32, y - 17, W - MR - ML - 32, t, "Serif", 10, 13.3) - 4
     y -= 4
     c.setFillColorRGB(1, 0.95, 0.80); c.setStrokeColorRGB(0.85, 0.7, 0.4); c.roundRect(ML, y - 78, W - ML - MR, 78, 4, fill=1, stroke=1)
     c.setFillGray(0); c.setFont("SansB", 10); c.drawString(ML + 12, y - 18, "Ihr braucht")
