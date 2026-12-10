@@ -212,6 +212,27 @@ def stamp(x, y, s, ang=-6, size=13):
     c.setFont("SansB", size); c.drawCentredString(0, -size * 0.1, s); c.restoreState()
 
 
+# ================= Bonus „Der Umschlag“: Notizzettel =================
+BONUS_R2 = ("Nachtrag KHK Wendland: Das Schloss liegt jetzt eingetütet bei mir. Die eingravierte Nummer "
+            "sehen Sie auf dem Foto vorn auf dem Aktendeckel. Lesbar ist nur der Anfang.")
+BONUS_B1 = ("Notiz KHK Wendland: Den Rest der Nummer vom Bootsschloss „Chantal“ hat mir der Hersteller "
+            "durchgegeben. Ich habe ihn hinten auf den Aktendeckel geschrieben, mit Bleistift.")
+BONUS_FOOT = "→ Bonus im Portal"
+
+
+def sticky(x, y, w, s, ang=2.5, size=10.5, lead=14):
+    """Gelber Notizzettel, (x, y) = linke obere Ecke."""
+    h = lines_h(s, "SerifBI", size, w - 24, lead) + 44
+    c.saveState(); c.translate(x, y); c.rotate(ang)
+    c.saveState(); c.setFillColorRGB(0, 0, 0, 0.12); c.rect(3, -h - 3, w, h, fill=1, stroke=0); c.restoreState()
+    c.setFillColorRGB(1.0, 0.93, 0.55); c.rect(0, -h, w, h, fill=1, stroke=0)
+    c.setFillColorRGB(0.98, 0.86, 0.38); c.rect(0, -14, w, 14, fill=1, stroke=0)
+    fc(INK); text(12, -30, w - 24, s, "SerifBI", size, lead, gap=0)
+    c.setFont("SansB", 8.4); c.setFillGray(0.3); c.drawString(12, -h + 12, BONUS_FOOT)
+    c.restoreState()
+    return h
+
+
 def photo(name, x, y, w, h=None, crop=None, border=True, caption=None):
     """Foto einsetzen. (x, y) = linke untere Ecke. crop = (l, o, r, u) als Anteile."""
     im = Image.open(IMG + name)
@@ -545,6 +566,8 @@ def r2():
     ph = pw / 1.5
     photo("asservat.jpg", ML + 5, y - 20 - ph, pw, ph,
           caption="Lichtbild 2: Asservat Nr. 8 auf dem Bootssteg, Sa 26.09., 07:25 Uhr")
+    sx = ML + 5 + pw + 26
+    sticky(sx, y - 30, W - MR - sx - 6, BONUS_R2, ang=2, size=10, lead=13.5)
     new_page()
 
 
@@ -693,6 +716,7 @@ def b1():
     y = form_table(ML, y, W - ML - MR - 20, PROTO, lw=86, size=9.8, lead=13.4)
     fc(INK); c.setFont("SerifBI", 15); c.drawString(ML + 10, y - 34, "A. Wohlfahrt"); c.setFillGray(0)
     c.setFont("Form", 9); c.drawString(ML, y - 50, "Angelika Wohlfahrt, Schriftführerin")
+    sticky(W - MR - 250, y - 20, 230, BONUS_B1, ang=-3, size=10.5, lead=14)
     new_page()
 
 

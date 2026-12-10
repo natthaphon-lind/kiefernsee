@@ -75,7 +75,8 @@ def game_js(suspects, portal):
   function myName(){try{return localStorage.getItem(NKEY)||""}catch(e){return ""}}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function who(kind,n){return "Akte "+kind+(n?" ("+n+")":"")}
-  function ded(a){var d=G.ded[a]||{c:0,h:0};return d.c*2+d.h}
+  function rawDed(a){var d=G.ded[a]||{c:0,h:0};return d.c*2+d.h}
+  function ded(a){var r=rawDed(a);return (G.bonus&&G.bonus.a===a)?Math.max(0,r-1):r}
   function sealed(a){return !!G.seal[a]}
   function unlocked(){var a=1;while(a<MAXACT&&G.seal[a])a++;return a}
   function cur(){var a=1;while(a<MAXACT&&G.seal[a]&&G.solved[a+1])a++;return a}
@@ -118,7 +119,9 @@ def game_js(suspects, portal):
     refresh:function(){ refresh() },
     state:function(){ return G },
     dedAct:function(a){ return ded(a) },
-    importCode:function(c,n){ return take(c,n) }
+    importCode:function(c,n){ return take(c,n) },
+    bonus:function(){ if(G.bonus) return {already:true,a:G.bonus.a}; var a=unlocked(); if(sealed(a)) return {late:true};
+      G.bonus={a:a}; save(); score(); return {a:a,had:rawDed(a)>0} }
   };
 
   function hhmm(){var d=new Date();return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}

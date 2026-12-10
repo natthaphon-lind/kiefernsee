@@ -62,6 +62,25 @@ front = Image.new("RGB", (fw, fh))
 front.paste(tmp.crop((cut, 0, cut + fw, fh - SHIFT)), (0, SHIFT))
 front.paste(tmp.crop((cut, 0, cut + fw, SHIFT)).transpose(Image.FLIP_TOP_BOTTOM), (0, 0))  # nur im Beschnitt
 front = front.filter(ImageFilter.UnsharpMask(radius=1.2, percent=40, threshold=2))
+
+
+def engrave(img, txt, cx, cy, height, angle):
+    """Bonus-Rätsel: Nummer in das Vorhängeschloss gravieren (dunkle Kerbe + helle Kante)."""
+    from PIL import ImageDraw, ImageFont
+    f = ImageFont.truetype(FONTS + "LiberationSans-Bold.ttf", int(height * 1.35))
+    pad = int(height)
+    w = int(f.getlength(txt)) + 2 * pad
+    layer = Image.new("RGBA", (w, int(height * 2) + 2 * pad), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    d.text((pad + 2, pad + 3), txt, font=f, fill=(255, 236, 180, 120))   # Lichtkante
+    d.text((pad, pad), txt, font=f, fill=(70, 45, 12, 190))              # Kerbe
+    layer = layer.filter(ImageFilter.GaussianBlur(0.9))
+    layer = layer.rotate(angle, resample=Image.BICUBIC, expand=True)
+    img.paste(layer, (int(cx - layer.width / 2), int(cy - layer.height / 2)), layer)
+
+
+# Bonus „Der Umschlag“: Anfang der Schloss-Nummer 47319 (Rest „…19“ steht hinten mit Bleistift)
+engrave(front, "Nr. 473", *[float(v) for v in os.environ.get("LOCK", "1050,2915").split(",")], 34, -8.5)
 front.save(WORK + "front_300dpi.jpg", quality=95, subsampling=0, dpi=(DPI, DPI))
 c.drawImage(WORK + "front_300dpi.jpg", SPINE_R, 0, front_w_in * IN, H)
 
@@ -169,6 +188,10 @@ c.saveState(); c.setFillColorRGB(0, 0, 0, 0.35); c.rect(3, -4, sw, 40, fill=1, s
 c.setFillColorRGB(*PAPER_C); c.rect(0, 0, sw, 40, fill=1, stroke=0)
 c.setFillColorRGB(0.14, 0.14, 0.14); c.setFont("Mono", 19.5)
 c.drawCentredString(sw / 2, 13, "Zwei Ermittler. Zwei Akten. Ein Täter.")
+# Bonus „Der Umschlag“: Rest der Schloss-Nummer, mit Bleistift ans Streifenende gekritzelt
+c.saveState(); c.translate(sw - 22, 6); c.rotate(-7)
+c.setFillColorRGB(0.42, 0.42, 0.44); c.setFont("LoraI", 12); c.drawCentredString(0, 0, "…19")
+c.restoreState()
 c.restoreState()
 
 y = TOP - 66
