@@ -20,7 +20,8 @@ DATE_LINE = "Sonntag, 27. September"
 LAGEBERICHT = (
     "Liebe Kollegin, lieber Kollege,\n"
     "gute Arbeit gestern. Wir wissen jetzt: Holger Brandner wurde zwischen 23:30 und 0:30 Uhr am Bootssteg "
-    "niedergeschlagen, und seine rote Mappe mit dem Vorvertrag ist verschwunden. Ein Unfall war das nicht.\n"
+    "mit dem Kopf auf die Stegkante geschlagen und ertrunken. Seine rote Mappe mit dem Vorvertrag ist verschwunden, "
+    "und jemand hat das Boot losgemacht. Ein einfacher Unfall war das nicht.\n"
     "Seit gestern Nachmittag haben wir vernommen, durchsucht und getaucht. Ich habe euch alles kopiert. "
     "Drei Dinge lassen mich nicht los: Wie ist das Kettenschloss aufgegangen, ohne aufgebrochen zu werden? "
     "Was wollte jemand Brandner nachts zeigen, das „den Preis ordentlich drückt“? Und: Mindestens eine Person "
@@ -72,8 +73,8 @@ MARCO = [
     ("F", "Wer kann den Schlüsselkasten in der Rezeption öffnen?"),
     ("A", "Der Chef und ich. Es gibt einen Code. Das Jahr, in dem der Chef den Platz übernommen hat – das kann er sich merken."),
     ("F", "Und die Bootsschlüssel?"),
-    ("A", "Hängen in Fach 3. Beide an einem Ring, Kevin und Chantal. Das Schloss am Steg hab ich Freitagabend um "
-          "sieben selbst zugemacht, das schwör ich."),
+    ("A", "Hängen in Fach 3. Beide an einem Ring, Kevin und Chantal. Das Schloss am Steg hab ich Freitag "
+          "kurz vor sieben selbst zugemacht, vor der Versammlung. Das schwör ich."),
     ("F", "Sie haben den Steg am Donnerstag gestrichen?"),
     ("A", "Ja. Grau, Lärche. Hab vorne am Stegende angefangen und mich rückwärts zum Ufer gearbeitet. Freitagnacht war der noch "
           "nicht ganz trocken."),
@@ -99,8 +100,8 @@ BOETTCHER = [
     ("F", "Wie erreichen wir Sie, falls wir noch Fragen haben?"),
     ("A", "Hier, meine Karte. Das Handy hat Ihr Kollege ja schon. Auf die Mailbox komm ich trotzdem drauf, wenn ich die Nummer wähle."),
 ]
-VISITENKARTE = ("Mark Böttcher", "Campingplatz am Kiefernsee · Inhaber", "Seeweg 1 · 17259 Seebrück", "Mobil 0171 638 42 15")
-MAILBOX_NUMBER = "01716384215"
+VISITENKARTE = ("Mark Böttcher", "Campingplatz am Kiefernsee · Inhaber", "Seeweg 1 · 23999 Seebrück", "Mobil 0171 392 00 15")
+MAILBOX_NUMBER = "01713920015"
 
 KASTEN_INTRO = ("Im Flur der Rezeption hängt ein Schlüsselkasten mit Zahlenschloss. Der Flur ist nachts abgeschlossen. "
                 "Schlüssel dafür haben laut Liste: Platzleitung, Hausmeister und der Vereinsraum der Dauercamper.\n"
@@ -114,12 +115,12 @@ KASTEN_FUND = [
 KASTEN_CODE = "1996"
 KASTEN_LOG = [
     ("Fr 25.09.", "07:12", "Code Platzleitung/Hausmeister", "Fach 1 geöffnet"),
-    ("Fr 25.09.", "18:55", "Code Platzleitung/Hausmeister", "Fach 3 geöffnet"),
-    ("Fr 25.09.", "19:02", "Code Platzleitung/Hausmeister", "Fach 3 geöffnet"),
+    ("Fr 25.09.", "18:41", "Code Platzleitung/Hausmeister", "Fach 3 geöffnet"),
+    ("Fr 25.09.", "18:49", "Code Platzleitung/Hausmeister", "Fach 3 geöffnet"),
     ("Fr 25.09.", "23:09", "Code Platzleitung/Hausmeister", "Fach 3 geöffnet"),
     ("Sa 26.09.", "08:47", "Code Platzleitung/Hausmeister", "Fach 3 geöffnet (Polizei, Kontrolle: leer)"),
 ]
-KASTEN_LOG_NOTE = ("18:55/19:02: Hausmeister Lenz holt den Schlüssel und hängt ihn nach dem Abschließen zurück (bestätigt). "
+KASTEN_LOG_NOTE = ("18:41/18:49: Hausmeister Lenz holt den Schlüssel und hängt ihn nach dem Abschließen zurück (bestätigt). "
                    "23:09: unbekannt. Es gibt nur einen Code für Platzleitung und Hausmeister.")
 
 ZETTEL_INTRO = ("Gefunden am Samstag, 26.09., im Papierkorb von Mietchalet 3, zerknüllt. Kariertes Papier, "
@@ -145,7 +146,7 @@ TAUCHER = [
     ("Weitere Funde", "Keine Mappe, kein Bootsschlüssel, kein Tatwerkzeug."),
     ("Bewertung", "Verdacht auf Altlast im Schilf. Werden weitere Fässer bestätigt, müssen sie geborgen und der Boden saniert werden."),
 ]
-TAUCHER_PHOTO_CAP = "Lichtbild 3: Geborgenes Fass (Spur 4), Sa 26.09., 14:10 Uhr"
+TAUCHER_PHOTO_CAP = "Lichtbild 7: Geborgenes Fass, Sa 26.09., 14:10 Uhr"
 
 STEG_INTRO = ("Weil die Lasur am Freitagabend noch nicht ganz trocken war (R-6), sind auf dem Steg Abdrücke geblieben. "
               "Die Spurensicherung hat sie am Samstagmorgen gesichert.")
@@ -154,6 +155,7 @@ STEG_SPUREN = [
     ("Spur B", "Lederslipper, Gr. 44, nur hin bis zum Stegende – das Opfer"),
     ("Spur C", "Gr. 37/38, grobes Profil mit runden Noppen (vermutlich Gartenclogs), hin bis zum Stegende und zurück – unbekannt"),
     ("Spur D", "Hundepfoten, klein, vom Ufer bis zum Stegende – vermutlich Pepper (Novas Story, 1:28)"),
+    ("Spur E", "Arbeitsschuhe, Gr. 46, hin bis zur Kette und zurück, schon angetrocknet und damit älter – Marco Lenz (Abschließen gegen 18:45, abgeglichen)"),
 ]
 SIGGI_HEAD = "Samstag, 26.09., 16:20 Uhr, Parzelle 14. Befragung durch KK Brüggemann"
 SIGGI = [
@@ -192,7 +194,7 @@ MAILBOX = ("Guten Tag, Herr Böttcher, hier ist Frau Engel von der Sparkasse See
            "unterschrieben ist, müssen wir leider die Zwangsversteigerung einleiten. Bitte rufen Sie mich zurück. Danke.")
 
 NOVA_INTRO = ("Frau Sommer hat uns am Samstagabend freiwillig ihre Direktnachrichten gezeigt. "
-              "„Ich hab nichts zu verbergen“, sagt sie. „Er schon.“")
+              "„Ich hab nichts zu verbergen“, sagt sie.")
 NOVA_DM = [
     ("FREITAG, 25. SEPTEMBER", None, None),
     ("m.lenz.repariert", "21:40", "Du warst heute die Einzige, die gelacht hat."),

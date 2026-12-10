@@ -102,10 +102,10 @@ def draw(c, x0, y0, mw, mh):
           (0.5, 0.13), (0.62, 0.115), (0.8, 0.12), (0.78, 0.13), (0.84, 0.32), (1.0, 0.32)]
     gpoints(gp)
     # Gebäude
-    house(0.09, 0.07, 0.1, 0.07, "3")              # Gaststätte
+    house(0.09, 0.07, 0.1, 0.07)              # Gaststätte
     house(0.26, 0.08, 0.04, 0.035)                  # Nebengebäude
-    house(0.84, 0.05, 0.07, 0.045, "7")             # Tankstelle
-    house(0.235, 0.86, 0.055, 0.045, "1")           # Rezeption
+    house(0.84, 0.05, 0.07, 0.045)             # Tankstelle
+    house(0.235, 0.86, 0.055, 0.045)           # Rezeption
     house(0.31, 0.86, 0.03, 0.03)                   # Sanitär
     house(0.3, 0.3, 0.05, 0.03)                     # Sanitär Zeltwiese
     # Steg
@@ -124,6 +124,14 @@ def draw(c, x0, y0, mw, mh):
     a, b = P(0.005, 0.985); c.drawString(a, b, "5384610")
     a, b = P(0.0, 0.62); c.saveState(); c.translate(a + 7, b); c.rotate(90); c.drawString(0, 0, "4512088"); c.restoreState()
     c.restoreState()
+
+    # Nordpfeil (Norden oben, wie im Luftbild)
+    nx, ny = P(0.08, 0.8)
+    c.setFillColorRGB(1, 1, 1); c.setStrokeColorRGB(0.1, 0.1, 0.1); c.setLineWidth(0.7)
+    c.circle(nx, ny, 15, fill=1, stroke=1)
+    p = c.beginPath(); p.moveTo(nx, ny + 12); p.lineTo(nx - 5, ny - 8); p.lineTo(nx, ny - 4); p.lineTo(nx + 5, ny - 8); p.close()
+    c.setFillColorRGB(0.1, 0.1, 0.1); c.drawPath(p, fill=1, stroke=0)
+    c.setFont("FormB", 8); c.drawCentredString(nx, ny + 17, "N")
 
     # ----- Handeintragungen Hartwig (Kugelschreiber) -----
     red = (0.75, 0.12, 0.12); blue = (0.12, 0.22, 0.6)

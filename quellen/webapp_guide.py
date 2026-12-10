@@ -136,7 +136,7 @@ def page_play(B):
               (2, "Euer Dienstgrad", "Antippen öffnet euren Ermittlerausweis mit Dienstnummer."),
               (3, "Eure Akten", "Tippt auf R-1, R-2 … bzw. B-1, B-2 … Es sind dieselben Akten wie im Buch – "
                                 "dazu Fotos und Tonaufnahmen. Bei Tonaufnahmen tippt ihr auf ▶."),
-              (4, "Eure Punkte", "Ihr startet mit 10 Punkten. Die Web-App zieht automatisch ab: 2 Punkte für "
+              (4, "Eure Punkte", "Jeder Akt startet mit 10 Punkten. Die Web-App zieht automatisch ab: 2 Punkte für "
                                  "jeden Fehlversuch, 1 Punkt für jeden Hinweis.")]
     lx = x1 + pw + 26; lw = W - MR - lx
     ly = y - 10

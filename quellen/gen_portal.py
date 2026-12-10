@@ -7,7 +7,7 @@ import portal_career as PC
 import portal_akt2 as PA2
 
 E = html.escape
-OUT = "/home/claude/kiefernsee/index.html"
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "index.html")
 
 
 def rows_table(rows):
@@ -39,7 +39,7 @@ R1_ROWS = [
     ("Fundort", "Campingplatz am Kiefernsee, Nordostufer, Schilfgürtel. Wassertiefe ca. 60 cm."),
     ("Person", "Holger Brandner, 58 J., wohnhaft Frankfurt am Main. Gast in Mietchalet 3."),
     ("Auffindesituation", "Leiche in Bauchlage im Flachwasser, unmittelbar neben dem treibenden "
-     "Tretboot „Chantal“. Bekleidung: Jeans, Hemd, Sakko, Lederslipper."),
+     "Tretboot „Chantal“. Die Bugleine des Boots ist zweimal um sein rechtes Handgelenk geschlungen. Bekleidung: Jeans, Hemd, Sakko, Lederslipper."),
     ("Verletzungen", "Platzwunde am Hinterkopf, ca. 4 cm. Keine Abwehrverletzungen."),
     ("Rechtsmedizin (vorläufig)", "Dr. A. Okonkwo: Tod durch Ertrinken. Die Kopfverletzung entstand "
      "vor dem Eintritt ins Wasser, das Opfer war vermutlich bewusstlos. In der Wunde: mehrere kleine "
@@ -121,7 +121,7 @@ S["b4"] = card("b4", "B-4 · Gesichert vom Profil @nova.on.wheels, Gast auf Stel
                '<div class="story">'
                '<figure class="frame"><div class="bar"></div><div class="top"><span><b>nova.on.wheels</b> · 23:12</span><span>🌙</span></div>'
                '<a href="bilder/nova-2312.jpg" target="_blank" rel="noopener"><img src="bilder/nova-2312.jpg" loading="lazy" alt="Nachtaufnahme aus dem Van-Fenster: Vor der Rezeption – weißes Haus mit rotem Ziegeldach, links die geschlossene Schranke – steht eine Person, nur als Silhouette erkennbar, im hellen Lichtkegel einer Taschenlampe."></a>'
-               '<figcaption class="cap">Letzter Abend am Kiefernsee 🥲 So still hier nach der Versammlung. #vanlife #camping #seeblick</figcaption></figure>'
+               '<figcaption class="cap">Letzter Abend am Kiefernsee 🥲 Nach der Versammlung endlich Ruhe … bis auf den Schlager von nebenan 🎶 #vanlife #camping #nachtschicht</figcaption></figure>'
                '<figure class="frame"><div class="bar"></div><div class="top"><span><b>nova.on.wheels</b> · 01:28</span><span>🐶</span></div>'
                '<a href="bilder/nova-0128.jpg" target="_blank" rel="noopener"><img src="bilder/nova-0128.jpg" loading="lazy" alt="Nachtaufnahme am See: Ein kleiner weiß-brauner Hund springt durchs flache Wasser, es spritzt. Rechts unten der Rand des grauen Holzstegs."></a>'
                '<figcaption class="cap">1:28 Uhr. Pepper muss natürlich noch mal vom Steg in den See springen. PLATSCH. 🙄🐶 Sorry an alle Nachbarn!!</figcaption></figure>'
@@ -318,7 +318,7 @@ JS = r'''<script>
     var code=(a[0]-1)*16+(a[1]-1)*4+a[2];
     for(var i=0;i<3;i++){ if(a[i]!==RIGHT[i]){ if(window.__kgame) window.__kgame.wrong(); m.className="msg bad"; m.textContent="Hauptkommissarin Wendland schüttelt den Kopf. "+WRONG[i]+" (−2 Punkte)"; return } }
     if(window.__kgame) window.__kgame.right();
-    m.className="msg ok"; m.textContent="Richtig! Brandner wurde zwischen 23:30 und 0:30 Uhr am Bootssteg niedergeschlagen. Die rote Mappe ist verschwunden. Lest jetzt die Auflösung von Akt 1 im Buch (Seite 24). Danach versiegelt jeder unter „Akt abschließen“ seinen Hauptverdacht.";
+    m.className="msg ok"; m.textContent="Richtig! Brandner ist zwischen 23:30 und 0:30 Uhr am Bootssteg mit dem Kopf auf die Stegkante geschlagen und ertrunken. Die rote Mappe ist verschwunden. Lest jetzt die Auflösung von Akt 1 im Buch (Seite 24). Danach versiegelt jeder unter „Akt abschließen“ seinen Hauptverdacht.";
   });
   var H=[
     ["Frage 1 · Der Ort","Schaut genau, was in der Kopfwunde gefunden wurde. Wo auf dem Platz gibt es genau dieses Material?","Das Tretboot ist aus Kunststoff. Akte Blau weiß, welches Holz in dieser Woche grau gestrichen wurde.","Antwort 2: der Bootssteg. Die grau lasierten Lärchensplitter stammen vom frisch gestrichenen Steg."],
@@ -380,7 +380,7 @@ page = f'''<!doctype html>
 <div id="app" hidden style="display:flex;flex-direction:column;gap:16px">
 <div id="badge" class="badge rot"><span id="badgeTxt">◆ AKTE ROT</span><button id="switch" type="button">Akte wechseln</button></div>
 <button id="rankLine" type="button" data-view="ausweis" class="rankchip">Mein Ausweis</button>
-<div id="confirm" class="confirm" hidden><span>Wirklich die Akte wechseln? Dann seht ihr die Seiten der anderen Farbe.</span>
+<div id="confirm" class="confirm" hidden><span>Wirklich die Akte wechseln? Dann seht ihr die Seiten der anderen Farbe. Achtung: Auf einem Handy teilen sich beide Akten Punkte und Verdacht – fürs Duell braucht jeder sein eigenes Handy.</span>
 <button id="yesSwitch" type="button">Ja, wechseln</button><button id="noSwitch" type="button" class="ghost">Abbrechen</button></div>
 <div id="navRot"><div class="navlab">Eure Akte · Akt 1</div><nav class="menu" aria-label="Akte Rot, Akt 1">{nav(ROT_NAV, "rot")}</nav>
 <div data-akt2 hidden><div class="navlab">Akt 2 · Wer lügt?</div><nav class="menu" aria-label="Akte Rot, Akt 2">{nav(PA2.ROT_NAV2, "rot")}</nav></div></div>

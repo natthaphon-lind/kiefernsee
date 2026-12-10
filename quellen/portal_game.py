@@ -97,16 +97,19 @@ def game_js(suspects, portal):
   function score(){
     var r=role(), el=$("scoreTxt"), sub=$("scoreSub"); if(!el) return;
     var u=unlocked();
-    if(r==="rot"){ var t=START*u-dedAll()-blueAll(), parts=[];
-      for(var a=1;a<=u;a++){ parts.push("Akt "+a+": "+(START-ded(a)-(G.blue[a]?G.blue[a].d:0))+(G.blue[a]?"":(a===u?" (läuft)":" (Akte Blau fehlt noch)"))) }
-      el.textContent=t+" Punkte"; sub.textContent="Teamstand · "+parts.join(" · ")+(u>1?"":" · Abzüge von Akte Blau kommen am Ende des Akts dazu"); }
-    else { var d=dedAll(); el.textContent=(d?"−"+d:"0")+" Punkte"; sub.textContent="Eure Abzüge auf diesem Handy · gehen am Ende jedes Akts an Akte Rot"; }
+    var A=cur();
+    if(r==="rot"){ var parts=[];
+      for(var a=1;a<A;a++){ parts.push("Akt "+a+": "+(START-ded(a)-(G.blue[a]?G.blue[a].d:0))+" von "+START+(G.blue[a]?"":" (Akte Blau fehlt noch)")) }
+      el.textContent="Akt "+A+": "+(START-ded(A)-(G.blue[A]?G.blue[A].d:0))+" von "+START+" Punkten";
+      sub.textContent="Teamstand"+(parts.length?" · "+parts.join(" · "):"")+(G.blue[A]?"":" · Abzüge von Akte Blau kommen am Ende des Akts dazu"); }
+    else { el.textContent="Akt "+A+": "+(START-ded(A))+" von "+START+" Punkten"; sub.textContent="Nur die Abzüge auf diesem Handy · am Ende des Akts gehen sie an Akte Rot"; }
   }
 
   // ---------- Code-Prüfung und Hinweise anbinden ----------
   window.__kgame={
     wrong:function(a){ a=a||1; if(sealed(a)) return; G.ded[a]=G.ded[a]||{c:0,h:0}; G.ded[a].c++; save(); score() },
     right:function(a){ a=a||1; G.solved[a]=1; save(); refresh() },
+    penalty:function(a){ a=a||1; if(sealed(a)) return; G.ded[a]=G.ded[a]||{c:0,h:0}; G.ded[a].h++; save(); score() },
     hintOpened:function(id){ return !!G.hints[id] },
     openHint:function(id,a){ a=a||1; if(G.hints[id]||sealed(a)) return false; G.hints[id]=1; G.ded[a]=G.ded[a]||{c:0,h:0}; G.ded[a].h++; save(); score(); return true },
     sealed:function(a){ return sealed(a||1) },
@@ -135,7 +138,7 @@ def game_js(suspects, portal):
     var ts=$("teamSum"), lines=[], run=0;
     if(r==="rot"){
       for(var a=1;a<=MAXACT;a++){ var b=G.blue[a]; if(!b) continue; var p=START-ded(a)-b.d; run+=p;
-        lines.push("🔒 Akt "+a+": Verdacht von "+esc(who("Blau",b.n))+" gespeichert. "+START+" − "+esc(myName()||"Rot")+" "+ded(a)+" − "+esc(b.n||"Blau")+" "+b.d+" = <b>"+p+" Punkte</b>") }
+        lines.push("🔒 Akt "+a+": Verdacht von "+esc(who("Blau",b.n))+" gespeichert. Abzüge: "+esc(myName()||"Rot")+" "+ded(a)+", "+esc(b.n||"Blau")+" "+b.d+" · <b>"+p+" von "+START+" Punkten</b>") }
       if(G.blue[ACT]) lines.push(s?(ACT<MAXACT?"Beide Verdachte für Akt "+ACT+" sind versiegelt. Weiter geht es mit Akt "+(ACT+1)+" – die neuen Akten sind jetzt offen.":"Beide Verdachte sind versiegelt. Die Siegel öffnen sich bei der großen Auflösung. Akt 3 „Die Wahrheit am Steg“ folgt im fertigen Buch."):"Jetzt noch deinen eigenen Verdacht oben versiegeln.");
       else if(s) lines.push("Jetzt den QR-Code von Akte Blau für Akt "+ACT+" scannen.");
     }
