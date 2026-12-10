@@ -1058,7 +1058,7 @@ ol.durch{display:flex;flex-direction:column;gap:10px;padding-left:18px} ol.durch
     function yes(b){return b?"✓":"✗"}
     var h="<h3>Die Siegel sind offen</h3><div class=scroll><table class='wt'><thead><tr><th></th><th>"+esc(name()||"Akte Rot")+"</th><th>"+esc((GS.blue[3]&&GS.blue[3].n)||"Akte Blau")+"</th></tr></thead><tbody>"+rows+"</tbody></table></div>"
       +"<h3>Eure Anklage</h3><p>"+yes(t.solved)+" Täterin · "+yes(t.how)+" Tathergang · "+yes(t.why)+" Motiv · "+yes(t.bonus)+" Böttchers Betrug</p>"
-      +"<p>Punkte: Akt 1 "+pts[0]+" · Akt 2 "+pts[1]+" · Akt 3 "+pts[2]+" · Verhör "+pts[3]+" · Schnitt "+(Math.round(avg*10)/10)+" "+yes(t.pts)+"</p>"
+      +"<p>Punkte: Akt 1 "+pts[0]+" · Akt 2 "+pts[1]+" · Akt 3 "+pts[2]+" · Verhör "+pts[3]+" · Schnitt "+String(Math.round(avg*10)/10).replace(".",",")+" "+yes(t.pts)+"</p>"
       +"<h3>Sterne</h3><p><b>"+esc(name()||"Akte Rot")+":</b> <span class=stars>"+"★".repeat(rS+team)+"</span> ("+rS+" für den Verdacht + "+team+" fürs Team)</p>"
       +"<p><b>"+esc((GS.blue[3]&&GS.blue[3].n)||"Akte Blau")+":</b> <span class=stars>"+"★".repeat(bS+team)+"</span> ("+bS+" für den Verdacht + "+team+" fürs Team)"+(GS.blue[3]?"":" · Achtung: Von Akte Blau fehlen Siegel, die nicht übergeben wurden.")+"</p>";
     if(!S.aw&&window.__career){ S.aw=window.__career.award(rS+team); save() }
