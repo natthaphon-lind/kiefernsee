@@ -1,6 +1,7 @@
 """Web-App-Teil für Akt 3: Spurenscanner (Kamera), Kassenjournal, Van-Kamera, Handy-PIN, Prüfen und Hinweise."""
 import html, json
 import akt3_data as A
+import extra_data as X
 from portal_akt2 import card, qa, rows_table
 
 E = html.escape
@@ -15,7 +16,7 @@ S["r13"] = card("r13", "R-13 · Sicherheitsdienst Ruppert · Auslesung Montag, 2
 
 S["r14"] = card("r14", "R-14 · Asservat 14 · Kriminaltechnik, Montag, 28.09.", "Der Spurenscanner",
                 f"<p>{E(A.BLOCK_INTRO)}</p><p>{E(A.BLOCK_KT)}</p>"
-                '<p><b>Haltet das Handy über das Blatt auf Seite 52 im Buch.</b> Das Blatt soll den Rahmen füllen. Viel Licht, kein Schatten.</p>'
+                '<p><b>Haltet das Handy über das Blatt auf Seite 58 im Buch.</b> Das Blatt soll den Rahmen füllen. Viel Licht, kein Schatten.</p>'
                 '<div class="hrow"><button type="button" id="scStart">📷 Scanner starten</button>'
                 '<label class="btnlike ghost" for="scFile">🖼️ Foto hochladen</label><input id="scFile" type="file" accept="image/*" capture="environment" hidden></div>'
                 '<div id="scBox" hidden class="scanwrap"><video id="scVid" playsinline muted></video><canvas id="scCv"></canvas>'
@@ -37,7 +38,9 @@ S["r16"] = card("r16", "R-16 · " + A.ANGELIKA_HEAD.split(". Personalien")[0], "
                 f'<p class="small mono">{E(A.ANGELIKA_HEAD)}</p>' + qa(A.ANGELIKA) + '<p class="sig">A. Wohlfahrt</p>', "rot")
 
 S["r17"] = card("r17", "R-17 · " + A.OBDUKTION_HEAD, "Gutachten der Rechtsmedizin",
-                rows_table(A.OBDUKTION), "rot")
+                rows_table(A.OBDUKTION)
+                + f'<h3>Nachtrag 1 · Der Sack im Container</h3><p class="small mono">{E(X.CONT_HEAD)}</p>' + qa(X.CONT_AUSSAGE) + rows_table(X.CONT_FUND)
+                + f'<h3>Nachtrag 2 · Faservergleich</h3><p class="small mono">{E(X.FASER_HEAD)}</p>' + rows_table(X.FASER), "rot")
 
 # ---------------- BLAU ----------------
 clips = "".join(f'<button type="button" class="clip" data-clip="{i}"><b class="mono">CAM1 {E(t)}</b><span class="small">Bewegung erkannt</span></button>'
@@ -77,7 +80,12 @@ S["b16"] = card("b16", "B-16 · Kiosk am Kiefernsee, in der Rezeption", "Preisli
 
 S["b17"] = card("b17", "B-17 · Befragungen am Montag", "Zwei Nachbarinnen",
                 f'<h3>Nova Sommer, Stellplatz G2</h3><p class="small mono">{E(A.NOVA2_HEAD)}</p>' + qa(A.NOVA2)
-                + f'<h3>Rita Schäfer, Parzelle 3</h3><p class="small mono">{E(A.RITA2_HEAD)}</p>' + qa(A.RITA2), "blau")
+                + f'<h3>Rita Schäfer, Parzelle 3</h3><p class="small mono">{E(A.RITA2_HEAD)}</p>' + qa(A.RITA2)
+                + f'<h3>Nachtrag 1 · Rita und die rote Jacke</h3><p class="small mono">{E(X.RITA3_HEAD)}</p>' + qa(X.RITA3)
+                + f'<p class="small mono">{E(X.RITA3_CHAT_HEAD)}</p><div class="chat">'
+                + "".join(f'<div class="bub{" own" if w == "Siggi" else ""}"><b>{E(w)}</b><span class="t">{E(t)}</span><p>{E(m)}</p></div>' for w, t, m in X.RITA3_CHAT) + '</div>'
+                + f'<h3>Nachtrag 2 · Ritas Fitnessarmband</h3><p class="small mono">{E(X.ARMBAND_HEAD)}</p>'
+                + rows_table(X.ARMBAND) + f'<p>{E(X.ARMBAND_NOTE)}</p><p class="pencil">{E(X.ARMBAND_RITA)}</p>', "blau")
 
 S["lock3"] = card("lock3", "Akt 3 · Die Wahrheit am Steg", "Noch versiegelt",
                   '<p>Diese Akte gehört zu Akt 3. Sie öffnet sich auf diesem Handy, sobald ihr Akt 2 gelöst und euren Verdacht unter '
@@ -242,7 +250,7 @@ JS = r'''<script>
     if(G&&G.sealed(3)){ m.className="msg"; m.textContent="Akt 3 ist schon versiegelt."; return }
     for(var i=0;i<3;i++){ if(a[i]!==RIGHT[i]){ if(G) G.wrong(3); m.className="msg bad"; m.textContent="Hauptkommissarin Wendland schüttelt den Kopf. "+WRONG[i]+" (−2 Punkte)"; return } }
     if(G) G.right(3);
-    m.className="msg ok"; m.textContent='''+json.dumps(A.RIGHT_MSG.replace("Lest jetzt die Auflösung von Akt 3 im Buch.", "Lest jetzt die Auflösung von Akt 3 im Buch (Seite 64). Danach versiegelt jeder unter „Akt abschließen“ seinen Hauptverdacht."), ensure_ascii=False)+r''';
+    m.className="msg ok"; m.textContent='''+json.dumps(A.RIGHT_MSG.replace("Lest jetzt die Auflösung von Akt 3 im Buch.", "Lest jetzt die Auflösung von Akt 3 im Buch (Seite 74). Danach versiegelt jeder unter „Akt abschließen“ seinen Hauptverdacht."), ensure_ascii=False)+r''';
   });
   var H='''+json.dumps([list(h) for h in A.HINTS], ensure_ascii=False)+r''', box=$("hintBox3");
   H.forEach(function(h,qi){

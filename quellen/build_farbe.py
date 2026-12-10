@@ -72,12 +72,24 @@ ROT=(0.76,0.16,0.14); BLAU=(0.15,0.36,0.63); NIGHT=(0.07,0.13,0.22); LAKE=(0.60,
 GRASS=(0.87,0.93,0.82); SAND=(0.96,0.89,0.70); INK=(0.10,0.20,0.55); CUR=[None]
 def fc(col): c.setFillColorRGB(*col)
 def sc(col): c.setStrokeColorRGB(*col)
-c = SymCanvas(OUT, pagesize=(W, H))
-c.setTitle("Ermittlungsfall Campingplatz – Akt 1 und 2 (Prototyp)")
+# Alle Schriften eingebettet (KDP): Standard-Schrift der Seite und der QR-Grafiken auf eigene TTF umstellen
+from reportlab.graphics import shapes as _shapes
+_shapes.STATE_DEFAULTS["fontName"] = "Form"
+BLEED = 9   # 0,125 Zoll Beschnitt (KDP): außen, oben, unten. Inhalt bleibt im Format W x H.
+c = SymCanvas(OUT, pagesize=(W + BLEED, H + 2 * BLEED), initialFontName="Form", initialFontSize=10)
+c.setTitle("Ermittlungsfall Campingplatz – Ausverkauf am Kiefernsee")
 c.setAuthor("Natthaphon Lind")
 PAGE = [1]
 ACTLABEL = ["Akt 1"]
 FLIP = [False]
+
+
+def page_origin():
+    """Ungerade Seite (rechts): Beschnitt rechts. Gerade Seite (links): Beschnitt links."""
+    c.translate(BLEED if PAGE[0] % 2 == 0 else 0, BLEED)
+
+
+page_origin()
 
 
 def flip():
@@ -118,24 +130,25 @@ def lines_h(s, font, size, w, lead):
 def footer():
     c.setFont("Sans", 8); c.setFillGray(0.45)
     c.drawCentredString(W / 2, 30, f"– {PAGE[0]} –")
-    c.drawString(ML, 30, "Ermittlungsfall Campingplatz · " + ACTLABEL[0] + " · Prototyp")
     c.setFillGray(0)
 
 
 def akte_tab(kind):
     """Randmarkierung zum schnellen Finden: Rot = schwarz, Blau = grau gestreift."""
     right = (PAGE[0] % 2 == 1) != FLIP[0]
-    tw, th, ty = 26, 150, H - 210
+    tw, th, ty = 48, 150, H - 210   # Schrift mind. 0,25 Zoll vom Schnitt
     x = W - tw if right else 0
     CUR[0] = kind
     if kind == "rot":
-        fc(ROT); c.rect(x, ty, tw, th, fill=1, stroke=0); col = 1
+        fc(ROT); c.rect(x - (0 if right else BLEED), ty, tw + BLEED, th, fill=1, stroke=0); col = 1
         label = "◆  AKTE ROT"
     else:
-        fc(BLAU); c.rect(x, ty, tw, th, fill=1, stroke=0)
+        fc(BLAU); c.rect(x - (0 if right else BLEED), ty, tw + BLEED, th, fill=1, stroke=0)
         c.setStrokeColorRGB(0.35, 0.55, 0.8); c.setLineWidth(1.4)
+        c.saveState(); p = c.beginPath(); p.rect(x - (0 if right else BLEED), ty, tw + BLEED, th); c.clipPath(p, stroke=0, fill=0)
         for k in range(0, th + tw, 9):
             c.line(x, ty + k, x + tw, ty + k - tw) if k - tw >= 0 else None
+        c.restoreState()
         col = 1; label = "●  AKTE BLAU"
     c.saveState(); c.translate(x + tw / 2 + 4, ty + th / 2); c.rotate(90)
     c.setFillGray(col); c.setFont("SansB", 10); c.drawCentredString(0, 0, label); c.restoreState()
@@ -149,7 +162,7 @@ def new_page():
     CUR[0] = None; footer()
     if FLIP[0]:
         c.restoreState(); FLIP[0] = False
-    c.showPage(); PAGE[0] += 1
+    c.showPage(); PAGE[0] += 1; page_origin()
 
 
 def qr(x, y, size, data, kind, show_pw=True):
@@ -168,7 +181,7 @@ def rule(y, x0=ML, x1=W - MR, wd=0.6, g=0):
 def akten_etikett(code):
     """Kleines Aktenetikett oben rechts: Kurz-QR „KS:R14“ zum Scannen im Verhör (Finale)."""
     q = 36
-    x = W - MR - q; y = 14
+    x = W - MR - q; y = 26   # Etikett mind. 0,25 Zoll vom unteren Schnitt
     c.setFillColorRGB(0.97, 0.95, 0.88); c.setStrokeGray(0.6); c.setLineWidth(0.5)
     c.rect(x - 52, y - 6, q + 60, q + 12, fill=1, stroke=1)
     w = QrCodeWidget("KS:" + code.replace("-", "")); w.barWidth = q; w.barHeight = q; w.barBorder = 1
@@ -240,7 +253,7 @@ def form_table(x, y, w, rows, lw=150, size=9.6, lead=13):
 # ================= SEITE 1: Titel =================
 def title_page():
     # neues Cover (Variante B), randlos, Format 8,5 x 11 Zoll
-    c.drawImage(IMG + "cover_v2.jpg", 0, 0, W, H)
+    c.drawImage(IMG + "cover_v2.jpg", 0, -BLEED, W + BLEED, H + 2 * BLEED)
     c.showPage(); PAGE[0] += 1
 
 
@@ -249,7 +262,7 @@ RULES = [
     ("Ihr seid zwei Ermittler",
      "Einer übernimmt Akte Rot, der andere Akte Blau. Zu dritt oder zu viert bildet ihr zwei Teams."),
     ("So sitzt ihr",
-     "Setzt euch gegenüber, das Buch liegt aufgeschlagen zwischen euch. Ab Seite 10 gehört jede linke "
+     "Setzt euch gegenüber, das Buch liegt aufgeschlagen zwischen euch. Ab Seite 16 (im Übungsfall schon auf Seite 8 und 9) gehört jede linke "
      "Seite Akte Rot, jede rechte Seite Akte Blau. Die blauen Seiten stehen für Rot auf dem Kopf – für "
      "Blau stehen sie richtig herum. So lest ihr beide gleichzeitig und blättert gemeinsam weiter."),
     ("Die goldene Regel",
@@ -261,15 +274,17 @@ RULES = [
      "Das Buch ist eure Hauptakte: Hier stehen alle Spuren, euer Ermittlerbogen und die Auflösung. Das "
      "Ermittlerportal ergänzt es mit Tonaufnahmen, Fotos und der Prüfung eurer Antworten. Zum Start scannt ihr "
      "den QR-Code im Brief der Kommissarin, dort steht auch das Kennwort. Danach findet ihr alles im Menü der Web-App – die QR-Codes im Buch sind nur Abkürzungen. Jeder braucht dafür sein eigenes Handy."),
-    ("Fragen und Hilfe",
-     "Jeder Akt endet mit drei Fragen. Einigt euch auf die Antworten und prüft sie im Portal (Seite 21). "
-     "Hängt ihr fest, helfen Hinweise in drei Stufen: kleiner Tipp, großer Tipp, Lösung."),
+    ("Vier Teile: drei Akte und das Finale",
+     "Jeder Akt endet mit drei Fragen. Einigt euch auf die Antworten und prüft sie im Portal (Seite 27). "
+     "Hängt ihr fest, helfen Hinweise in drei Stufen: kleiner Tipp, großer Tipp, Lösung. Im Finale schreibt ihr "
+     "die Anklage und sitzt mit im Verhör: Bei jeder Lüge legt ihr das passende Beweisstück vor – per Aktenetikett "
+     "unten rechts auf jeder Akte."),
     ("Das Duell",
      "Jeder Akt startet mit 10 Punkten. Jeder Fehlversuch beim Prüfen kostet 2 Punkte, jede Hinweisstufe 1 Punkt – das "
      "Portal zählt automatisch mit. Nach jedem Akt versiegelt jeder im Portal geheim seinen Hauptverdacht. Akte Rot "
      "ist die Spielleitung: Akte Blau übergibt Verdacht und Punkte per QR-Code an Akte Rot."),
     ("Eure Laufbahn",
-     "Ihr startet als Kommissaranwärterin oder Kommissaranwärter. Am Ende des Falls gibt es Sterne – die meisten für den, "
+     "Ihr startet als Kommissaranwärterin oder Kommissaranwärter. Nach dem Finale gibt es Sterne – die meisten für den, "
      "der am frühesten richtig lag – und mit genug Sternen eure Beförderung samt Ermittlerausweis. Jeder Fall der Reihe "
      "zählt: Auf demselben Handy macht die Web-App automatisch weiter, auf einem neuen gebt ihr eure Dienstnummer ein."),
 ]
@@ -281,7 +296,7 @@ def rules_page():
         fc(NIGHT); c.circle(ML + 11, y + 4, 11, fill=1, stroke=0)
         c.setFillGray(1); c.setFont("SansB", 11); c.drawCentredString(ML + 11, y, str(i)); c.setFillGray(0)
         c.setFont("SansB", 12); c.drawString(ML + 32, y, h)
-        y = text(ML + 32, y - 17, W - MR - ML - 32, t, "Serif", 10.2, 14.1) - 6
+        y = text(ML + 32, y - 17, W - MR - ML - 32, t, "Serif", 10, 13.3) - 4
     y -= 4
     c.setFillColorRGB(1, 0.95, 0.80); c.setStrokeColorRGB(0.85, 0.7, 0.4); c.roundRect(ML, y - 78, W - ML - MR, 78, 4, fill=1, stroke=1)
     c.setFillGray(0); c.setFont("SansB", 10); c.drawString(ML + 12, y - 18, "Ihr braucht")
@@ -347,7 +362,7 @@ def task_page():
                  "Euer Auftrag von Hauptkommissarin Wendland")
     y = text(ML, y, W - ML - MR,
              "So geht ihr vor: Schaut euch zuerst gemeinsam den Lageplan an. Dann blättert ihr durch die fünf "
-             "Akten-Doppelseiten (Seite 10 bis 19): links Rot, rechts Blau. Jeder liest seine Seite und erzählt, was er gefunden hat. "
+             "Akten-Doppelseiten (Seite 16 bis 25): links Rot, rechts Blau. Jeder liest seine Seite und erzählt, was er gefunden hat. "
              "Achtung: Einige Spuren sehen wichtig aus und sind es nicht. Andere sehen harmlos aus und sind "
              "der Schlüssel.", "Serif", 10.6, 15) - 6
     for (k, qq, opts) in Q:
@@ -364,7 +379,7 @@ def task_page():
         y -= bh + 14
     text(ML, y - 4, W - ML - MR,
          "Habt ihr euch auf alle drei Antworten geeinigt? Dann prüft sie im Ermittlerportal – "
-         "wie, steht auf Seite 21. Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
+         "wie, steht auf Seite 27. Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
     new_page()
 
 
@@ -864,7 +879,7 @@ def sheet_page():
 
 def section_short(a, b, cc):
     if (a, b, cc) == RIGHT:
-        return ("Richtig!", "Weiter: Seite 24")
+        return ("Richtig!", "Weiter: Seite 30")
     for k, (x, r) in enumerate(zip((a, b, cc), RIGHT), 1):
         if x != r:
             return ("Leider falsch.", f"Prüft Frage {k}")
@@ -904,7 +919,7 @@ def code_page():
     yy = y - 70
     for i, t in enumerate(["Kreuzt gemeinsam je eine Antwort an.",
                            "Einer von euch öffnet in der Web-App „Akt 1 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht.",
-                           "Bei „Richtig!“ geht es auf Seite 24 weiter. Bei „Leider falsch“ zeigt euch die Web-App, "
+                           "Bei „Richtig!“ geht es auf Seite 30 weiter. Bei „Leider falsch“ zeigt euch die Web-App, "
                            "welche Frage noch nicht passt. Jeder Fehlversuch kostet 2 Punkte."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(ML + 18, yy, f"{i}.")
         yy = text(ML + 36, yy, bw - 36 - 160, t, "Serif", 11, 15, gray=1, gap=5)
@@ -1016,18 +1031,22 @@ B_SELF = _sys.modules[__name__]
 title_page()                       # 1
 rules_page(); letter_page()        # 2 | 3
 WG.APP = IMG + "app/"; WG.page_start(B_SELF); WG.page_play(B_SELF)   # 4 | 5
-task_page(); cast_page()           # 6 | 7
-map_page(); seat_page()            # 8 | 9
+import extra_book as EB
+EB._init(B_SELF)
+EB.uebungsfall()                   # 6 … 11
+task_page(); cast_page()           # 12 | 13
+map_page(); seat_page()            # 14 | 15
 for r, b in [(r1, b1), (r2, b2), (r3, b3), (r4, b4), (r5, b5)]:
-    r(); b()                       # 10 | 11 … 18 | 19
-sheet_page(); code_page()          # 20 | 21
-hints_page(); notes_page()         # 22 | 23
-solution_page()                    # 24
+    r(); b()                       # 16 | 17 … 24 | 25
+sheet_page(); code_page()          # 26 | 27
+hints_page(); notes_page()         # 28 | 29
+solution_page()                    # 30
 import akt2_book as A2B
-A2B.build(B_SELF)                  # 25 … 46
+A2B.build(B_SELF)                  # 31 … 52
 import akt3_book as A3B
-A3B.build(B_SELF)                  # 47 … 64
+A3B.build(B_SELF)                  # 53 … 74 (mit Nebenspur Rita 66 … 69)
 import finale_book as FB
-FB.build(B_SELF)                   # 65 … 78
+FB.build(B_SELF)                   # 75 … 100
+c._code = []   # nur die Verschiebung der leeren Folgeseite, keine Inhalte
 c.save()
 print("Seiten:", PAGE[0] - 1)

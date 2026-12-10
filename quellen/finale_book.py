@@ -1,4 +1,4 @@
-"""Buchseiten für das Finale „Die Anklage“ (Seite 65–78)."""
+"""Buchseiten für das Finale „Die Anklage“ (Seite 75–100)."""
 import re
 from reportlab.lib.utils import simpleSplit
 import finale_data as F
@@ -55,7 +55,7 @@ def ablauf():
     steps = [
         ("1", "Die letzten Akten", "Lest R-18 und R-19 (Rot) sowie B-18 und B-19 (Blau) und erzählt euch, was drinsteht. "
          "Danach gibt es keine neuen Spuren mehr."),
-        ("2", "Die Anklage", "Füllt gemeinsam die Anklageschrift auf Seite 72 aus: Wer, wie, warum – und die Bonusfrage. "
+        ("2", "Die Anklage", "Füllt gemeinsam die Anklageschrift auf Seite 82 aus: Wer, wie, warum – und die Bonusfrage. "
          "Dann versiegelt Akte Rot die Anklage in der Web-App. Ab jetzt lässt sie sich nicht mehr ändern."),
         ("3", "Das Verhör", "Angelika Wohlfahrt lügt fünfmal. Jedes Mal legt ihr das passende Beweisstück vor: Akte Rot scannt in "
          "der Web-App das Aktenetikett unten rechts auf der Akte. Hält das Beweisstück in Akte Blau, dreht Akte Blau das Buch "
@@ -74,7 +74,7 @@ def ablauf():
     c.setFillColorRGB(0.99, 0.95, 0.85); c.roundRect(B.ML, y - 84, B.W - B.ML - B.MR, 84, 6, fill=1, stroke=0); c.setFillGray(0)
     c.setFont("SansB", 11.5); c.drawString(B.ML + 14, y - 22, "Kein Netz für die Kamera?")
     B.text(B.ML + 14, y - 40, B.W - B.ML - B.MR - 28,
-           "Ihr könnt das Aktenzeichen auch eintippen, zum Beispiel „R-14“. Die Liste aller Akten steht auf der nächsten Seite.",
+           "Ihr könnt das Aktenzeichen auch eintippen, zum Beispiel „R-14“. Die Liste aller Akten steht auf der nächsten Seite, alle Etiketten zum Scannen auf Seite 84 und 85.",
            "Serif", 10.3, 14.4)
     B.new_page()
 
@@ -190,8 +190,8 @@ def verhoer():
     yy = y - 70
     for i, t in enumerate(["Akte Rot öffnet in der Web-App „Verhör“ (oder scannt den Code). Lest Angelikas Aussage laut vor.",
                            "Überlegt gemeinsam: Welche Akte widerlegt genau diese Aussage?",
-                           "Akte Rot tippt auf „Aktenetikett scannen“ und hält die Kamera auf das Etikett unten rechts auf der Akte. "
-                           "Oder tippt das Aktenzeichen ein.",
+                           "Akte Rot tippt auf „Aktenetikett scannen“ und hält die Kamera auf das Etikett unten rechts auf der Akte "
+                           "oder in der Asservatenkammer (Seite 84 | 85). Oder tippt das Aktenzeichen ein.",
                            "Richtig: Angelika gibt nach, die nächste Runde beginnt. Falsch: Sie blockt, −1 Punkt. Pro Runde gibt es einen Tipp für 1 Punkt.",
                            "Nach fünf Runden kommt das Geständnis. Erst dann umblättern."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(B.ML + 18, yy, f"{i}.")
@@ -271,10 +271,8 @@ def epilog():
     c.setFillColorRGB(0.99, 0.98, 0.94); c.setStrokeGray(0.75); c.rect(B.ML, y - bh, bw, bh, fill=1, stroke=1); c.setFillGray(0)
     yy = B.text(B.ML + 30, y - 40, bw - 60, F.EPILOG, "SerifI", 12.4, 18)
     B.fc(B.INK); c.setFont("SerifBI", 18); c.drawString(B.ML + 30, yy - 14, "J. Wendland"); c.setFillGray(0)
-    y -= bh + 40
-    c.setFont("SansB", 16); c.drawCentredString(B.W / 2, y, "Fall gelöst.")
-    c.setFont("SerifI", 11); c.setFillGray(0.35); c.drawCentredString(B.W / 2, y - 20, "Danke, dass ihr ermittelt habt.")
-    c.drawCentredString(B.W / 2, y - 36, "Wie hat euch der Fall gefallen? Eine Rezension hilft uns sehr."); c.setFillGray(0)
+    y -= bh + 90
+    B.stamp(B.W / 2, y, "FALL ABGESCHLOSSEN", -6, 22)
     B.new_page()
 
 
@@ -285,7 +283,13 @@ def build(mod):
     ablauf(); beweisliste()      # 66 | 67
     r18(); b18()                 # 68 | 69
     r19(); b19()                 # 70 | 71
-    anklage(); verhoer()         # 72 | 73
-    stopp()                      # 74
-    aufloesung1(); aufloesung2() # 75 | 76
-    wertung(); epilog()          # 77 | 78
+    anklage(); verhoer()         # 82 | 83
+    import extra_book as EB
+    EB.asservatenkammer()        # 84 | 85
+    stopp()                      # 86
+    aufloesung1(); aufloesung2() # 87 | 88
+    wertung(); epilog()          # 89 | 90
+    EB.zeitung(); EB.dienstbuch()  # 91 | 92
+    EB.loesungswege()            # 93 … 96
+    EB.nochmal()                 # 97 | 98
+    EB.vorschau()                # 99 | 100

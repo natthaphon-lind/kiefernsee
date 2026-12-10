@@ -44,8 +44,8 @@ RIGHT_MSG = ("Richtig! Angelika Wohlfahrt war am Steg. Alle anderen haben für 2
              "Lest jetzt die Auflösung von Akt 3 im Buch.")
 HINTS = [
     ("Frage 1 · Am Steg",
-     "Füllt den Zeitstrahl (Seite 60). Für jede Person gibt es mindestens einen Beleg mit Uhrzeit: Kamera, Kontrollgerät, Kasse, Chat.",
-     "Marco und Nova: Van-Kamera (B-13). Sven: Kontrollgerät (R-13). Böttcher: Sven um 23:58 und die Kasse (R-15). Rita: ihre Clogs (B-14). Wer bleibt übrig?",
+     "Füllt den Zeitstrahl (Seite 70). Für jede Person gibt es mindestens einen Beleg mit Uhrzeit: Kamera, Kontrollgerät, Kasse, Chat.",
+     "Marco und Nova: Van-Kamera (B-13). Sven: Kontrollgerät (R-13). Böttcher: Sven um 23:58 und die Kasse (R-15). Rita: ihre Clogs (B-14) und ihr Armband (B-17, Nachtrag 2). Wer bleibt übrig?",
      "Antwort 3: Angelika Wohlfahrt. Sie ist um 23:48 Uhr Richtung Steg gelaufen und um 0:11 Uhr zurück. In ihren Clogs steckt graue Lasur vom Steg."),
     ("Frage 2 · Die Mappe",
      "Die Van-Kamera zeigt um 0:11 Uhr (echte Zeit!) eine Person mit etwas Rotem unter dem Arm. Wohin geht sie?",
@@ -225,7 +225,8 @@ SOLUTION = [
     ("Frage 1: Angelika Wohlfahrt war am Steg.",
      "Im Tatfenster 23:50 bis 0:10 Uhr hat jeder andere einen Beleg. Marco Lenz und Nova Sommer waren im Van (Kamera, B-13). "
      "Sven Ruppert war an der Schranke, an der Rezeption und auf der Zeltwiese (R-13). Mark Böttcher saß im Büro (R-13, R-15). "
-     "Rita Schäfers Clogs sind staubig, und sie ist 1,74 m groß (B-14). Angelika dagegen lief um 23:48 Uhr Richtung Steg und um "
+     "Rita Schäfers Clogs sind staubig, sie ist 1,74 m groß (B-14), und ihr Armband zeigt: Sie hat durchgeschlafen (B-17). "
+     "Ihre rote Jacke im Altkleidercontainer ist Acryl, nicht die Wolle unter Brandners Nägeln (R-17, Nachtrag 2). Angelika dagegen lief um 23:48 Uhr Richtung Steg und um "
      "0:11 Uhr zurück – die Kamera geht eine Stunde nach (Peppers Sprung 0:28 statt 1:28). In ihren Clogs steckt graue Lasur, "
      "ihre rote Strickjacke wurde gewaschen, unter Brandners Fingernägeln fanden sich rote Wollfasern, und der Stoß kam von "
      "einer Person um 1,60 m (R-17). Der Zettel stammt aus ihrem Block (R-14)."),

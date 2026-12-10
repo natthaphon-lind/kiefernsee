@@ -8,7 +8,7 @@ def game_html(suspects):
     opts = "".join(f'<option value="{i}">{E(n)}</option>' for i, n in enumerate(suspects))
     return f'''<section id="v-akt" class="card alle" hidden>
 <span class="lab"><span class="tag alle">FÜR BEIDE</span> Akt <span class="actN">1</span> · Abschluss</span><h2>Akt <span class="actN">1</span> abschließen</h2>
-<div id="aktLocked" class="msg">Versiegelt euren Verdacht erst, wenn ihr <a id="aktLink" href="#code">Akt <span class="actN">1</span></a> gelöst und die Auflösung im Buch (Seite <span id="actPage">24</span>) gelesen habt.</div>
+<div id="aktLocked" class="msg">Versiegelt euren Verdacht erst, wenn ihr <a id="aktLink" href="#code">Akt <span class="actN">1</span></a> gelöst und die Auflösung im Buch (Seite <span id="actPage">30</span>) gelesen habt.</div>
 <div id="aktOpen" hidden style="display:flex;flex-direction:column;gap:12px">
 <p>Wer steckt eurer Meinung nach hinter allem? Jeder wählt <b>geheim auf seinem eigenen Handy</b> einen Hauptverdacht. Zeigt dem anderen nicht euren Bildschirm.</p>
 <label for="sus">Mein Hauptverdacht nach Akt <span class="actN">1</span></label>
@@ -66,7 +66,7 @@ def game_js(suspects, portal):
 (function(){
   var SUS=''' + json.dumps(suspects, ensure_ascii=False) + r''', PORTAL=''' + json.dumps(portal) + r''';
   var SFX=((location.search.match(/[?&]slot=(\w+)/)||[])[1]||""); SFX=SFX?"-"+SFX:"";
-  var GKEY="kiefernsee-spiel"+SFX, RKEY="kiefernsee-rolle"+SFX, NKEY="kiefernsee-name"+SFX, MAXACT=3, START=10, PAGES={1:24,2:46,3:64};
+  var GKEY="kiefernsee-spiel"+SFX, RKEY="kiefernsee-rolle"+SFX, NKEY="kiefernsee-name"+SFX, MAXACT=3, START=10, PAGES={1:30,2:52,3:74};
   var $=function(id){return document.getElementById(id)};
   function load(){try{var s=JSON.parse(localStorage.getItem(GKEY)||"null");if(s&&s.v===1)return s}catch(e){}return {v:1,ded:{},hints:{},solved:{},seal:{},blue:{}}}
   var G=load();

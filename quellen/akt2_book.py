@@ -1,4 +1,4 @@
-"""Buchseiten für Akt 2 „Wer lügt?“ (Seite 25–46). Nutzt die Helfer aus build_farbe."""
+"""Buchseiten für Akt 2 „Wer lügt?“ (Seite 31–52). Nutzt die Helfer aus build_farbe."""
 import random
 from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics
@@ -80,7 +80,7 @@ def opener():
 def task():
     y = B.doc_head("AKT 2  ·  FÜR BEIDE", "Wer lügt?", "Euer Auftrag für Akt 2")
     y = B.text(B.ML, y, B.W - B.ML - B.MR,
-               "Blättert wie in Akt 1 durch die Akten (Seite 28 bis 41): links Rot, rechts Blau. Neu sind die versiegelten "
+               "Blättert wie in Akt 1 durch die Akten (Seite 34 bis 47): links Rot, rechts Blau. Neu sind die versiegelten "
                "Akten – ihr öffnet sie in der Web-App mit einem Rätsel. Dafür braucht ihr fast immer eine Spur vom anderen.",
                "Serif", 10.6, 15) - 6
     for (k, qq, opts) in A.Q:
@@ -96,7 +96,7 @@ def task():
             yy -= 22
         y -= bh + 14
     B.text(B.ML, y - 4, B.W - B.ML - B.MR,
-           "Habt ihr euch auf alle drei Antworten geeinigt? Dann prüft sie in der Web-App – wie, steht auf Seite 43. "
+           "Habt ihr euch auf alle drei Antworten geeinigt? Dann prüft sie in der Web-App – wie, steht auf Seite 49. "
            "Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
     B.new_page()
 
@@ -496,7 +496,7 @@ def solve():
     yy = y - 70
     for i, t in enumerate(["Kreuzt gemeinsam je eine Antwort an.",
                            "Einer von euch öffnet in der Web-App „Akt 2 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht.",
-                           "Bei „Richtig!“ geht es auf Seite 46 weiter. Jeder Fehlversuch kostet 2 Punkte."], 1):
+                           "Bei „Richtig!“ geht es auf Seite 52 weiter. Jeder Fehlversuch kostet 2 Punkte."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(B.ML + 18, yy, f"{i}.")
         yy = B.text(B.ML + 36, yy, bw - 36 - 160, t, "Serif", 10.6, 14.6, gray=1, gap=5)
     c.setFillGray(0)
