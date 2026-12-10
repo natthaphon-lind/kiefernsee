@@ -66,7 +66,7 @@ def game_js(suspects, portal):
 (function(){
   var SUS=''' + json.dumps(suspects, ensure_ascii=False) + r''', PORTAL=''' + json.dumps(portal) + r''';
   var SFX=((location.search.match(/[?&]slot=(\w+)/)||[])[1]||""); SFX=SFX?"-"+SFX:"";
-  var GKEY="kiefernsee-spiel"+SFX, RKEY="kiefernsee-rolle"+SFX, NKEY="kiefernsee-name"+SFX, MAXACT=2, START=10, PAGES={1:24,2:46};
+  var GKEY="kiefernsee-spiel"+SFX, RKEY="kiefernsee-rolle"+SFX, NKEY="kiefernsee-name"+SFX, MAXACT=3, START=10, PAGES={1:24,2:46,3:64};
   var $=function(id){return document.getElementById(id)};
   function load(){try{var s=JSON.parse(localStorage.getItem(GKEY)||"null");if(s&&s.v===1)return s}catch(e){}return {v:1,ded:{},hints:{},solved:{},seal:{},blue:{}}}
   var G=load();
@@ -125,7 +125,7 @@ def game_js(suspects, portal):
     score();
     var r=role(), ACT=cur(), s=G.seal[ACT];
     document.querySelectorAll(".actN").forEach(function(e){ e.textContent=ACT }); $("actPage").textContent=PAGES[ACT]; $("aktLink").href=ACT>1?"#code"+ACT:"#code";
-    var nav2=document.querySelectorAll("[data-akt2]"); nav2.forEach(function(e){ e.hidden=unlocked()<2 });
+    document.querySelectorAll("[data-akt2]").forEach(function(e){ e.hidden=unlocked()<2 }); document.querySelectorAll("[data-akt3]").forEach(function(e){ e.hidden=unlocked()<3 });
     $("aktLocked").hidden=!!s; $("aktOpen").hidden=!!s; $("aktSealed").hidden=!s;
     if(s){ $("sealTime").textContent=" um "+s.t+" Uhr. "+(myName()?myName()+", dein":"Dein")+" Verdacht bleibt bis zur Auflösung geheim."; }
     $("blueGive").hidden=!(s&&r==="blau"); $("redTake").hidden=(r!=="rot");
@@ -144,7 +144,7 @@ def game_js(suspects, portal):
     }
     if(lines.length){ ts.hidden=false; ts.innerHTML=lines.join("<br>") } else ts.hidden=true;
     // Code-Prüfung und Hinweise nach dem Versiegeln sperren
-    [["",1],["2",2]].forEach(function(x){ var lock=sealed(x[1]); document.querySelectorAll("#codeForm"+x[0]+" select,#codeForm"+x[0]+" button,#hintBox"+x[0]+" button").forEach(function(el){ if(lock) el.disabled=true });
+    [["",1],["2",2],["3",3]].forEach(function(x){ var lock=sealed(x[1]); document.querySelectorAll("#codeForm"+x[0]+" select,#codeForm"+x[0]+" button,#hintBox"+x[0]+" button").forEach(function(el){ if(lock) el.disabled=true });
       var cl=$("codeLock"+x[0]); if(cl) cl.hidden=!lock; });
   }
 

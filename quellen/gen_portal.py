@@ -1,10 +1,11 @@
 """Erzeugt index.html für das Ermittlerportal aus denselben Daten wie das Buch."""
-import sys, html, os
+import sys, html, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_farbe as B  # baut nebenbei das PDF neu
 import portal_game as PG
 import portal_career as PC
 import portal_akt2 as PA2
+import portal_akt3 as PA3
 
 E = html.escape
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "index.html")
@@ -270,8 +271,10 @@ JS = r'''<script>
   var PW=sum("TRETBOOT");
   var VIEWS=Array.prototype.map.call(document.querySelectorAll("section[id^='v-']"),function(s){return s.id.slice(2)});
   var V2=["r6", "r7", "r8", "r9", "r10", "r11", "r12", "b6", "b7", "b8", "b9", "b10", "b11", "b12", "code2", "hints2"];
+  var V3='''+json.dumps(PA3.VIEWS3)+r''';
   function show(v,quiet){
     if(V2.indexOf(v)>=0 && !(window.__kgame&&window.__kgame.unlocked(2))) v="lock2";
+    if(V3.indexOf(v)>=0 && !(window.__kgame&&window.__kgame.unlocked(3))) v="lock3";
     VIEWS.forEach(function(n){ $("v-"+n).hidden=(n!==v) });
     document.querySelectorAll("[data-view]").forEach(function(b){ b.setAttribute("aria-current", b.getAttribute("data-view")===v ? "true":"false") });
     if(!quiet){ $("v-"+v).scrollIntoView({behavior:"smooth",block:"start"}) }
@@ -354,7 +357,7 @@ page = f'''<!doctype html>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
-<style>{CSS}{PG.GAME_CSS}{PC.CSS}{PA2.CSS}</style>
+<style>{CSS}{PG.GAME_CSS}{PC.CSS}{PA2.CSS}{PA3.CSS}</style>
 </head>
 <body>
 <div class="wrap">
@@ -383,17 +386,22 @@ page = f'''<!doctype html>
 <div id="confirm" class="confirm" hidden><span>Wirklich die Akte wechseln? Dann seht ihr die Seiten der anderen Farbe. Achtung: Auf einem Handy teilen sich beide Akten Punkte und Verdacht – fürs Duell braucht jeder sein eigenes Handy.</span>
 <button id="yesSwitch" type="button">Ja, wechseln</button><button id="noSwitch" type="button" class="ghost">Abbrechen</button></div>
 <div id="navRot"><div class="navlab">Eure Akte · Akt 1</div><nav class="menu" aria-label="Akte Rot, Akt 1">{nav(ROT_NAV, "rot")}</nav>
-<div data-akt2 hidden><div class="navlab">Akt 2 · Wer lügt?</div><nav class="menu" aria-label="Akte Rot, Akt 2">{nav(PA2.ROT_NAV2, "rot")}</nav></div></div>
+<div data-akt2 hidden><div class="navlab">Akt 2 · Wer lügt?</div><nav class="menu" aria-label="Akte Rot, Akt 2">{nav(PA2.ROT_NAV2, "rot")}</nav></div>
+<div data-akt3 hidden><div class="navlab">Akt 3 · Die Wahrheit am Steg</div><nav class="menu" aria-label="Akte Rot, Akt 3">{nav(PA3.ROT_NAV3, "rot")}</nav></div></div>
 <div id="navBlau" hidden><div class="navlab">Eure Akte · Akt 1</div><nav class="menu" aria-label="Akte Blau, Akt 1">{nav(BLAU_NAV, "blau")}</nav>
-<div data-akt2 hidden><div class="navlab">Akt 2 · Wer lügt?</div><nav class="menu" aria-label="Akte Blau, Akt 2">{nav(PA2.BLAU_NAV2, "blau")}</nav></div></div>
+<div data-akt2 hidden><div class="navlab">Akt 2 · Wer lügt?</div><nav class="menu" aria-label="Akte Blau, Akt 2">{nav(PA2.BLAU_NAV2, "blau")}</nav></div>
+<div data-akt3 hidden><div class="navlab">Akt 3 · Die Wahrheit am Steg</div><nav class="menu" aria-label="Akte Blau, Akt 3">{nav(PA3.BLAU_NAV3, "blau")}</nav></div></div>
 <div class="score"><div><b id="scoreTxt">10 Punkte</b><div id="scoreSub" class="small"></div></div><span aria-hidden="true">🔍</span></div>
 <p class="small" style="margin:0">📖 Notizbogen und Auflösung findet ihr im Buch.</p>
 <div><div class="navlab">Für beide</div><nav class="menu" aria-label="Gemeinsam">{nav(ALL_NAV, "alle")}</nav>
-<div data-akt2 hidden><div class="navlab">Für beide · Akt 2</div><nav class="menu" aria-label="Gemeinsam, Akt 2">{nav(PA2.ALL_NAV2, "alle")}</nav></div></div>
+<div data-akt2 hidden><div class="navlab">Für beide · Akt 2</div><nav class="menu" aria-label="Gemeinsam, Akt 2">{nav(PA2.ALL_NAV2, "alle")}</nav></div>
+<div data-akt3 hidden><div class="navlab">Für beide · Akt 3</div><nav class="menu" aria-label="Gemeinsam, Akt 3">{nav(PA3.ALL_NAV3, "alle")}</nav></div></div>
 {"".join(S[k] for k in ["r1","r2","r3","r4","r5","b1","b2","b3","b4","b5","plan","cast"])}
 {CODE}
 {"".join(PA2.S.values())}
 {PA2.CODE2}
+{"".join(PA3.S.values())}
+{PA3.CODE3}
 {PG.game_html(SUSPECTS)}
 {PC.VIEW_HTML}
 </div>
@@ -404,6 +412,7 @@ page = f'''<!doctype html>
 {PG.game_js(SUSPECTS, B.PORTAL)}
 {JS}
 {PA2.JS}
+{PA3.JS}
 </body>
 </html>
 '''
