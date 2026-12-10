@@ -236,7 +236,7 @@ JS = r'''<script>
     b.addEventListener("click",function(){ if(pin.length>=6) return; pin+=k; dots();
       if(pin.length===6){ if(pin===PIN){ setP("pin"); pinOpen(); return }
         pinBad++; var p=pinBad>2; if(p) pen();
-        msg("pinMsg",false,"Falsche PIN."+(p?" (−1 Punkt)":" Noch "+(3-pinBad)+" freie Versuche."));
+        msg("pinMsg",false,"Falsche PIN."+(p?" (−1 Punkt)":(pinBad===1?" Noch 2 freie Versuche.":" Noch 1 freier Versuch.")));
         setTimeout(function(){ pin=""; dots() },500) } });
     $("pinKeys").appendChild(b) });
   $("pinDel").addEventListener("click",function(){ pin=pin.slice(0,-1); dots() });
