@@ -76,7 +76,7 @@ def sc(col): c.setStrokeColorRGB(*col)
 from reportlab.graphics import shapes as _shapes
 _shapes.STATE_DEFAULTS["fontName"] = "Form"
 c = SymCanvas(OUT, pagesize=(W, H), initialFontName="Form", initialFontSize=10)
-c.setTitle("Ermittlungsfall Campingplatz – Akt 1 und 2 (Prototyp)")
+c.setTitle("Ermittlungsfall Campingplatz – Ausverkauf am Kiefernsee")
 c.setAuthor("Natthaphon Lind")
 PAGE = [1]
 ACTLABEL = ["Akt 1"]
@@ -121,7 +121,6 @@ def lines_h(s, font, size, w, lead):
 def footer():
     c.setFont("Sans", 8); c.setFillGray(0.45)
     c.drawCentredString(W / 2, 30, f"– {PAGE[0]} –")
-    c.drawString(ML, 30, "Ermittlungsfall Campingplatz · " + ACTLABEL[0] + " · Prototyp")
     c.setFillGray(0)
 
 
