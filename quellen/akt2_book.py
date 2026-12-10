@@ -108,7 +108,7 @@ def howto():
     c.setFillColorRGB(0.99, 0.95, 0.85); c.roundRect(B.ML, y - 112, B.W - B.ML - B.MR, 112, 6, fill=1, stroke=0); c.setFillGray(0)
     c.setFont("SansB", 11.5); c.drawString(B.ML + 14, y - 22, "Was ihr aus Akt 1 schon wisst")
     B.text(B.ML + 14, y - 40, B.W - B.ML - B.MR - 28,
-           "Brandner wurde zwischen 23:30 und 0:30 Uhr am Bootssteg niedergeschlagen und ertrank. Die rote Mappe mit dem "
+           "Brandner wurde zwischen 23:30 und 0:30 Uhr am Bootssteg mit dem Kopf auf die Stegkante geschlagen und ertrank. Gestoßen oder gestürzt, ist noch offen. Die rote Mappe mit dem "
            "Vorvertrag fehlt. Das Kettenschloss war offen, aber nicht aufgebrochen. Um 23:12 Uhr stand jemand mit einer "
            "Taschenlampe vor der Rezeption. Das Platschen um 1:30 Uhr war Novas Hund.", "Serif", 10.2, 14.2)
     B.new_page()

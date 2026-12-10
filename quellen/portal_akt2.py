@@ -85,7 +85,7 @@ S["r9"] = card("r9", "R-9 · Asservat Nr. 9, Spurensicherung, Samstag, 26.09.", 
 S["r10"] = card("r10", "R-10 · Suche am Fundort, Samstag, 26.09.", "Taucherbericht der Feuerwehr",
                 f"<p>{E(A.TAUCHER_INTRO)}</p>"
                 '<p><b>Tippt im Luftbild auf die Stelle, an der früher das Fasslager war.</b> Norden ist oben.</p>'
-                '<div class="tapmap" id="tapMap"><img src="bilder/lageplan.jpg" width="1200" height="1200" alt="Luftbild des Campingplatzes"><span id="tapDot" hidden></span></div>'
+                '<div class="tapmap" id="tapMap"><img src="bilder/lageplan_ohne_fundort.jpg" width="1200" height="1200" alt="Luftbild des Campingplatzes"><span id="tapDot" hidden></span></div>'
                 '<div id="tapMsg" class="msg" hidden></div>'
                 '<div id="tapOpen" hidden style="display:flex;flex-direction:column;gap:12px"><div class="msg ok">Treffer. Der Bericht ist entsiegelt.</div>'
                 + rows_table(A.TAUCHER)
@@ -233,19 +233,23 @@ JS = r'''<script>
   cv.addEventListener("pointermove",function(e){if(e.pointerType==="mouse"||e.buttons||e.pressure)mv(e)});
   cv.addEventListener("pointerup",function(){});
   draw();
-  function uvOpen(){ $("uvOpen").hidden=false; $("uvForm").hidden=true; $("uvMsg").hidden=true }
+  var uvTries=0;
+  function unlockTile(v){ var s=document.querySelector('[data-view="'+v+'"] .small'); if(s) s.textContent=s.textContent.replace("🔒","🔓") }
+  function uvOpen(){ unlockTile("r8"); $("uvOpen").hidden=false; $("uvForm").hidden=true; $("uvMsg").hidden=true }
   $("uvForm").addEventListener("submit",function(e){ e.preventDefault(); var v=($("uvPin").value||"").replace(/\D/g,""), m=$("uvMsg"); m.hidden=false;
     if(v==="'''+A.KASTEN_CODE+r'''"){ setP("uv"); uvOpen(); return }
-    m.className="msg bad"; m.textContent = v.length!==4 ? "Der Code hat genau 4 Ziffern." : "Der Kasten piept zweimal. Falscher Code. Welches Jahr meint Herr Lenz? Fragt Akte Blau nach der Chronik."; });
+    m.className="msg bad"; if(v.length!==4){ m.textContent="Der Code hat genau 4 Ziffern."; return }
+    uvTries++; var pen = uvTries>1; if(pen && window.__kgame) window.__kgame.penalty(2);
+    m.textContent = "Der Kasten piept zweimal. Falscher Code"+(pen?" (−1 Punkt)":" – der nächste Fehlversuch kostet 1 Punkt")+". Welches Jahr meint Herr Lenz? Fragt Akte Blau nach der Chronik."; });
   if(getP().uv) uvOpen();
 
   // ---------- Karte antippen (R-10) ----------
   var map=$("tapMap");
-  function tapOpen(){ $("tapOpen").hidden=false; $("tapMsg").className="msg ok"; $("tapMsg").hidden=true }
+  function tapOpen(){ unlockTile("r10"); $("tapOpen").hidden=false; $("tapMsg").className="msg ok"; $("tapMsg").hidden=true }
   map.addEventListener("click",function(e){ if(!$("tapOpen").hidden) return; var r=map.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
     var d=$("tapDot"); d.hidden=false; d.style.left=(x*100)+"%"; d.style.top=(y*100)+"%"; var m=$("tapMsg"); m.hidden=false;
-    if(x>=0.62&&y<=0.27){ setP("map"); tapOpen(); $("tapOpen").scrollIntoView({behavior:"smooth",block:"start"}); return }
-    m.className="msg bad"; m.textContent="Hier haben die Taucher nichts gefunden. Fragt Akte Blau noch einmal genau: An welchem Ufer, in welcher Ecke des Sees?"; });
+    if(x>=0.70&&y<=0.24){ setP("map"); tapOpen(); $("tapOpen").scrollIntoView({behavior:"smooth",block:"start"}); return }
+    m.className="msg bad"; if(window.__kgame) window.__kgame.penalty(2); m.textContent="Hier haben die Taucher nichts gefunden (−1 Punkt). Fragt Akte Blau noch einmal genau: An welchem Ufer, in welcher Ecke des Sees?"; });
   if(getP().map) tapOpen();
 
   // ---------- Mailbox wählen (B-8) ----------
@@ -254,7 +258,7 @@ JS = r'''<script>
   ["1","2","3","4","5","6","7","8","9","*","0","#"].forEach(function(k){ var b=document.createElement("button"); b.type="button"; b.textContent=k;
     b.addEventListener("click",function(){ if(num.length<14){num+=k; showNum()} }); $("keys").appendChild(b) });
   $("dialDel").addEventListener("click",function(){ num=num.slice(0,-1); showNum() });
-  function mailOpen(){ $("mailOpen").hidden=false; $("dialMsg").hidden=true }
+  function mailOpen(){ unlockTile("b8"); $("mailOpen").hidden=false; $("dialMsg").hidden=true }
   $("dialCall").addEventListener("click",function(){ var m=$("dialMsg"); m.hidden=false;
     if(num===NR){ setP("mail"); mailOpen(); m.hidden=true; try{$("mailAudio").play()}catch(e){} return }
     m.className="msg bad"; m.textContent = num.length<11 ? "Die Nummer ist zu kurz. Akte Rot hat sie auf der Visitenkarte (R-7)." : "Kein Anschluss unter dieser Nummer. Lasst sie euch von Akte Rot noch einmal vorlesen."; });

@@ -14,9 +14,9 @@ W, H = 612, 792            # 8,5 x 11 Zoll
 ML, MR, MT, MB = 58, 58, 56, 56
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-IMG = os.path.join(BASE, "img") + "/"
-OUT = os.path.join(BASE, "Kiefernsee_Akt1_Prototyp_Farbe.pdf")
-F = "/home/claude/kiefernsee/quellen/fonts/"
+IMG = os.environ.get("KIEF_IMG", os.path.join(BASE, "img")).rstrip("/") + "/"
+OUT = os.environ.get("KIEF_OUT", os.path.join(BASE, "Kiefernsee_Akt1_Prototyp_Farbe.pdf"))
+F = os.path.join(BASE, "fonts") + "/"
 for n, p in [("Sans", "Poppins-Regular.ttf"), ("SansM", "Poppins-Medium.ttf"),
              ("SansB", "Poppins-Bold.ttf"), ("Serif", "Lora-Regular.ttf"),
              ("SerifI", "Lora-Italic.ttf"), ("SerifB", "Lora-Bold.ttf"),
@@ -192,7 +192,13 @@ def photo(name, x, y, w, h=None, crop=None, border=True, caption=None):
     if border:
         c.setFillGray(1); c.setStrokeGray(0.75); c.setLineWidth(0.5)
         c.rect(x - 5, y - 5, w + 10, h + 10, fill=1, stroke=1)
-    c.drawImage(ImageReader(im), x, y, w, h)
+    if crop or not name.lower().endswith((".jpg", ".jpeg")):
+        import io
+        buf = io.BytesIO(); im.convert("RGB").save(buf, "JPEG", quality=92); buf.seek(0)
+        src = ImageReader(buf)
+    else:
+        src = IMG + name   # JPEG direkt einbetten, hält das PDF klein
+    c.drawImage(src, x, y, w, h)
     if caption:
         c.setFont("Sans", 7.5); c.setFillGray(0.35); c.drawString(x, y - 16, caption); c.setFillGray(0)
     return h
@@ -241,7 +247,7 @@ RULES = [
      "Jeder Akt endet mit drei Fragen. Einigt euch auf die Antworten und prüft sie im Portal (Seite 21). "
      "Hängt ihr fest, helfen Hinweise in drei Stufen: kleiner Tipp, großer Tipp, Lösung."),
     ("Das Duell",
-     "Euer Team startet mit 10 Punkten. Jeder Fehlversuch beim Prüfen kostet 2 Punkte, jede Hinweisstufe 1 Punkt – das "
+     "Jeder Akt startet mit 10 Punkten. Jeder Fehlversuch beim Prüfen kostet 2 Punkte, jede Hinweisstufe 1 Punkt – das "
      "Portal zählt automatisch mit. Nach jedem Akt versiegelt jeder im Portal geheim seinen Hauptverdacht. Akte Rot "
      "ist die Spielleitung: Akte Blau übergibt Verdacht und Punkte per QR-Code an Akte Rot."),
     ("Eure Laufbahn",
@@ -445,7 +451,7 @@ def r1():
         ("Fundort", "Campingplatz am Kiefernsee, Nordostufer, Schilfgürtel. Wassertiefe ca. 60 cm."),
         ("Person", "Holger Brandner, 58 J., wohnhaft Frankfurt am Main. Gast in Mietchalet 3."),
         ("Auffinde-\nsituation", "Leiche in Bauchlage im Flachwasser, unmittelbar neben dem treibenden "
-         "Tretboot „Chantal“. Bekleidung: Jeans, Hemd, Sakko, Lederslipper."),
+         "Tretboot „Chantal“. Die Bugleine des Boots ist zweimal um sein rechtes Handgelenk geschlungen. Bekleidung: Jeans, Hemd, Sakko, Lederslipper."),
         ("Verletzungen", "Platzwunde am Hinterkopf, ca. 4 cm. Keine Abwehrverletzungen."),
         ("Rechtsmedizin\n(vorläufig)", "Dr. A. Okonkwo: Tod durch Ertrinken. Die Kopfverletzung entstand "
          "vor dem Eintritt ins Wasser, das Opfer war vermutlich bewusstlos. In der Wunde: mehrere kleine "
@@ -942,8 +948,9 @@ def hints_page():
 SOLUTION = [
     ("Wo?  Am Bootssteg.", "In der Kopfwunde stecken grau lasierte Lärchensplitter (R-1). Das Tretboot ist aus "
      "Kunststoff (R-1, B-5), die Holzbank am Badestrand wurde abgebaut (B-5). Grau lasierte Lärche gibt es nur an "
-     "einer Stelle: am Steg, den Marco am Donnerstag gestrichen hat (B-2). Brandner wurde am Steg niedergeschlagen, "
-     "fiel ins Wasser und ertrank. Der Südwestwind (R-5) trieb das losgemachte Boot und ihn hinüber ins Schilf."),
+     "einer Stelle: am Steg, den Marco am Donnerstag gestrichen hat (B-2). Brandner schlug am Steg mit dem Hinterkopf auf "
+     "die Stegkante, fiel bewusstlos ins Wasser und ertrank. Gestoßen oder gestürzt? Das ist noch offen. Die Bootsleine "
+     "hing um sein Handgelenk (R-1): Der Südwestwind (R-5) trieb das losgemachte Boot ins Schilf und zog ihn mit."),
     ("Wann?  Zwischen 23:30 und 0:30 Uhr.", "Um 23:30 waren beide Boote angekettet (R-3). Um 23:41 schickte Brandner "
      "noch die Sprachnachricht: „Ich geh gleich noch runter zum Steg“ (B-3). Um 0:30 fehlte die „Chantal“ (R-3). "
      "Das laute Platschen um 1:30 Uhr (R-4) war Novas Hund Pepper (B-4, Story 1:28 Uhr) – eine falsche Fährte."),
@@ -964,8 +971,8 @@ def solution_page():
     c.setFont("SansB", 9); c.setFillColorRGB(1, 0.8, 0.35); c.drawString(ML + 16, y - 22, "WIE ES WEITERGEHT"); c.setFillGray(1)
     c.setFont("SansB", 13); c.drawString(ML + 16, y - 40, "Wendland klappt die Akte zu.")
     yy = text(ML + 16, y - 60, W - ML - MR - 32,
-              "„Gute Arbeit. Damit steht fest: Das war kein Unfall und kein Raub. Jemand hat Holger Brandner nachts "
-              "an den Steg gelockt – und ist mit der roten Mappe verschwunden. Drei Dinge lassen mich nicht los: "
+              "„Gute Arbeit. Ein einfacher Unfall war das nicht, und ein Raub auch nicht. Jemand hat Holger Brandner nachts "
+              "an den Steg gelockt, das Boot losgemacht – und ist mit der roten Mappe verschwunden. Drei Dinge lassen mich nicht los: "
               "Wer hatte einen Schlüssel für das Kettenschloss? Wer lief um 23:12 Uhr mit der Taschenlampe vor der "
               "Rezeption herum? Und was wollte jemand Brandner zeigen, das den Preis ‚ordentlich drückt‘? "
               "Ab morgen früh spreche ich mit jedem Einzelnen auf diesem Platz. Einer von ihnen wird lügen.“",
