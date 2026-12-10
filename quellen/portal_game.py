@@ -97,7 +97,7 @@ def game_js(suspects, portal):
   function score(){
     var r=role(), el=$("scoreTxt"), sub=$("scoreSub"); if(!el) return;
     var u=unlocked();
-    var A=cur();
+    var A=unlocked();
     if(r==="rot"){ var parts=[];
       for(var a=1;a<A;a++){ parts.push("Akt "+a+": "+(START-ded(a)-(G.blue[a]?G.blue[a].d:0))+" von "+START+(G.blue[a]?"":" (Akte Blau fehlt noch)")) }
       el.textContent="Akt "+A+": "+(START-ded(A)-(G.blue[A]?G.blue[A].d:0))+" von "+START+" Punkten";
