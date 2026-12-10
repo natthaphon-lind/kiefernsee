@@ -192,7 +192,13 @@ def photo(name, x, y, w, h=None, crop=None, border=True, caption=None):
     if border:
         c.setFillGray(1); c.setStrokeGray(0.75); c.setLineWidth(0.5)
         c.rect(x - 5, y - 5, w + 10, h + 10, fill=1, stroke=1)
-    c.drawImage(ImageReader(im), x, y, w, h)
+    if crop or not name.lower().endswith((".jpg", ".jpeg")):
+        import io
+        buf = io.BytesIO(); im.convert("RGB").save(buf, "JPEG", quality=92); buf.seek(0)
+        src = ImageReader(buf)
+    else:
+        src = IMG + name   # JPEG direkt einbetten, hält das PDF klein
+    c.drawImage(src, x, y, w, h)
     if caption:
         c.setFont("Sans", 7.5); c.setFillGray(0.35); c.drawString(x, y - 16, caption); c.setFillGray(0)
     return h
