@@ -296,7 +296,7 @@ JS = r'''<script>
     if(G&&G.sealed(2)){ m.className="msg"; m.textContent="Akt 2 ist schon versiegelt."; return }
     for(var i=0;i<3;i++){ if(a[i]!==RIGHT[i]){ if(G) G.wrong(2); m.className="msg bad"; m.textContent="Hauptkommissarin Wendland schüttelt den Kopf. "+WRONG[i]+" (−2 Punkte)"; return } }
     if(G) G.right(2);
-    m.className="msg ok"; m.textContent='''+json.dumps(A.RIGHT_MSG.replace("Lest jetzt die Auflösung von Akt 2 im Buch.", "Lest jetzt die Auflösung von Akt 2 im Buch (Seite 46). Danach versiegelt jeder unter „Akt abschließen“ seinen Hauptverdacht."), ensure_ascii=False)+r''';
+    m.className="msg ok"; m.textContent='''+json.dumps(A.RIGHT_MSG.replace("Lest jetzt die Auflösung von Akt 2 im Buch.", "Lest jetzt die Auflösung von Akt 2 im Buch (Seite 52). Danach versiegelt jeder unter „Akt abschließen“ seinen Hauptverdacht."), ensure_ascii=False)+r''';
   });
   var H='''+json.dumps([list(h) for h in A.HINTS], ensure_ascii=False)+r''', box=$("hintBox2");
   H.forEach(function(h,qi){

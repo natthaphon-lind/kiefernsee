@@ -7,6 +7,7 @@ import portal_career as PC
 import portal_akt2 as PA2
 import portal_akt3 as PA3
 import portal_finale as PF
+import portal_uebung as PU
 
 E = html.escape
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "index.html")
@@ -146,7 +147,7 @@ ROT_NAV = [("r1", "R-1", "Bericht zum Leichenfund"), ("r2", "R-2", "Asservatenve
            ("r4", "R-4", "Vernehmung Rita Schäfer"), ("r5", "R-5", "Wetterdaten und Notruf")]
 BLAU_NAV = [("b1", "B-1", "Protokoll der Versammlung"), ("b2", "B-2", "Chat der Dauercamper"), ("b3", "B-3", "Sprachnachricht"),
             ("b4", "B-4", "Novas Story"), ("b5", "B-5", "Schwarzes Brett")]
-ALL_NAV = [("plan", "Lageplan", "Luftbild"), ("cast", "Personen", "Wer ist wer"), ("code", "Akt 1 lösen", "Antworten prüfen"),
+ALL_NAV = [("uebcode", "Übungsfall", "Der Fall Gartenzwerg"), ("plan", "Lageplan", "Luftbild"), ("cast", "Personen", "Wer ist wer"), ("code", "Akt 1 lösen", "Antworten prüfen"),
            ("hints", "Hinweise Akt 1", "Hilfe in drei Stufen"), ("akt", "Akt abschließen", "Verdacht versiegeln"),
            ("ausweis", "Mein Ausweis", "Dienstgrad und Dienstnummer"), ("neu", "Neues Spiel", "Spielstand löschen")]
 SUSPECTS = [n for n, _a, _d in B.CAST if n != "Holger Brandner"]
@@ -323,7 +324,7 @@ JS = r'''<script>
     var code=(a[0]-1)*16+(a[1]-1)*4+a[2];
     for(var i=0;i<3;i++){ if(a[i]!==RIGHT[i]){ if(window.__kgame) window.__kgame.wrong(); m.className="msg bad"; m.textContent="Hauptkommissarin Wendland schüttelt den Kopf. "+WRONG[i]+" (−2 Punkte)"; return } }
     if(window.__kgame) window.__kgame.right();
-    m.className="msg ok"; m.textContent="Richtig! Brandner ist zwischen 23:30 und 0:30 Uhr am Bootssteg mit dem Kopf auf die Stegkante geschlagen und ertrunken. Die rote Mappe ist verschwunden. Lest jetzt die Auflösung von Akt 1 im Buch (Seite 24). Danach versiegelt jeder unter „Akt abschließen“ seinen Hauptverdacht.";
+    m.className="msg ok"; m.textContent="Richtig! Brandner ist zwischen 23:30 und 0:30 Uhr am Bootssteg mit dem Kopf auf die Stegkante geschlagen und ertrunken. Die rote Mappe ist verschwunden. Lest jetzt die Auflösung von Akt 1 im Buch (Seite 30). Danach versiegelt jeder unter „Akt abschließen“ seinen Hauptverdacht.";
   });
   var H=[
     ["Frage 1 · Der Ort","Schaut genau, was in der Kopfwunde gefunden wurde. Wo auf dem Platz gibt es genau dieses Material?","Das Tretboot ist aus Kunststoff. Akte Blau weiß, welches Holz in dieser Woche grau gestrichen wurde.","Antwort 2: der Bootssteg. Die grau lasierten Lärchensplitter stammen vom frisch gestrichenen Steg."],
@@ -408,6 +409,7 @@ page = f'''<!doctype html>
 {"".join(PA3.S.values())}
 {PA3.CODE3}
 {"".join(PF.S.values())}
+{"".join(PU.S.values())}
 {PG.game_html(SUSPECTS)}
 {PC.VIEW_HTML}
 </div>
@@ -420,6 +422,7 @@ page = f'''<!doctype html>
 {PA2.JS}
 {PA3.JS}
 {PF.js(SUSPECTS, B.PORTAL)}
+{PU.JS}
 </body>
 </html>
 '''

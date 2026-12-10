@@ -1,4 +1,4 @@
-"""Buchseiten für Akt 3 „Die Wahrheit am Steg“ (Seite 47–64). Nutzt die Helfer aus build_farbe und akt2_book."""
+"""Buchseiten für Akt 3 „Die Wahrheit am Steg“ (Seite 53–74). Nutzt die Helfer aus build_farbe und akt2_book."""
 import random
 from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics
@@ -41,8 +41,8 @@ def opener():
 def task():
     y = B.doc_head("AKT 3  ·  FÜR BEIDE", A.TITLE, "Euer Auftrag für Akt 3")
     y = B.text(B.ML, y, B.W - B.ML - B.MR,
-               "Die Akten stehen auf Seite 50 bis 59: links Rot, rechts Blau. Vier davon öffnet ihr in der Web-App – zwei davon "
-               "mit der Kamera eures Handys. Tragt alles, was eine Uhrzeit hat, in den Zeitstrahl auf Seite 60 ein.",
+               "Die Akten stehen auf Seite 56 bis 69: links Rot, rechts Blau. Vier davon öffnet ihr in der Web-App – zwei davon "
+               "mit der Kamera eures Handys. Tragt alles, was eine Uhrzeit hat, in den Zeitstrahl auf Seite 70 ein.",
                "Serif", 10.6, 15) - 6
     for (k, qq, opts) in A.Q:
         bh = 30 + len(opts) * 22 + 10
@@ -57,7 +57,7 @@ def task():
             yy -= 22
         y -= bh + 14
     B.text(B.ML, y - 4, B.W - B.ML - B.MR,
-           "Habt ihr euch auf alle drei Antworten geeinigt? Dann prüft sie in der Web-App – wie, steht auf Seite 61. "
+           "Habt ihr euch auf alle drei Antworten geeinigt? Dann prüft sie in der Web-App – wie, steht auf Seite 71. "
            "Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
     B.new_page()
 
@@ -421,7 +421,7 @@ def solve():
     yy = y - 70
     for i, t in enumerate(["Kreuzt gemeinsam je eine Antwort an.",
                            "Einer von euch öffnet in der Web-App „Akt 3 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht.",
-                           "Bei „Richtig!“ geht es auf Seite 64 weiter. Jeder Fehlversuch kostet 2 Punkte."], 1):
+                           "Bei „Richtig!“ geht es auf Seite 74 weiter. Jeder Fehlversuch kostet 2 Punkte."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(B.ML + 18, yy, f"{i}.")
         yy = B.text(B.ML + 36, yy, bw - 36 - 160, t, "Serif", 10.6, 14.6, gray=1, gap=5)
     c.setFillGray(0)
@@ -489,7 +489,9 @@ def build(mod):
     r14(); b14()             # 52 | 53
     r15(); b15()             # 54 | 55
     r16(); b16()             # 56 | 57
-    r17(); b17()             # 58 | 59
-    zeitstrahl(); solve()    # 60 | 61
-    help_page(); B.notes_page()   # 62 | 63
-    solution()               # 64
+    r17(); b17()             # 64 | 65
+    import extra_book as EB
+    EB.rita()                # 66 … 69
+    zeitstrahl(); solve()    # 70 | 71
+    help_page(); B.notes_page()   # 72 | 73
+    solution()               # 74

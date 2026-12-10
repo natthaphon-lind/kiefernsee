@@ -48,7 +48,7 @@ S["verhoer"] = card("verhoer", "Finale · Vernehmungsraum 2", "Das Verhör",
                     '<div id="vhEnd" hidden style="display:flex;flex-direction:column;gap:12px"><h3>Das Geständnis</h3>'
                     + "".join(f'<div class="say conf"><b>{E(h)}</b><p>{E(t)}</p><audio controls preload="none" src="audio/angelika-gestaendnis-{i}.mp3">Euer Browser kann die Aufnahme nicht abspielen.</audio></div>'
                               for i, (h, t) in enumerate(F.GESTAENDNIS, 1))
-                    + '<p class="msg ok">Angelika Wohlfahrt hat gestanden. Lest jetzt die Auflösung ab Seite 75 im Buch.</p>'
+                    + '<p class="msg ok">Angelika Wohlfahrt hat gestanden. Lest jetzt die Auflösung ab Seite 87 im Buch.</p>'
                       '<button type="button" data-view="wertung">Zur Wertung</button></div>'
                     '<p class="small">Stimme von Angelika: KI-Stimme, erzeugt mit elevenlabs.io</p>', "alle")
 
