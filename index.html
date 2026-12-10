@@ -1063,7 +1063,7 @@ ol.durch{display:flex;flex-direction:column;gap:10px;padding-left:18px} ol.durch
       +"<p><b>"+esc((GS.blue[3]&&GS.blue[3].n)||"Akte Blau")+":</b> <span class=stars>"+"★".repeat(bS+team)+"</span> ("+bS+" für den Verdacht + "+team+" fürs Team)"+(GS.blue[3]?"":" · Achtung: Von Akte Blau fehlen Siegel, die nicht übergeben wurden.")+"</p>";
     if(!S.aw&&window.__career){ S.aw=window.__career.award(rS+team); save() }
     if(S.aw){ h+= S.aw.already?"<p class='msg'>Für diesen Fall habt ihr auf diesem Handy schon Sterne bekommen.</p>":
-      "<p class='msg ok'>"+(S.aw.after>S.aw.before?"Befördert! Ihr seid jetzt <b>"+esc(S.aw.title)+"</b>.":"+"+S.aw.stars+" Sterne auf eurem Ausweis.")+" <a href='#ausweis' data-view='ausweis'>Zum Ausweis</a></p>" }
+      "<p class='msg ok'>"+(S.aw.after>S.aw.before?"Befördert! Ihr seid jetzt <b>"+esc(S.aw.title)+"</b>.":"+"+S.aw.stars+(S.aw.stars===1?" Stern":" Sterne")+" auf eurem Ausweis.")+" <a href='#ausweis' data-view='ausweis'>Zum Ausweis</a></p>" }
     out.innerHTML=h;
     try{ var code=window.__kcode.enc(0,Math.min(7,bS+team),42); var q=qrcode(0,"M"); q.addData(PORTAL+"#st="+code); q.make(); $("wtQr").innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true}); $("wtBlue").hidden=false }catch(e){}
   }
@@ -1072,7 +1072,7 @@ ol.durch{display:flex;flex-direction:column;gap:10px;padding-left:18px} ol.durch
     window.dispatchEvent(new HashChangeEvent("hashchange")); w.hidden=false;
     if(!p||p.a!==0||p.d!==42){ w.className="msg bad"; w.textContent="Dieser Code gehört nicht zur Beförderung."; return }
     var r=window.__career?window.__career.award(p.s):null;
-    w.className="msg ok"; w.innerHTML=!r?"":r.already?"Für diesen Fall habt ihr auf diesem Handy schon Sterne bekommen.":(r.after>r.before?"Befördert! Ihr seid jetzt <b>"+esc(r.title)+"</b>.":"+"+r.stars+" Sterne auf eurem Ausweis.")+" <a href='#ausweis' data-view='ausweis'>Zum Ausweis</a>" }
+    w.className="msg ok"; w.innerHTML=!r?"":r.already?"Für diesen Fall habt ihr auf diesem Handy schon Sterne bekommen.":(r.after>r.before?"Befördert! Ihr seid jetzt <b>"+esc(r.title)+"</b>.":"+"+r.stars+(r.stars===1?" Stern":" Sterne")+" auf eurem Ausweis.")+" <a href='#ausweis' data-view='ausweis'>Zum Ausweis</a>" }
   if(G){ var oh=G.hashImport; G.hashImport=function(){ if(oh) oh(); stImport() } }
   window.addEventListener("hashchange",stImport);
   ankRender(); vhRender(); wtRender(); setTimeout(stImport,0);
