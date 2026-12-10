@@ -1006,6 +1006,8 @@ sheet_page(); code_page()          # 20 | 21
 hints_page(); notes_page()         # 22 | 23
 solution_page()                    # 24
 import akt2_book as A2B
-A2B.build(B_SELF)                  # 25 … 44
+A2B.build(B_SELF)                  # 25 … 46
+import akt3_book as A3B
+A3B.build(B_SELF)                  # 47 … 64
 c.save()
 print("Seiten:", PAGE[0] - 1)
