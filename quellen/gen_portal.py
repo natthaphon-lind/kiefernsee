@@ -269,7 +269,7 @@ JS = r'''<script>
   function sum(s){var h=7;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%1000003}return h}
   var PW=sum("TRETBOOT");
   var VIEWS=Array.prototype.map.call(document.querySelectorAll("section[id^='v-']"),function(s){return s.id.slice(2)});
-  var V2=["r6", "r7", "r8", "r9", "r10", "r11", "b6", "b7", "b8", "b9", "b10", "b11", "code2", "hints2"];
+  var V2=["r6", "r7", "r8", "r9", "r10", "r11", "r12", "b6", "b7", "b8", "b9", "b10", "b11", "b12", "code2", "hints2"];
   function show(v,quiet){
     if(V2.indexOf(v)>=0 && !(window.__kgame&&window.__kgame.unlocked(2))) v="lock2";
     VIEWS.forEach(function(n){ $("v-"+n).hidden=(n!==v) });

@@ -39,6 +39,10 @@ def chat(rows, own_prefix):
     return f'<div class="chat">{"".join(out)}</div>'
 
 
+def blot(t):
+    return E(t).replace("?", '<span class="blot" aria-label="unleserlich">?</span>')
+
+
 def sealed_note(txt):
     return f'<p class="msg"><b>🔒 Versiegelt.</b> {E(txt)}</p>'
 
@@ -54,8 +58,8 @@ S["r6"] = card("r6", "R-6 · " + A.MARCO_HEAD.split(". Personalien")[0], "Verneh
 n, t1, t2, t3 = A.VISITENKARTE
 S["r7"] = card("r7", "R-7 · " + A.BOETTCHER_HEAD, "Vernehmung Mark Böttcher",
                qa(A.BOETTCHER)
-               + f'<div class="vcard"><b>{E(n)}</b><span>{E(t1)}</span><span class="small">{E(t2)}</span><b class="mono">{E(t3)}</b></div>'
-                 '<p class="small">Lest Akte Blau die Handynummer vor – damit öffnet sie seine Mailbox (B-8).</p>', "rot")
+               + f'<div class="vcard"><b>{E(n)}</b><span>{E(t1)}</span><span class="small">{E(t2)}</span><b class="mono">{blot(t3)}</b><i class="coffee"></i></div>'
+                 f'<p class="small">{E(A.VISITENKARTE_NOTE)} Lest Akte Blau vor, was ihr lesen könnt – damit öffnet sie seine Mailbox (B-8).</p>', "rot")
 
 fund = "".join(f'<li><b class="mono">{E(f)}</b> <span>{E(s)}</span></li>' for f, s in A.KASTEN_FUND)
 log = "".join(f"<tr><td style=\"white-space:nowrap\">{E(d)}</td><td>{E(t)}</td><td>{E(f)}</td></tr>" for d, t, c, f in A.KASTEN_LOG)
@@ -91,6 +95,12 @@ S["r10"] = card("r10", "R-10 · Suche am Fundort, Samstag, 26.09.", "Taucherberi
                 + rows_table(A.TAUCHER)
                 + photo("taucher.jpg", "Verrostete Stahlfässer im Schilf, Ölfilm auf dem Wasser, gelber Marker 4", A.TAUCHER_PHOTO_CAP)
                 + "</div>", "rot")
+
+S["r12"] = card("r12", "R-12 · Kriminaltechnik Seebrück, Sonntag, 27.09.", "Wem gehört Spur C?",
+                f"<p>{E(A.SCHUH_INTRO)}</p><h3>Befund Spur C</h3>" + rows_table(A.SCHUH_BEFUND)
+                + '<h3>Schuhgrößen in der Tatnacht</h3><div class="scroll"><table class="mono"><thead><tr><th>Person</th><th>Größe</th><th>Zuordnung</th></tr></thead><tbody>'
+                + "".join(f'<tr{" class=hl" if g in ("37", "38") else ""}><td>{E(n_)}</td><td>{g}</td><td>{E(z)}</td></tr>' for n_, g, z in A.SCHUH_LISTE)
+                + f'</tbody></table></div><p class="msg">{E(A.SCHUH_NOTE)}</p>', "rot")
 
 spuren = "".join(f'<li><b class="mono">{E(a)}</b> <span>{E(b)}</span></li>' for a, b in A.STEG_SPUREN)
 S["r11"] = card("r11", "R-11 · Spurensicherung Samstag 7:40 Uhr · Befragung Siggi Kowalski", "Spuren auf dem Steg",
@@ -131,8 +141,14 @@ S["b9"] = card("b9", "B-9 · Vom Handy von Nova Sommer, Bildschirmfotos der Poli
 chron = "".join(f'<li><b class="mono">{E(j)}</b><span>{E(t)}</span></li>' for j, t in A.CHRONIK)
 S["b10"] = card("b10", "B-10 · Chronik und Schlüsselliste", "Unterlagen der Interessengemeinschaft",
                 f'<p class="small">{E(A.VEREIN_HEAD)}</p><div class="paper"><div class="ighead">Interessengemeinschaft der Dauercamper am Kiefernsee</div>'
-                f'<h3>Unsere Chronik</h3><ol class="chron">{chron}</ol><h3>Wer hat welchen Schlüssel?</h3>' + rows_table(A.SCHLUESSEL)
+                f'<h3>Unsere Chronik</h3><ol class="chron">{chron}</ol><h3>Wer hat welchen Schlüssel?</h3>' + rows_table(A.SCHLUESSEL).replace("+49 171 39?? 015", '<span class="pencil2">+49 171 39' + blot("??") + ' 015</span>')
                 + '<p class="sig">A. Wohlfahrt</p><p class="small">Schriftführerin</p></div>', "blau")
+
+bon = "".join(f'<div class="{st}">{E(t) or "&nbsp;"}</div>' for t, st in A.BON)
+S["b12"] = card("b12", "B-12 · Gaststätte Seeklause, Sonntag, 27.09.", "Kassenbon Tisch 4 und der Wirt",
+                f'<p class="small">{E(A.BON_INTRO)}</p><div class="bon mono">{bon}</div>'
+                '<p class="small">Die Kasse druckt die Uhrzeit, wenn ein Tisch bezahlt. Tisch 4 ist der Ecktisch am Fenster, von dort sieht man auf den Parkplatz – nicht auf den Steg.</p>'
+                f'<h3>Befragung des Wirts</h3><p class="small mono">{E(A.WIRT_HEAD)}</p>' + qa(A.WIRT), "blau")
 
 S["b11"] = card("b11", "B-11 · Export vom Handy von Angelika Wohlfahrt", "Chat „Kiefernsee Dauercamper“ – vollständig",
                 f'<p class="small">{E(A.CHAT2_INTRO)}</p>' + chat(A.CHAT2, "Angelika"), "blau")
@@ -142,9 +158,11 @@ S["lock2"] = card("lock2", "Akt 2 · Wer lügt?", "Noch versiegelt",
                   '„Akt 1 abschließen“ versiegelt habt.</p><button type="button" data-view="akt">Zu „Akt abschließen“</button>', "alle")
 
 ROT_NAV2 = [("r6", "R-6", "Vernehmung Marco Lenz"), ("r7", "R-7", "Vernehmung Böttcher"), ("r8", "R-8", "Schlüsselkasten 🔒"),
-            ("r9", "R-9", "Zettel aus Chalet 3"), ("r10", "R-10", "Taucherbericht 🔒"), ("r11", "R-11", "Spuren auf dem Steg")]
+            ("r9", "R-9", "Zettel aus Chalet 3"), ("r10", "R-10", "Taucherbericht 🔒"), ("r11", "R-11", "Spuren auf dem Steg"),
+            ("r12", "R-12", "Wem gehört Spur C?")]
 BLAU_NAV2 = [("b6", "B-6", "Gutachten 1996"), ("b7", "B-7", "Karte von 1996"), ("b8", "B-8", "Mailbox 🔒"),
-             ("b9", "B-9", "Novas Nachrichten"), ("b10", "B-10", "Chronik der IG"), ("b11", "B-11", "Chat vollständig")]
+             ("b9", "B-9", "Novas Nachrichten"), ("b10", "B-10", "Chronik der IG"), ("b11", "B-11", "Chat vollständig"),
+             ("b12", "B-12", "Seeklause: Bon und Wirt")]
 ALL_NAV2 = [("code2", "Akt 2 lösen", "Antworten prüfen"), ("hints2", "Hinweise Akt 2", "Hilfe in drei Stufen")]
 VIEWS2 = [k for k, _a, _b in ROT_NAV2 + BLAU_NAV2 + ALL_NAV2]
 
@@ -192,6 +210,12 @@ ol.chron{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;g
 .dm.own{background:#6c4bd8;align-self:flex-end} .dm .t{font-size:11px;opacity:.7;align-self:flex-end}
 .dmbox .day{text-align:center;font-size:11px;font-weight:700;color:#a7a7ad;margin:6px 0}
 .deleted{font-style:italic;color:#6b7378}
+.blot{display:inline-block;color:transparent;background:radial-gradient(circle at 45% 55%,rgba(140,95,50,.85),rgba(140,95,50,.35) 60%,transparent 72%);width:1em;margin:0 2px;border-radius:50%}
+.vcard{position:relative} .coffee{position:absolute;right:18px;bottom:10px;width:64px;height:64px;border:4px solid rgba(140,95,50,.4);border-radius:50%}
+.pencil2{font-family:Georgia,serif;font-style:italic;color:#555}
+tr.hl td{background:rgba(240,200,80,.25)}
+.bon{align-self:flex-start;background:#fdfcf8;color:#222;padding:16px 18px;min-width:230px;box-shadow:0 3px 10px rgba(0,0,0,.18);transform:rotate(1deg);font-size:14px;line-height:1.45}
+.bon .c{text-align:center} .bon .b{font-weight:700}
 """
 
 JS = r'''<script>
@@ -249,7 +273,7 @@ JS = r'''<script>
   map.addEventListener("click",function(e){ if(!$("tapOpen").hidden) return; var r=map.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
     var d=$("tapDot"); d.hidden=false; d.style.left=(x*100)+"%"; d.style.top=(y*100)+"%"; var m=$("tapMsg"); m.hidden=false;
     if(x>=0.70&&y<=0.24){ setP("map"); tapOpen(); $("tapOpen").scrollIntoView({behavior:"smooth",block:"start"}); return }
-    m.className="msg bad"; if(window.__kgame) window.__kgame.penalty(2); m.textContent="Hier haben die Taucher nichts gefunden (−1 Punkt). Fragt Akte Blau noch einmal genau: An welchem Ufer, in welcher Ecke des Sees?"; });
+    m.className="msg bad"; if(window.__kgame) window.__kgame.penalty(2); m.textContent="Hier haben die Taucher nichts gefunden (−1 Punkt). Fragt Akte Blau noch einmal genau: An welchem Ufer, in welcher Ecke des Sees? Den Steg gab es 1996 noch nicht."; });
   if(getP().map) tapOpen();
 
   // ---------- Mailbox wählen (B-8) ----------
@@ -261,7 +285,7 @@ JS = r'''<script>
   function mailOpen(){ unlockTile("b8"); $("mailOpen").hidden=false; $("dialMsg").hidden=true }
   $("dialCall").addEventListener("click",function(){ var m=$("dialMsg"); m.hidden=false;
     if(num===NR){ setP("mail"); mailOpen(); m.hidden=true; try{$("mailAudio").play()}catch(e){} return }
-    m.className="msg bad"; m.textContent = num.length<11 ? "Die Nummer ist zu kurz. Akte Rot hat sie auf der Visitenkarte (R-7)." : "Kein Anschluss unter dieser Nummer. Lasst sie euch von Akte Rot noch einmal vorlesen."; });
+    m.className="msg bad"; m.textContent = num.length<11 ? "Die Nummer ist zu kurz. Sie hat 11 Ziffern und beginnt mit 0." : "Kein Anschluss unter dieser Nummer. Legt die Visitenkarte (Akte Rot) und eure eigene Notiz der Nummer noch einmal nebeneinander."; });
   if(getP().mail) mailOpen();
 
   // ---------- Akt 2 prüfen ----------
@@ -272,7 +296,7 @@ JS = r'''<script>
     if(G&&G.sealed(2)){ m.className="msg"; m.textContent="Akt 2 ist schon versiegelt."; return }
     for(var i=0;i<3;i++){ if(a[i]!==RIGHT[i]){ if(G) G.wrong(2); m.className="msg bad"; m.textContent="Hauptkommissarin Wendland schüttelt den Kopf. "+WRONG[i]+" (−2 Punkte)"; return } }
     if(G) G.right(2);
-    m.className="msg ok"; m.textContent='''+json.dumps(A.RIGHT_MSG.replace("Lest jetzt die Auflösung von Akt 2 im Buch.", "Lest jetzt die Auflösung von Akt 2 im Buch (Seite 44). Danach versiegelt jeder unter „Akt abschließen“ seinen Hauptverdacht."), ensure_ascii=False)+r''';
+    m.className="msg ok"; m.textContent='''+json.dumps(A.RIGHT_MSG.replace("Lest jetzt die Auflösung von Akt 2 im Buch.", "Lest jetzt die Auflösung von Akt 2 im Buch (Seite 46). Danach versiegelt jeder unter „Akt abschließen“ seinen Hauptverdacht."), ensure_ascii=False)+r''';
   });
   var H='''+json.dumps([list(h) for h in A.HINTS], ensure_ascii=False)+r''', box=$("hintBox2");
   H.forEach(function(h,qi){

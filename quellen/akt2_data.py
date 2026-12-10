@@ -9,9 +9,11 @@ WAHRHEIT (nur für uns, nicht im Spiel):
 - 23:30 Sven am Steg: Boote angekettet. 23:47 Angelika im Chat: „Hubert suchen“. Kurz vor 0 Uhr Siggi hört Clogs.
 - ca. 23:55–0:05 Streit am Steg, Stoß, Kopf auf Stegkante, Wasser. Sie nimmt die Mappe, macht das Boot los.
 - 0:03 gelöschte Nachricht in der Gruppe (Akt 3 wird sie lesbar).
-- Marco war von 23:02 bis ca. 1:40 bei Nova im Van (lügt aus Angst um den Job). Böttcher saß bis 0:45 in der Seeklause.
+- Marco war von 23:02 bis ca. 1:40 bei Nova im Van (lügt aus Angst um den Job).
+- Böttcher zahlt in der Seeklause um 23:14 und geht. Er sitzt bis nach 1 Uhr allein im Büro der Rezeption über den Büchern
+  (Kassenjournal, Akt 3) und lügt, weil die Finanzlage niemand sehen soll. Zweiter Lügner in Akt 2.
 AKT-2-ANTWORTEN (alle wahr): Schloss mit Bootsschlüssel aus dem Schlüsselkasten · Altlasten: alte Ölfässer im Schilf ·
-Gelogen hat Marco Lenz.
+Gelogen haben Marco Lenz und Mark Böttcher.
 """
 
 TITLE = "Wer lügt?"
@@ -36,30 +38,31 @@ Q = [("Frage 1", "Womit wurde das Kettenschloss am Steg geöffnet?",
      ("Frage 2", "Was wollte jemand Brandner zeigen, das „den Preis drückt“?",
       ["Baumängel an den Mietchalets", "alte Ölfässer, die im Schilf versenkt wurden",
        "ein höheres Kaufangebot einer anderen Firma", "seltene Vögel, die im Schilf brüten"]),
-     ("Frage 3", "Wer hat bei seiner Vernehmung gelogen?",
-      ["Mark Böttcher", "Marco Lenz", "Sven Ruppert", "Siggi Kowalski"])]
+     ("Frage 3", "Wer hat bei der Vernehmung gelogen? (Es können mehrere sein.)",
+      ["nur Marco Lenz", "Marco Lenz und Mark Böttcher", "Marco Lenz und Sven Ruppert", "Mark Böttcher und Siggi Kowalski"])]
 RIGHT = (2, 2, 2)
 WRONG = ["Frage 1 passt noch nicht. Das Schloss war nicht beschädigt, und um 23:30 Uhr war es noch zu. "
          "Wer kam an einen Schlüssel – und wann?",
          "Frage 1 stimmt. Frage 2 passt noch nicht. Was steht im alten Gutachten aus dem Archiv – und was haben die Taucher gefunden?",
-         "Frage 1 und 2 stimmen. Frage 3 passt noch nicht. Vergleicht, was jemand der Polizei gesagt hat, "
-         "mit dem, was er selbst geschrieben hat."]
+         "Frage 1 und 2 stimmen. Frage 3 passt noch nicht. Prüft jede Angabe zur Nacht gegen einen Beleg aus der anderen Akte. "
+         "Wer sagt, wo er war – und was beweist das Gegenteil?"]
 RIGHT_MSG = ("Richtig! Jemand hat um 23:09 Uhr mit dem Code den Bootsschlüssel aus dem Schlüsselkasten geholt. "
-             "Im Schilf liegen alte Ölfässer – das hätte den Preis gedrückt. Und Marco Lenz hat gelogen: Er war nicht im Bett. "
+             "Im Schilf liegen alte Ölfässer – das hätte den Preis gedrückt. Und gleich zwei Männer haben gelogen: "
+             "Marco Lenz war nicht im Bett, und Mark Böttcher saß nicht bis halb eins in der Seeklause. "
              "Lest jetzt die Auflösung von Akt 2 im Buch.")
 HINTS = [
     ("Frage 1 · Das Schloss",
      "Um 23:30 Uhr waren beide Boote noch angekettet (R-3). Das Schloss wurde nicht beschädigt (R-2). Wo werden die Bootsschlüssel aufbewahrt?",
-     "Öffnet in der Web-App das Protokoll des Schlüsselkastens (R-8). Den Code ergibt die UV-Lampe zusammen mit der Chronik in Akte Blau (B-10).",
-     "Antwort 2: mit dem Bootsschlüssel aus dem Schlüsselkasten. Um 23:09 Uhr wurde Fach 3 mit dem Code geöffnet, der Schlüssel fehlt seitdem."),
+     "Öffnet in der Web-App das Protokoll des Schlüsselkastens (R-8). Die UV-Lampe zeigt drei Tasten. Zwei Jahre in der Chronik (B-10) passen dazu – Herr Lenz (R-6) sagt, welches gemeint ist.",
+     "Antwort 2: mit dem Bootsschlüssel aus dem Schlüsselkasten. Der Code ist 1996, das Jahr der Übernahme. Um 23:09 Uhr wurde Fach 3 geöffnet, der Schlüssel fehlt seitdem."),
     ("Frage 2 · Der Preis",
      "Akte Blau hat ein altes Gutachten aus dem Archiv der Rezeption (B-6). Was steht darin über den Uferbereich?",
      "Die Karte von 1996 (B-7) zeigt, wo das Fasslager war. Akte Rot öffnet damit den Taucherbericht (R-10).",
      "Antwort 2: alte Ölfässer im Schilf. Die Taucher haben sie gefunden – eine Sanierung hätte den Preis stark gedrückt."),
     ("Frage 3 · Die Lüge",
-     "Lest die Vernehmungen genau: Wer sagt, wo er um Mitternacht war? Und was schreibt dieselbe Person selbst?",
-     "Akte Blau hat Direktnachrichten von Nova Sommer (B-9). Wer schreibt ihr da um 23:02 Uhr?",
-     "Antwort 2: Marco Lenz. Er sagt, er war ab 22 Uhr allein im Bett – aber um 23:02 Uhr schreibt er Nova: „Bin da.“"),
+     "Prüft jede Angabe zur Nacht: Wer sagt, wo er war? Gibt es in der anderen Akte einen Beleg dafür oder dagegen? Es kann mehr als einen Lügner geben.",
+     "Akte Blau hat Novas Direktnachrichten (B-9) und den Kassenbon der Seeklause (B-12). Legt sie neben die Vernehmungen R-6 und R-7.",
+     "Antwort 2: Marco Lenz und Mark Böttcher. Lenz war nicht im Bett: Um 23:02 Uhr schreibt er Nova „Bin da“. Böttcher hat um 23:14 Uhr bezahlt und ist laut Wirt kurz nach elf gegangen – nicht erst um halb eins."),
 ]
 
 # ---------------- AKTE ROT ----------------
@@ -87,12 +90,12 @@ BOETTCHER_HEAD = "Sonntag, 27.09., 10:30 Uhr, Wohnhaus Böttcher. Vernehmung dur
 BOETTCHER = [
     ("F", "Herr Böttcher, wo waren Sie in der Nacht von Freitag auf Samstag?"),
     ("A", "Nach der Versammlung bin ich in der Seeklause sitzen geblieben, mit dem Wirt. Ein, zwei Bier. "
-          "So gegen Viertel vor eins war ich im Bett."),
+          "Bis halb eins ungefähr. Viertel vor eins war ich im Bett."),
     ("F", "Sie wollten den Platz verkaufen. Warum?"),
     ("A", "Ich bin 61. Ich mäh hier seit 30 Jahren Rasen. Irgendwann ist Schluss."),
     ("F", "Gibt es finanzielle Gründe?"),
     ("A", "Das geht Sie nichts an. … Na gut. Es war knapp. Ist das verboten?"),
-    ("F", "Im Archiv Ihrer Rezeption liegt ein Bodengutachten von 1996. Kennen Sie das?"),
+    ("F", "Im Archiv Ihrer Rezeption liegt ein altes Bodengutachten. Kennen Sie das?"),
     ("A", "Ein Gutachten? Das muss noch mein Vater bestellt haben, kurz bevor ich übernommen hab. Seine Kartons hab ich nie aufgemacht. "
           "Ehrlich, davon weiß ich nichts."),
     ("F", "Wer kennt den Code für den Schlüsselkasten?"),
@@ -100,7 +103,11 @@ BOETTCHER = [
     ("F", "Wie erreichen wir Sie, falls wir noch Fragen haben?"),
     ("A", "Hier, meine Karte. Das Handy hat Ihr Kollege ja schon. Auf die Mailbox komm ich trotzdem drauf, wenn ich die Nummer wähle."),
 ]
-VISITENKARTE = ("Mark Böttcher", "Campingplatz am Kiefernsee · Inhaber", "Seeweg 1 · 23999 Seebrück", "Mobil 0171 392 00 15")
+VISITENKARTE = ("Mark Böttcher", "Campingplatz am Kiefernsee · Inhaber", "Seeweg 1 · 23999 Seebrück", "Mobil 0171 3?2 0? 15")
+# Auf der Karte sind zwei Ziffern verwischt (?). Akte Blau hat die Nummer in B-10 im +49-Format, dort fehlen zwei andere.
+VISITENKARTE_NOTE = ("Leider hat Kollege Brüggemann seinen Kaffee darüber gekippt. Zwei Ziffern sind nicht mehr zu lesen. "
+                     "Vielleicht steht die Nummer noch irgendwo in Akte Blau?")
+NOTFALL_NR = "+49 171 39?? 015"   # in B-10, mit Bleistift nachgetragen, zwei Ziffern wegradiert
 MAILBOX_NUMBER = "01713920015"
 
 KASTEN_INTRO = ("Im Flur der Rezeption hängt ein Schlüsselkasten mit Zahlenschloss. Der Flur ist nachts abgeschlossen. "
@@ -183,11 +190,12 @@ GUTACHTEN = [
 GUTACHTEN_NOTE = "Randnotiz in Bleistift: „Erst mal nicht. Zu teuer. – W. B.“"
 
 KARTE_INTRO = ("Anlage 3 zum Gutachten: ein Auszug aus der Flurkarte von 1996. Ingenieur Hartwig hat das Fasslager von Hand eingezeichnet. Damals sah der Platz noch anders aus – "
-               "die Tankstelle wurde 2001 abgerissen. Beschreibt Akte Rot genau, wo das Fasslager lag. "
+               "die Tankstelle wurde 2001 abgerissen, und einen Bootssteg gab es noch nicht. Beschreibt Akte Rot genau, wo das Fasslager lag. "
                "Akte Rot zeigt die Stelle in der Web-App auf dem heutigen Luftbild (R-10).")
 
 MAILBOX_INTRO = ("Das Handy von Mark Böttcher hat die Polizei sichergestellt. Seine Mailbox lässt sich aber anrufen. "
-                 "Die Nummer steht auf seiner Visitenkarte – die hat Akte Rot. Wählt die Nummer in der Web-App.")
+                 "Die Nummer steht auf seiner Visitenkarte – die hat Akte Rot. Aber Vorsicht: Die Karte hat einen Kaffeefleck. "
+                 "Ihr habt die Nummer auch, nur nicht ganz. Erst zusammen wird sie vollständig.")
 MAILBOX_HEAD = "Mailbox Mark Böttcher · Nachricht vom Freitag, 25.09., 16:20 Uhr · 0:18"
 MAILBOX = ("Guten Tag, Herr Böttcher, hier ist Frau Engel von der Sparkasse Seebrück. Es geht noch einmal um Ihren Kredit. "
            "Wir können die Frist nur bis zum dreißigsten September verlängern. Wenn bis dahin kein Kaufvertrag "
@@ -211,19 +219,22 @@ NOVA_DM = [
 
 VEREIN_HEAD = "Aus dem Ordner der Schriftführerin, abgegeben am Samstag. Briefbogen der Interessengemeinschaft (grüner Kopf)."
 CHRONIK = [
-    ("1987", "Werner Böttcher eröffnet den Campingplatz am Kiefernsee."),
+    ("1969", "Werner Böttcher eröffnet den Campingplatz am Kiefernsee."),
     ("1990", "Eröffnung der Bootstankstelle am Nordostufer. Tankwart: Herbert Wohlfahrt."),
     ("1995", "Die Bootstankstelle schließt."),
     ("1996", "Im Herbst übernimmt Mark Böttcher den Platz von seinem Vater."),
     ("1998", "Herbert und Angelika Wohlfahrt ziehen als Dauercamper auf Parzelle 7."),
     ("2001", "Abriss der alten Tankstelle. Dort wächst heute Schilf."),
+    ("2010", "Neuer Bootssteg am Westufer. Vorher gab es nur den Anleger der Tankstelle."),
     ("2019", "Herbert Wohlfahrt verstorben. Wir vermissen ihn."),
+    ("2024", "Sommerfest: Jedes Mitglied bekommt grüne Gartenclogs mit unserem Logo."),
     ("2025", "Zwei neue Tretboote: „Kevin“ und „Chantal“."),
 ]
 SCHLUESSEL = [
     ("Rezeption, Generalschlüssel", "M. Böttcher, M. Lenz"),
     ("Flur Rezeption / Vereinsraum", "M. Böttcher, M. Lenz, A. Wohlfahrt (für die IG)"),
     ("Schlüsselkasten (Code)", "nur Platzleitung und Hausmeister"),
+    ("Notfallnummer Platzleitung", "M. Böttcher, +49 171 39?? 015 (Bleistift, halb wegradiert)"),
 ]
 
 CHAT2_INTRO = "Vollständiger Export vom Handy von Angelika Wohlfahrt, Freitagnacht bis Samstagmittag. Die Lücken im ersten Auszug (B-2) sind jetzt gefüllt."
@@ -244,21 +255,67 @@ CHAT2 = [
     ("Rita P3", "09:15", "Na Gott sei Dank."),
 ]
 
+# ---------------- R-12 / B-12 (neu in Fassung 2) ----------------
+SCHUH_INTRO = ("Die Kriminaltechnik hat Spur C vom Steg (R-11) genauer untersucht und mit den Schuhgrößen "
+               "aller Personen verglichen, die Freitagnacht auf dem Platz waren.")
+SCHUH_BEFUND = [
+    ("Größe", "37 oder 38 (Abdruck leicht verwischt)"),
+    ("Profil", "Runde Noppen, Rand mit Wellenmuster. Passt zu den grünen Gartenclogs der Interessengemeinschaft. "
+               "Das gleiche Modell gibt es auch im Baumarkt Seebrück."),
+    ("Gangbild", "Kurze Schritte, hin bis zum Stegende und zurück. Auf dem Rückweg Abdrücke tiefer an der Spitze: "
+                 "Die Person ist zurück eher gelaufen als gegangen."),
+    ("Auffällig", "In zwei Abdrücken des Rückwegs feine Wassertropfen in der Lasur. Die Person hatte nasse Schuhe oder trug etwas Nasses."),
+]
+SCHUH_LISTE = [
+    ("Holger Brandner", "44", "das Opfer, Spur B"),
+    ("Marco Lenz", "46", "Spur E (18:45 Uhr)"),
+    ("Sven Ruppert", "45", "Spur A (Kontrollgänge)"),
+    ("Mark Böttcher", "43", ""),
+    ("Siggi Kowalski", "42", ""),
+    ("Angelika Wohlfahrt", "38", ""),
+    ("Rita Schäfer", "38", ""),
+    ("Nova Sommer", "37", ""),
+]
+SCHUH_NOTE = ("Ergebnis: Spur C passt zu keinem der Männer. In Frage kommen drei Frauen. "
+              "Gartenclogs mit IG-Logo haben laut Vereinsliste alle 31 Mitglieder, auch Rita Schäfer und Angelika Wohlfahrt. "
+              "Durchsuchung nach den Schuhen ist beantragt.")
+
+BON_INTRO = ("Gesichert am Sonntag in der Gaststätte Seeklause, aus dem Kassenspeicher ausgedruckt. "
+             "Dazu die Befragung des Wirts.")
+BON = [("GASTSTÄTTE SEEKLAUSE", "c"), ("am Kiefernsee · Seeweg 3", "c"), ("", ""),
+       ("Fr 25.09.  Tisch 4", "l"), ("Bedienung: Kalle", "l"), ("", ""),
+       ("2 x Pils 0,4 l   à 3,90   7,80", "l"), ("", ""),
+       ("SUMME EUR          7,80", "b"), ("Bar                10,00", "l"), ("Zurück              2,20", "l"), ("", ""),
+       ("Bezahlt 23:14", "b"), ("Danke & bis bald!", "c")]
+WIRT_HEAD = "Sonntag, 27.09., 12:15 Uhr, Gaststätte Seeklause. Befragung durch KK Brüggemann. Karl-Heinz „Kalle“ Strunk, 58, Wirt"
+WIRT = [
+    ("F", "Wer saß am Freitag nach der Versammlung an Tisch 4?"),
+    ("A", "Der Mark. Allein. Zwei Pils, dann hat er gezahlt und ist raus. Kurz nach elf."),
+    ("F", "Herr Böttcher sagt, er saß mit Ihnen bis halb eins zusammen."),
+    ("A", "Mit mir? Nee. Um halb zwölf hab ich zugeschlossen, war ja keiner mehr da. Um zwölf lag ich im Bett."),
+    ("F", "Was lag bei der Versammlung auf den Tischen?"),
+    ("A", "Die Notizblöcke von der IG, mit grünem Kopf. Liegen bei jeder Versammlung aus. Hinterher war die Hälfte weg, die Kulis auch."),
+]
+
 SOLUTION = [
     ("Frage 1: Mit dem Bootsschlüssel aus dem Schlüsselkasten.",
      "Um 23:30 Uhr waren beide Boote noch angekettet (R-3), das Schloss wurde nicht beschädigt (R-2). Der Schlüsselkasten "
-     "speichert jede Öffnung: Um 23:09 Uhr wurde Fach 3 mit dem Code 1996 geöffnet (R-8, Chronik B-10). Seitdem fehlt der "
+     "speichert jede Öffnung: Um 23:09 Uhr wurde Fach 3 mit dem Code 1996 geöffnet (R-8). Das ist das Jahr, in dem Mark Böttcher übernommen hat (R-6, Chronik B-10) – nicht 1969, als sein Vater eröffnet hat. Seitdem fehlt der "
      "Schlüsselring. Novas Foto um 23:12 zeigt eine Person mit Taschenlampe genau vor der Rezeption (B-4)."),
     ("Frage 2: Alte Ölfässer im Schilf.",
      "Das Gutachten von 1996 (B-6) sagt, dass rund 12 Fässer Altöl im Schilf versenkt wurden. Die Karte (B-7) zeigt die Stelle, "
      "die Taucher haben dort ein altes Ölfass geborgen und weitere ertastet (R-10). Eine Sanierung hätte viel Geld gekostet – genau das meinte Brandner mit "
      "„drückt den Preis“ (B-3). Auf dem Zettel aus Chalet 3 steht es auch: „was Ihr Gutachter nicht weiß“ (R-9). Und Rita hat es schon in Akt 1 gerochen: Am Schilf riecht es nach Benzin (R-4)."),
-    ("Frage 3: Marco Lenz hat gelogen.",
-     "Er sagt, er lag ab 22 Uhr allein im Bett (R-6). Aber um 23:02 Uhr schreibt er Nova: „Bin da“ (B-9). "
-     "Und Böttcher? Er braucht das Geld dringend (B-8) – aber er sagt die Wahrheit: Den Karton seines Vaters hat er nie geöffnet."),
+    ("Frage 3: Marco Lenz und Mark Böttcher haben gelogen.",
+     "Lenz sagt, er lag ab 22 Uhr allein im Bett (R-6). Aber um 23:02 Uhr schreibt er Nova: „Bin da“ (B-9). "
+     "Böttcher sagt, er saß bis halb eins mit dem Wirt in der Seeklause (R-7). Der Kassenbon zeigt: Tisch 4 hat um 23:14 Uhr "
+     "bezahlt, und der Wirt hat um halb zwölf zugeschlossen (B-12). Damit haben zwei Männer kein Alibi für die Tatzeit, "
+     "beide kennen den Code, und beide hatten ein Motiv: Lenz verliert seinen Job, Böttcher ohne Verkauf alles (B-8). "
+     "Sven Ruppert und Siggi Kowalski sagen die Wahrheit: Svens Abdrücke passen zu seinen Kontrollgängen (R-11), "
+     "Siggi hat nichts behauptet, was ein Beleg widerlegt."),
 ]
 WENDLAND_END = (
-    "„Marco Lenz hat mich angelogen. Er kennt den Code, er war nicht im Bett – und er hatte allen Grund, Brandner zu hassen. "
-    "Mark Böttcher kennt den Code auch, und ohne den Verkauf ist er pleite. Aber passt das alles wirklich zusammen? "
-    "Auf dem Steg gibt es Abdrücke in Größe 37/38. Wer hat den Zettel geschrieben – auf welchem Papier? "
-    "Und warum löscht jemand um drei nach zwölf eine Nachricht? Morgen finden wir die Wahrheit am Steg.“")
+    "„Zwei Männer haben mich angelogen. Marco Lenz war nicht im Bett, Mark Böttcher nicht in der Seeklause. "
+    "Beide kennen den Code, beide wollten diesen Verkauf auf ihre Art verhindern oder erzwingen. "
+    "Und die kleinen Clogs auf dem Steg? Die hat der halbe Platz im Schrank. "
+    "Morgen nehmen wir uns die Nacht Minute für Minute vor. Einer von den beiden hat mehr zu verbergen als eine Lüge.“")

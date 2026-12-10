@@ -1,6 +1,6 @@
 """Anlage 3 zum Gutachten 1996: Flurkarten-Auszug (Liegenschaftskataster-Stil) mit Handeintragungen von Hartwig.
 Alle Flurstücksnummern, Straßen und Koordinaten sind frei erfunden.
-Lage passt zum heutigen Luftbild: See rechts, Schilf im Norden/Nordosten, Steg am Westufer, Gaststätte oben links,
+Lage passt zum heutigen Luftbild: See rechts, Schilf im Norden/Nordosten, Gaststätte oben links (Steg gab es 1996 noch nicht),
 Zufahrt/Rezeption unten links."""
 import math
 import random
@@ -108,8 +108,7 @@ def draw(c, x0, y0, mw, mh):
     house(0.235, 0.86, 0.055, 0.045)           # Rezeption
     house(0.31, 0.86, 0.03, 0.03)                   # Sanitär
     house(0.3, 0.3, 0.05, 0.03)                     # Sanitär Zeltwiese
-    # Steg
-    c.setFillColorRGB(1, 1, 1); poly([(0.475, 0.245), (0.6, 0.245), (0.6, 0.258), (0.475, 0.258)], fill=(1, 1, 1), lw=0.7)
+    # Kein Steg: der Bootssteg wurde erst 2010 gebaut (Chronik B-10)
     # Beschriftungen Flurstücke
     for (u, v, t) in [(0.3, 0.12, "409/2"), (0.55, 0.075, "415/2"), (0.34, 0.33, "412/1"), (0.34, 0.52, "412/3"),
                       (0.3, 0.76, "412/4"), (0.5, 0.76, "412/5"), (0.8, 0.75, "416"), (0.08, 0.58, "410"),
@@ -118,7 +117,6 @@ def draw(c, x0, y0, mw, mh):
     lab(0.8, 0.42, "Kiefernsee", 9, "Form")
     lab(0.18, 0.55, "Am Kiefernsee", 7.4, "Form", rot=90)
     lab(0.38, 0.935, "Seebrücker Straße", 7.6)
-    lab(0.56, 0.235, "Steg", 6.6)
     # Koordinaten am Rand (erfunden)
     c.setFillColorRGB(0.2, 0.2, 0.2); c.setFont("Form", 6)
     a, b = P(0.005, 0.985); c.drawString(a, b, "5384610")
