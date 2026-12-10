@@ -92,46 +92,46 @@ VERHOER_INTRO = ("Vernehmungsraum 2, Kriminalpolizei Seebrück. Dienstag, 10:00 
                  "auf der Handtasche. Sie hat auf einen Anwalt verzichtet. Wendland nickt euch zu.")
 # Runde: Aussage Angelika, akzeptierte Aktenzeichen, Reaktion bei richtigem Beweis, Tipp
 VERHOER = [
-    ("Ich war die ganze Nacht ni am Steg. Ums Vorzelt rum, bis zu den Mülltonnen, Hubert suchen. Mehr ni.",
+    ("I war de ganze Nacht ned am Steg. Nur ums Vorzelt umadum, maximal bis zu de Mülltonna. I hob doch an Hubert gsuacht. Mehr ned.",
      ["B-13", "B-14"],
-     "(Sie schaut auf das Bild. Ihre Hände rutschen von der Handtasche.) Das … das kann jeder sein, da auf dem Film.",
+     "(Sie schaut auf das Bild. Ihre Hände rutschen von der Handtasche.) Des … des konn a jeder sei, do auf dem Film.",
      "Zeigt ihr, dass sie um Mitternacht unterwegs zum Steg war – oder dass der Steg an ihr klebt."),
-    ("Und den Zettel? Den kann jeder geschrieben haben. Die Blöcke lagen doch bei der Versammlung auf allen Tischen.",
+    ("Und an Zettl? Den konn a jeder gschriem hom. De Blöck san doch bei der Versammlung auf alle Tisch gleng.",
      ["R-14"],
-     "(Lange Pause.) Aus meinem Block. Nu ja. Ich schreib ja viel.",
+     "(Lange Pause.) Aus mein Block. Jo mei. I schreib hoit vui.",
      "Woher stammt der Zettel genau? Es gibt einen Block, in dem er noch steckt."),
-    ("Ich hab den Mann ni angefasst. Der is ausgerutscht, auf der nassen Farbe. Das war doch alles noch ni trocken.",
+    ("I hob den Mo ned ogfasst. Der is ausgrutscht, auf der nassn Farb. Des war doch ois no ned trucka.",
      ["R-17"],
-     "(Sie greift an den Ärmel ihrer Strickjacke.) Ich wollt doch nur, dass er weggeht von mir.",
+     "(Sie greift an den Ärmel ihrer Strickjacke.) I woit doch nur, dass er weggeht vo mir.",
      "Was sagt die Rechtsmedizin über die Verletzungen an seiner Brust und unter seinen Fingernägeln?"),
-    ("Die Nachricht um drei nach zwölfe, die war für meine Schwester. Falsch getippt. Kann doch jedem passieren.",
+    ("De Nachricht um drei nach zwölfe, de war für mei Schwester. Foisch tippt. Konn doch jedem passiern.",
      ["B-15"],
-     "(Ganz leise.) Er hat gelacht. Herbert, er hat einfach gelacht.",
+     "(Ganz leise.) Er hot glacht. Herbert, er hot oafach glacht.",
      "Was stand wirklich in der gelöschten Nachricht – und an wen sollte sie gehen?"),
-    ("Und die Mappe von dem Herrn? Die hab ich nie gesehen. Nie.",
+    ("Und de Mappn vo dem Herrn? De hob i nia gseng. Nia.",
      ["R-18", "B-15"],
-     "(Sie schließt die Augen.) Mein Hubert. Der sollte doch nur aufpassen.",
+     "(Sie schließt die Augen.) Mei Hubert. Der hätt doch nur aufpassn soin.",
      "Wo war Hubert, und was steckte in ihm?"),
 ]
 BLOCKS = [
-    "Nu und? Das beweist gar nischt.",
-    "Da gucken Se mal genauer hin, Frau Kommissarin. Das hat mit mir nischt zu tun.",
-    "Sie wollen mir was anhängen, nu? Weil ich ne alte Frau bin.",
-    "Das kenn ich ni. Was soll ich denn dazu sagen?",
+    "Na und? Des beweist gor nix.",
+    "Da schaung S' amoi genauer hi, Frau Kommissarin. Des hot mit mir nix zum doa.",
+    "Sie woin mir wos ohenga, gö? Wei i a oide Frau bi.",
+    "Des kenn i ned. Wos soi i denn dazua song?",
 ]
 GESTAENDNIS = [
     ("Teil 1 · Warum",
-     "Ich wollte doch nur den Platz retten. Fast dreißig Jahre leben wir da. Mein Herbert hat mir 2019 auf dem Sterbebett von den Fässern "
-     "erzählt. Er hat sich so geschämt. Und ich dachte: Wenn der Brandner das sieht, dann will er den Platz ni mehr. Dann bleibt alles, wie es ist."),
+     "I woit doch nur an Plotz rettn. Fast dreißg Joahr lem mir do. Mei Herbert hot mir 2019 aufm Sterbebett vo de Fässer dazeiht. "
+     "Er hot si so gschamt. Und i hob ma denkt: Wenn der Brandner des siegt, nacha wui er an Plotz nimma. Nacha bleibt ois, wia's is."),
     ("Teil 2 · Am Steg",
-     "Den Code hab ich beim Marco gesehen, der tippt ja immer so langsam. Ich hab den Schlüssel geholt, damit ich ihm vom Boot aus "
-     "die Stelle zeigen kann. Und dann steh ich da und erzähl ihm alles. Und er lacht. Er sagt: Perfekt, damit drück ich den Preis "
-     "um die Hälfte. Und Ihr Mann hat mir das eingebrockt. Mein Herbert. Da hab ich ihn gestoßen. Mit beiden Händen. Ich wollt doch nur, "
-     "dass er aufhört zu lachen."),
+     "De Zahln fürs Schlüsselkastl hob i beim Marco gseng, der tippt ja oiwei so langsam. I hob an Schlüssl ghoit, damit i eahm vom "
+     "Boot aus de Stell zoang konn. Und nacha steh i do und dazeih eahm ois. Und er lacht. Er sogt: Perfekt, damit druck i an Preis "
+     "um de Höift. Und Eahna Mo hot ma des eibrockt, sogt er. Mei Herbert. Do hob i eahm gstoßen. Mit boade Händ. I woit doch nur, "
+     "dass er aufhört zum Lacha."),
     ("Teil 3 · Danach",
-     "Es hat so geknackt. Und dann war er im Wasser und hat sich ni mehr bewegt. Ich hab ni um Hilfe gerufen. Ich hab die Mappe "
-     "genommen und das Boot losgemacht, damit es aussieht wie ein Unfall. Zu Hause wollt ich dem Herbert schreiben, so wie immer. "
-     "Und dann ging's in die Gruppe. Ich hab's gleich gelöscht. Hubert hat dann alles gehütet. Ich hätt's sowieso ni ausgehalten."),
+     "Es hot so knackst. Und nacha war er im Wossa und hot si nimma bewegt. I hob ned um Huif gruafa. I hob de Mappn gnumma und des "
+     "Boot losgmocht, damit's ausschaut wia a Unfoi. Dahoam woit i am Herbert schreim, so wia oiwei. Und nacha is's in de Gruppn ganga. "
+     "I hob's glei glöscht. Der Hubert hot nacha ois ghüat. I hätt's sowieso ned ausghoitn."),
 ]
 
 # ---------------- Auflösung ----------------

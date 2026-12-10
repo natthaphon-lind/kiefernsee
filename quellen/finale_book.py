@@ -101,19 +101,9 @@ def r18():
     y = B.doc_head("R-18  ·  AKTE ROT", "Hubert und sein Geheimfach", "Friedhof Seebrück · Dienstag, 29.09.")
     y = A2.head_line(y, F.HUBERT_HEAD)
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, F.HUBERT_INTRO, "Serif", 10.4, 14.6) - 8
-    # Schnittzeichnung Hubert
-    gx, gy = B.ML + 90, y - 250
-    c.setStrokeGray(0.25); c.setLineWidth(1.2)
-    c.setFillColorRGB(0.78, 0.12, 0.14); p = c.beginPath(); p.moveTo(gx - 34, gy + 170); p.lineTo(gx, gy + 245); p.lineTo(gx + 34, gy + 170); p.close(); c.drawPath(p, fill=1, stroke=1)
-    c.setFillColorRGB(0.95, 0.82, 0.72); c.circle(gx, gy + 152, 24, fill=1, stroke=1)
-    c.setFillColorRGB(0.97, 0.97, 0.95); p = c.beginPath(); p.moveTo(gx - 26, gy + 146); p.lineTo(gx + 26, gy + 146); p.lineTo(gx, gy + 96); p.close(); c.drawPath(p, fill=1, stroke=1)
-    c.setFillColorRGB(0.2, 0.38, 0.62); c.roundRect(gx - 40, gy + 10, 80, 100, 18, fill=1, stroke=1)
-    c.setFillColorRGB(0.95, 0.93, 0.86); c.setDash(3, 2); c.rect(gx - 28, gy + 18, 56, 62, fill=1, stroke=1); c.setDash()
-    c.setFillColorRGB(0.72, 0.14, 0.12); c.rect(gx - 22, gy + 40, 44, 32, fill=1, stroke=0)
-    c.setFillColorRGB(0.85, 0.75, 0.3); c.circle(gx + 10, gy + 28, 6, fill=0, stroke=1)
-    c.setFillColorRGB(0.5, 0.5, 0.5); c.rect(gx - 44, gy, 88, 12, fill=1, stroke=1)
-    c.setFillGray(0); c.setFont("Form", 8); c.drawString(gx + 52, gy + 60, "Geheimfach (Schnitt)")
-    c.drawString(gx + 52, gy + 48, "rote Mappe, Schlüsselring"); c.drawString(gx + 52, gy + 4, "Schraubdeckel im Boden")
+    # Foto Hubert mit geöffnetem Geheimfach
+    pw = 230; ph = pw * 1086 / 1448
+    B.photo("hubert_fach.jpg", B.ML + 5, y - 4 - ph, pw, ph, caption="Lichtbild 8: Hubert, Geheimfach geöffnet (Asservate 31, 32)")
     tx = B.ML + 250; tw = B.W - B.MR - 40 - tx; yy = y - 4
     for k, v in F.HUBERT_FUND:
         c.setFont("FormB", 9); c.drawString(tx, yy, k.upper())
@@ -145,16 +135,11 @@ def r19():
     for k, v in F.BUERO:
         c.setFont("FormB", 9); c.drawString(B.ML, y, k.upper())
         y = B.text(B.ML + 110, y, bw - 110, v, "Form", 10, 13.6, gap=0) - 12
-    # Klebezettel
-    y -= 10
-    c.saveState(); c.translate(B.ML + 150, y - 90); c.rotate(-4)
-    c.setFillColorRGB(1, 0.93, 0.45); c.rect(-120, -70, 240, 140, fill=1, stroke=0)
-    c.setFillColorRGB(0.1, 0.15, 0.45)
-    for i, t in enumerate(["Fässer!!", "Erst NACH dem Verkauf", "melden. Kein Wort an B.", "– M. B."]):
-        c.setFont("SerifBI", 17 if i == 0 else 14); c.drawString(-104, 40 - i * 26, t)
-    c.restoreState(); c.setFillGray(0)
-    c.setFont("Form", 8.2); c.drawString(B.ML + 320, y - 40, "Lichtbild 9: Klebezettel auf Seite 1")
-    c.drawString(B.ML + 320, y - 52, "der Gutachten-Kopie (Original gelb)")
+    # Klebezettel (Foto)
+    y -= 6
+    pw = 300; ph = pw * 1024 / 1536
+    B.photo("klebezettel.jpg", B.ML + 5, y - ph, pw, ph,
+            caption="Lichtbild 9: Klebezettel auf Seite 1 der Gutachten-Kopie")
     B.new_page()
 
 

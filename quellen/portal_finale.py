@@ -1,16 +1,17 @@
 """Web-App-Teil für das Finale: neue Akten, Anklage, Verhör mit Aktenetiketten, Wertung mit Sternen und Beförderung."""
 import html, json
 import finale_data as F
-from portal_akt2 import card, rows_table
+from portal_akt2 import card, rows_table, photo
 
 E = html.escape
 
 S = {}
 S["r18"] = card("r18", "R-18 · " + F.HUBERT_HEAD.split(". Sicher")[0], "Hubert und sein Geheimfach",
-                f'<p>{E(F.HUBERT_INTRO)}</p>' + rows_table(F.HUBERT_FUND), "rot")
+                f'<p>{E(F.HUBERT_INTRO)}</p>' + photo("hubert_fach.jpg", "Gartenzwerg Hubert mit geöffnetem Geheimfach, rote Mappe und Schlüsselring", "Lichtbild 8: Hubert, Geheimfach geöffnet (Asservate 31, 32)")
+                + rows_table(F.HUBERT_FUND), "rot")
 S["r19"] = card("r19", "R-19 · Büro der Rezeption, Dienstag, 29.09.", "Zweite Durchsuchung bei Böttcher",
                 f'<p class="small mono">{E(F.BUERO_HEAD)}</p>' + rows_table(F.BUERO)
-                + '<div class="sticky">Fässer!!<br>Erst NACH dem Verkauf melden. Kein Wort an B.<br>– M. B.</div>', "rot")
+                + photo("klebezettel.jpg", "Gelber Klebezettel auf der Gutachten-Kopie: Fässer!! Erst NACH dem Verkauf melden. Kein Wort an B. – M. B.", "Lichtbild 9: Klebezettel auf Seite 1 der Gutachten-Kopie"), "rot")
 S["b18"] = card("b18", "B-18 · Aus der roten Mappe", "Brandners Notizbuch",
                 f'<p class="small">{E(F.NOTIZBUCH_HEAD)}</p><div class="paper hand">'
                 + "".join(f'<p><b>{E(d)}</b> {E(t)}</p>' for d, t in F.NOTIZBUCH) + "</div>", "blau")
@@ -38,16 +39,18 @@ S["verhoer"] = card("verhoer", "Finale · Vernehmungsraum 2", "Das Verhör",
                     '<div id="vhWait" class="msg" hidden>Versiegelt zuerst die Anklage. <a href="#anklage">Zur Anklage</a></div>'
                     '<div id="vhRun" hidden style="display:flex;flex-direction:column;gap:12px">'
                     '<div class="vhhead"><span class="ava">AW</span><div><b>Angelika Wohlfahrt</b><span class="small" id="vhRound"></span></div></div>'
-                    '<div id="vhSay" class="say"></div><div id="vhResp" class="msg" hidden></div>'
+                    '<div id="vhSay" class="say"></div><button type="button" id="vhPlay" class="ghost">🔊 Angelika anhören</button><div id="vhResp" class="msg" hidden></div>'
                     '<div class="hrow"><button type="button" id="vhScan">📷 Aktenetikett scannen</button><button type="button" id="vhTip" class="ghost">Tipp · −1</button></div>'
                     '<div id="vhBox" hidden class="scanbox"><video id="vhVid" playsinline muted></video><button id="vhStop" type="button" class="ghost">Abbrechen</button></div>'
                     '<form id="vhForm" class="pinrow"><label for="vhIn">… oder Aktenzeichen eintippen (z. B. R-14)</label>'
                     '<input id="vhIn" type="text" autocomplete="off" autocapitalize="characters" maxlength="5" placeholder="R-14">'
                     '<button type="submit">Vorlegen</button></form></div>'
                     '<div id="vhEnd" hidden style="display:flex;flex-direction:column;gap:12px"><h3>Das Geständnis</h3>'
-                    + "".join(f'<div class="say conf"><b>{E(h)}</b><p>{E(t)}</p></div>' for h, t in F.GESTAENDNIS)
+                    + "".join(f'<div class="say conf"><b>{E(h)}</b><p>{E(t)}</p><audio controls preload="none" src="audio/angelika-gestaendnis-{i}.mp3">Euer Browser kann die Aufnahme nicht abspielen.</audio></div>'
+                              for i, (h, t) in enumerate(F.GESTAENDNIS, 1))
                     + '<p class="msg ok">Angelika Wohlfahrt hat gestanden. Lest jetzt die Auflösung ab Seite 75 im Buch.</p>'
-                      '<button type="button" data-view="wertung">Zur Wertung</button></div>', "alle")
+                      '<button type="button" data-view="wertung">Zur Wertung</button></div>'
+                    '<p class="small">Stimme von Angelika: KI-Stimme, erzeugt mit elevenlabs.io</p>', "alle")
 
 S["wertung"] = card("wertung", "Finale · Urteil und Beförderung", "Die Wertung",
                     '<div id="wtWait" class="msg">Die Wertung öffnet sich nach dem Geständnis – auf dem Handy von Akte Rot.</div>'
@@ -107,6 +110,9 @@ def js(suspects, portal):
     if(role()!=="rot"&&!S.done){ $("vhWait").hidden=false; $("vhWait").textContent="Das Verhör führt Akte Rot auf dem eigenen Handy. Haltet eure Akten bereit – Akte Rot scannt das Aktenetikett." }
     if(ok&&!S.done){ var r=VH[S.round]; $("vhRound").textContent="Runde "+(S.round+1)+" von "+VH.length+" · Fehler bisher: "+S.bad; $("vhSay").textContent="„"+r[0]+"“"; $("vhTip").disabled=!!S.tips[S.round] }
   }
+  var AU=new Audio(); AU.preload="none";
+  function say(src){ try{ AU.pause(); AU.src="audio/"+src+".mp3"; var p=AU.play(); if(p&&p.catch) p.catch(function(){}) }catch(e){} }
+  $("vhPlay").addEventListener("click",function(){ say("angelika-verhoer-"+(S.round+1)) });
   function resp(ok,t){ var m=$("vhResp"); m.hidden=false; m.className="msg "+(ok?"ok":"bad"); m.textContent=t }
   function present(code){
     code=(code||"").toUpperCase().replace(/[^RB0-9]/g,""); var mm=code.match(/^([RB])(\d{1,2})$/);
@@ -114,9 +120,9 @@ def js(suspects, portal):
     var c=mm[1]+"-"+(+mm[2]); if(+mm[2]<1||+mm[2]>19){ resp(false,c+" gibt es in diesem Fall nicht."); return }
     var r=VH[S.round];
     if(r[1].indexOf(c)>=0){ resp(true,"Ihr legt "+c+" vor. "+r[2]); S.round++; if(S.round>=VH.length){ S.done=true } save();
-      setTimeout(function(){ $("vhResp").hidden=!S.done?true:false; vhRender(); wtRender(); if(S.done) $("vhEnd").scrollIntoView({behavior:"smooth"}) }, S.done?600:2600);
+      setTimeout(function(){ $("vhResp").hidden=!S.done?true:false; vhRender(); wtRender(); if(S.done) $("vhEnd").scrollIntoView({behavior:"smooth"}); else say("angelika-verhoer-"+(S.round+1)) }, S.done?600:2600);
       if(!S.done) setTimeout(function(){ resp(true,"Ihr legt "+c+" vor. "+r[2]) },0); return }
-    S.bad++; save(); resp(false,"Ihr legt "+c+" vor. „"+BL[(S.bad-1)%BL.length]+"“ (−1 Punkt)"); vhRender()
+    S.bad++; save(); say("angelika-abwehr-"+((S.bad-1)%BL.length+1)); resp(false,"Ihr legt "+c+" vor. „"+BL[(S.bad-1)%BL.length]+"“ (−1 Punkt)"); vhRender()
   }
   $("vhForm").addEventListener("submit",function(e){ e.preventDefault(); present($("vhIn").value); $("vhIn").value="" });
   $("vhTip").addEventListener("click",function(){ if(S.tips[S.round]) return; S.tips[S.round]=1; save(); resp(true,"Tipp: "+VH[S.round][3]+" (−1 Punkt)"); vhRender() });

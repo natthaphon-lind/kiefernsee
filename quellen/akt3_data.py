@@ -123,21 +123,21 @@ ANGELIKA_HEAD = ("Montag, 28.09., 9:30 Uhr, Parzelle 7. Vernehmung durch EKHK'in
                  "Rentnerin, 1,58 m, Schuhgröße 38")
 ANGELIKA = [
     ("F", "Frau Wohlfahrt, wo waren Sie in der Nacht von Freitag auf Samstag?"),
-    ("A", "Nu, im Bett, wo soll ich denn sonst gewesen sein? Kurz vor zwölfe war ich noch mal draußen, mein Hubert suchen. "
-          "Den hatte mir doch einer weggenommen."),
+    ("A", "Jo mei, im Bett, wo soi i denn sonst gwesn sei? Kurz vor zwölfe war i no amoi draußn, mein Hubert suacha. "
+          "Den hot ma doch oana weggnumma."),
     ("F", "Wie lange waren Sie draußen?"),
-    ("A", "Zehn Minuten vielleicht. Ums Vorzelt rum, bis zu den Mülltonnen. Ni weiter. Mit meinem Knie lauf ich nachts keine Runden mehr."),
+    ("A", "Zehn Minutn vielleicht. Ums Vorzelt umadum, bis zu de Mülltonna. Ned weiter. Mit mei'm Knie lauf i nachts koane Rundn mehr."),
     ("F", "Waren Sie am Steg?"),
-    ("A", "Am Steg? Mitten in der Nacht? Nee. Da war doch alles frisch gestrichen."),
+    ("A", "Am Steg? Mittn in da Nacht? Na. Do war doch ois frisch gstricha."),
     ("F", "Um 0:03 Uhr haben Sie eine Nachricht in die Gruppe geschickt und gleich gelöscht. Was stand darin?"),
-    ("A", "Ach Gottchen, die war verkehrt getippt. Die sollte an meine Schwester gehen."),
+    ("A", "Ach Gott, de war verkehrt tippt. De hätt an mei Schwester geh soin."),
     ("F", "Dürfen wir Ihr Handy auswerten?"),
-    ("A", "Machen Se doch. Da finden Se nischt. Die PIN ist unser Hochzeitstag, vom Herbert und mir. Tag, Monat, Jahr, "
-          "immer zwei Ziffern. Den vergess ich ni."),
+    ("A", "Mochan S' doch. Do findn S' nix. De PIN is unser Hochzeitstag, vom Herbert und mir. Tag, Monat, Joahr, "
+          "oiwei zwoa Ziffern. Den vergiss i ned."),
     ("F", "Und wo ist Hubert jetzt?"),
-    ("A", "(lange Pause) Der ist in guten Händen."),
+    ("A", "(lange Pause) Der is in guadn Händ."),
     ("F", "Herr Brandner wollte den Platz kaufen und die Dauercamper loswerden."),
-    ("A", "Der war doch erst zwei Tage hier. Aber deswegen tut man doch keinem was. Wir sind hier ni so."),
+    ("A", "Der war doch erst zwoa Tog do. Aber deswegn duat ma doch koam wos. Mir san do ned so."),
 ]
 
 OBDUKTION_HEAD = "Institut für Rechtsmedizin · Vorläufiges Gutachten · Montag, 28.09., 11:20 Uhr"
