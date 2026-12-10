@@ -116,6 +116,8 @@ def game_js(suspects, portal):
     solved:function(a){ return !!G.solved[a||1] },
     unlocked:function(a){ return unlocked()>=a },
     refresh:function(){ refresh() },
+    state:function(){ return G },
+    dedAct:function(a){ return ded(a) },
     importCode:function(c,n){ return take(c,n) }
   };
 
@@ -125,7 +127,7 @@ def game_js(suspects, portal):
     score();
     var r=role(), ACT=cur(), s=G.seal[ACT];
     document.querySelectorAll(".actN").forEach(function(e){ e.textContent=ACT }); $("actPage").textContent=PAGES[ACT]; $("aktLink").href=ACT>1?"#code"+ACT:"#code";
-    document.querySelectorAll("[data-akt2]").forEach(function(e){ e.hidden=unlocked()<2 }); document.querySelectorAll("[data-akt3]").forEach(function(e){ e.hidden=unlocked()<3 });
+    document.querySelectorAll("[data-akt2]").forEach(function(e){ e.hidden=unlocked()<2 }); document.querySelectorAll("[data-akt3]").forEach(function(e){ e.hidden=unlocked()<3 }); document.querySelectorAll("[data-akt4]").forEach(function(e){ e.hidden=!G.seal[3] });
     $("aktLocked").hidden=!!s; $("aktOpen").hidden=!!s; $("aktSealed").hidden=!s;
     if(s){ $("sealTime").textContent=" um "+s.t+" Uhr. "+(myName()?myName()+", dein":"Dein")+" Verdacht bleibt bis zur Auflösung geheim."; }
     $("blueGive").hidden=!(s&&r==="blau"); $("redTake").hidden=(r!=="rot");
