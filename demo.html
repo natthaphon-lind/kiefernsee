@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Demo · Akt 1 zu zweit</title>
+<title>Demo · Das ganze Spiel zu zweit</title>
 <style>
 :root{--bg:#1b2329;--panel:#243038;--ink:#eef2f4;--muted:#9fb0b9;--red:#c2423a;--blue:#3a73a8;--gold:#f2c14e}
 *{box-sizing:border-box}
@@ -31,94 +31,274 @@ iframe{width:100%;height:100%;border:0;display:block}
 .book .lab{text-align:center;font-size:13px;color:var(--muted);padding:4px}
 .book .img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#11181c;border-radius:8px;overflow:hidden}
 .book img{max-width:100%;max-height:100%;object-fit:contain;transition:opacity .35s}
+.chap{flex:none;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
 @media (max-width:1100px){main{grid-template-columns:1fr 1fr}.book{display:none}}
+@media (max-width:700px){html,body{overflow:auto;height:auto}.top{padding:8px 10px;gap:6px 8px}.top h1{font-size:15px;width:100%;margin:0}
+button{padding:6px 10px;font-size:14px}label{font-size:12px}select{padding:4px 6px;font-size:13px}
+.cap{margin:0 10px 8px;padding:8px 10px;font-size:14px;line-height:1.35;flex-wrap:wrap;gap:4px 8px;min-height:0}#capTxt{flex-basis:100%}
+main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-spacing:.06em;padding:3px}
+.frame{border-width:6px;border-radius:18px}.frame iframe{width:200%;height:200%;transform:scale(.5);transform-origin:0 0}}
+@media (max-height:520px) and (min-width:701px){html,body{overflow:auto;height:auto}main{height:88vh}}
 </style>
 </head>
 <body>
 <div class="top">
-<h1>Demo · Akt 1 zu zweit</h1>
+<h1>Demo · Das ganze Spiel zu zweit</h1>
 <button id="play" class="go">▶ Ablauf vorspielen</button>
 <button id="pause" disabled>⏸ Pause</button>
 <button id="reset">↺ Zurücksetzen</button>
+<label>Start bei <select id="from"><option value="0">Anfang (Übungsfall)</option><option value="1">Akt 1</option><option value="2">Akt 2</option><option value="3">Akt 3</option><option value="4">Finale</option></select></label>
 <label>Tempo <select id="speed"><option value="1">normal</option><option value="0.6">schnell</option><option value="1.6">langsam</option></select></label>
-<label><input id="sound" type="checkbox" checked> Sprachnachrichten abspielen</label>
+<label><input id="sound" type="checkbox" checked> Ton (Sprachnachrichten, Verhör)</label>
 </div>
-<div class="cap"><span id="stepno" class="stepno"></span><span id="who" class="who beide">DEMO</span><span id="capTxt">Links das Handy von Akte Rot, rechts das von Akte Blau, in der Mitte das aufgeschlagene Buch. Tippt auf „Ablauf vorspielen“ – oder spielt selbst mit beiden Handys.</span></div>
+<div class="cap"><span id="chap" class="chap"></span><span id="stepno" class="stepno"></span><span id="who" class="who beide">DEMO</span><span id="capTxt">Links das Handy von Akte Rot, rechts das von Akte Blau, in der Mitte das aufgeschlagene Buch. Tippt auf „Ablauf vorspielen“: Claudia (Rot) und Mike (Blau) spielen den ganzen Fall – Übungsfall, Akt 1 bis 3 und das Finale. Oder spielt selbst mit beiden Handys.</span></div>
 <main>
-<div class="phone rot"><div class="lab">◆ HANDY AKTE ROT</div><div class="frame"><iframe id="fRot" src="index.html?slot=demorot&v=18" title="Handy Akte Rot"></iframe></div></div>
-<div class="book"><div class="lab" id="bookLab">Das Buch · Titel</div><div class="img"><img id="bookImg" src="demo/s-01.jpg" alt="Aufgeschlagene Doppelseite des Buchs"></div></div>
-<div class="phone blau"><div class="lab">● HANDY AKTE BLAU</div><div class="frame"><iframe id="fBlau" src="index.html?slot=demoblau&v=18" title="Handy Akte Blau"></iframe></div></div>
+<div class="phone rot"><div class="lab">◆ HANDY AKTE ROT</div><div class="frame"><iframe id="fRot" src="index.html?slot=demorot&v=19" title="Handy Akte Rot"></iframe></div></div>
+<div class="book"><div class="lab" id="bookLab">Das Buch · Titel</div><div class="img"><img id="bookImg" src="demo/s-001.jpg" alt="Aufgeschlagene Doppelseite des Buchs"></div></div>
+<div class="phone blau"><div class="lab">● HANDY AKTE BLAU</div><div class="frame"><iframe id="fBlau" src="index.html?slot=demoblau&v=19" title="Handy Akte Blau"></iframe></div></div>
 </main>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var R=$("fRot"), B=$("fBlau"), running=false, paused=false, stopFlag=false;
-  var SHEETS={1:"Titel",2:"Seiten 2 | 3",3:"Seiten 4 | 5",4:"Seiten 6 | 7",5:"Seiten 8 | 9",6:"Seiten 10 | 11",7:"Seiten 12 | 13",8:"Seiten 14 | 15",9:"Seiten 16 | 17",10:"Seiten 18 | 19",11:"Seiten 20 | 21",12:"Seiten 22 | 23",13:"Seite 24"};
-  function speed(){return +$("speed").value}
-  function sleep(ms){ms*=speed();return new Promise(function(res,rej){var t=0;(function tick(){if(stopFlag)return rej("stop");if(!paused)t+=100;if(t>=ms)return res();setTimeout(tick,100)})()})}
-  function cap(n,who,txt){$("stepno").textContent=n?("Schritt "+n):"";var w=$("who");w.className="who "+who;w.textContent={rot:"AKTE ROT",blau:"AKTE BLAU",beide:"BEIDE"}[who];$("capTxt").textContent=txt}
-  function book(n){var i=$("bookImg");i.style.opacity=0;setTimeout(function(){i.src="demo/s-"+("0"+n).slice(-2)+".jpg";$("bookLab").textContent="Das Buch · "+SHEETS[n];i.style.opacity=1},300)}
-  function doc(f){return f.contentWindow.document}
-  function el(f,sel){return doc(f).querySelector(sel)}
-  function flash(e){var o=e.style.outline,s=e.style.outlineOffset;e.style.outline="4px solid #f2c14e";e.style.outlineOffset="2px";setTimeout(function(){e.style.outline=o;e.style.outlineOffset=s},900)}
-  function into(f,e){var w=f.contentWindow,r=e.getBoundingClientRect();w.scrollTo({top:w.scrollY+r.top-90,behavior:"smooth"})}
-  async function click(f,sel){var e=el(f,sel);if(!e)return;into(f,e);await sleep(500);flash(e);await sleep(350);e.click()}
-  async function type(f,sel,txt){var e=el(f,sel);into(f,e);await sleep(400);flash(e);e.value="";for(var i=0;i<txt.length;i++){e.value+=txt[i];await sleep(110)}}
-  async function pick(f,sel,val){var e=el(f,sel);into(f,e);await sleep(350);flash(e);e.value=val;e.dispatchEvent(new Event("change"));await sleep(450)}
-  async function submit(f,sel){var e=el(f,sel+" button[type=submit]");flash(e);await sleep(350);el(f,sel).requestSubmit()}
-  async function view(f,id){await click(f,'[data-view="'+id+'"]');await sleep(500);var s=el(f,"#v-"+id);if(s)into(f,s)}
-  async function scrollIn(f,sel){var e=el(f,sel);if(e)into(f,e)}
-  async function audio(f,sec){var a=el(f,"#v-"+sec+" audio");if(!a)return;into(f,a);flash(a);
-    if(!$("sound").checked){await sleep(2500);return}
-    try{a.currentTime=0;await a.play()}catch(e){await sleep(3000);return}
-    await new Promise(function(res){var t=setInterval(function(){
-      if(a.ended||stopFlag){clearInterval(t);if(stopFlag)a.pause();res();return}
-      if(paused&&!a.paused)a.pause(); else if(!paused&&a.paused)a.play().catch(function(){});
-    },200)})}
-  function clearSlots(){["demorot","demoblau"].forEach(function(s){["kiefernsee-fall1","kiefernsee-rolle","kiefernsee-spiel","kiefernsee-name","ermittler-profil"].forEach(function(k){try{localStorage.removeItem(k+"-"+s)}catch(e){}})})}
-  function reload(){return Promise.all([R,B].map(function(f){return new Promise(function(res){f.onload=function(){f.onload=null;res()};f.src=f.src.split("#")[0]})}))}
+  var R=$("fRot"), B=$("fBlau"), running=false, paused=false, stopFlag=false, FAST=false;
+  window.__demo={errors:[],done:false,step:0};
+  function fail(t){ window.__demo.errors.push(t); try{console.error("DEMO: "+t)}catch(e){} }
 
-  async function run(){
-    var n=0; function S(){return ++n}
-    cap(S(),"beide","Die beiden schlagen das Buch auf. Seite 2 erklärt die Regeln, auf Seite 3 steht der Brief der Kommissarin – mit dem Kennwort ganz unten."); book(2); await sleep(5000);
-    cap(S(),"beide","Seite 4 und 5 erklären die Web-App mit Bildern: einrichten, Akten öffnen, Punkte, Hinweise."); book(3); await sleep(5000);
-    cap(S(),"beide","Jeder scannt den QR-Code im Brief und gibt das Kennwort TRETBOOT ein.");
+  // ---------- Buch: Doppelseiten aus dem aktuellen Buch (100 Seiten) ----------
+  function sheet(p){ return p<=1?1:(p>=100?100:p-(p%2)) }
+  function sheetName(s){ return s===1?"Titel":s===100?"Seite 100":"Seiten "+s+" | "+(s+1) }
+  function file(s){ return "demo/s-"+("00"+s).slice(-3)+".jpg" }
+  var curSheet=1;
+  function book(p){ var s=sheet(p); if(s===curSheet) return; curSheet=s; var i=$("bookImg");
+    if(FAST){ i.src=file(s); $("bookLab").textContent="Das Buch · "+sheetName(s); return }
+    i.style.opacity=0; setTimeout(function(){ i.src=file(s); $("bookLab").textContent="Das Buch · "+sheetName(s); i.style.opacity=1 },300);
+    [1,2].forEach(function(d){ var n=s===1?2*d:s+2*d; if(n<=100){ var im=new Image(); im.src=file(n) } }) }
+
+  // ---------- Werkzeuge ----------
+  function speed(){return +$("speed").value}
+  function sleep(ms){ if(FAST) ms=20; else ms*=speed(); return new Promise(function(res,rej){var t=0;(function tick(){if(stopFlag)return rej("stop");if(!paused)t+=50;if(t>=ms)return res();setTimeout(tick,50)})()})}
+  var CH="";
+  function cap(who,txt){ var n=++window.__demo.step; $("chap").textContent=CH; $("stepno").textContent="Schritt "+n; var w=$("who"); w.className="who "+who; w.textContent={rot:"AKTE ROT",blau:"AKTE BLAU",beide:"BEIDE"}[who]; $("capTxt").textContent=txt }
+  function doc(f){return f.contentWindow.document}
+  function vis(e){ return e&&e.getClientRects().length>0 }
+  function el(f,sel,quiet){ var all=doc(f).querySelectorAll(sel), e=null; for(var i=0;i<all.length;i++){ if(vis(all[i])){ e=all[i]; break } } e=e||all[0]||null; if(!e&&!quiet) fail((f===R?"Rot":"Blau")+": nicht gefunden "+sel); return e }
+  function flash(e){ if(FAST) return; var o=e.style.outline,s=e.style.outlineOffset;e.style.outline="4px solid #f2c14e";e.style.outlineOffset="2px";setTimeout(function(){e.style.outline=o;e.style.outlineOffset=s},900)}
+  function into(f,e){ if(!e) return; var w=f.contentWindow,r=e.getBoundingClientRect(); w.scrollTo({top:w.scrollY+r.top-90,behavior:FAST?"auto":"smooth"})}
+  async function click(f,sel){ var e=el(f,sel); if(!e) return; into(f,e); await sleep(500); flash(e); await sleep(350); e.click() }
+  async function type(f,sel,txt){ var e=el(f,sel); if(!e) return; into(f,e); await sleep(400); flash(e); e.value=""; if(FAST){ e.value=txt; return } for(var i=0;i<txt.length;i++){ e.value+=txt[i]; await sleep(110) } }
+  async function pick(f,sel,val){ var e=el(f,sel); if(!e) return; into(f,e); await sleep(350); flash(e); e.value=val; if(e.value!==String(val)) fail("Auswahl "+sel+"="+val+" fehlt"); e.dispatchEvent(new Event("change")); await sleep(450) }
+  async function submit(f,sel){ var b=el(f,sel+" button[type=submit]"); if(b) flash(b); await sleep(350); var fm=el(f,sel); if(fm) fm.requestSubmit() }
+  async function view(f,id){ await click(f,'[data-view="'+id+'"]'); await sleep(500); var s=el(f,"#v-"+id,true); if(!s||s.hidden) fail((f===R?"Rot":"Blau")+": Ansicht "+id+" nicht offen"); else into(f,s) }
+  async function scrollIn(f,sel){ var e=el(f,sel); if(e) into(f,e) }
+  async function keys(f,box,txt){ for(var i=0;i<txt.length;i++){ var bs=doc(f).querySelectorAll(box+" button"), b=null; for(var k=0;k<bs.length;k++){ if(bs[k].textContent===txt[i]){ b=bs[k]; break } }
+      if(!b){ fail("Taste "+txt[i]+" fehlt in "+box); return } if(i===0) into(f,b); flash(b); b.click(); await sleep(380) } }
+  function msgOk(f,sel,want,txt){ var m=el(f,sel,true); var got=m&&!m.hidden?(m.className.indexOf("ok")>=0?"ok":m.className.indexOf("bad")>=0?"bad":"neutral"):"versteckt";
+    if(got!==want) fail((f===R?"Rot":"Blau")+": "+sel+" erwartet "+want+", ist "+got+(txt?" ("+txt+")":"")) }
+  function snd(){ return $("sound").checked&&!FAST }
+  function mute(){ return running&&!snd() }
+  async function scrollText(f,root,text){ var r=el(f,root); if(!r) return; var best=null; r.querySelectorAll("*").forEach(function(e){ if(vis(e)&&(e.textContent||"").indexOf(text)>=0) best=e });
+    if(!best){ fail((f===R?"Rot":"Blau")+": Text „"+text+"“ nicht gefunden in "+root); return } into(f,best); await sleep(400); flash(best) }
+  async function lamp(f,cv,path){ var pts=[]; for(var i=1;i<path.length;i++){ var a=path[i-1],b=path[i]; for(var k=1;k<=10;k++) pts.push([a[0]+(b[0]-a[0])*k/10,a[1]+(b[1]-a[1])*k/10]); for(var h=0;h<(path[i][2]||0);h++) pts.push(b) } await pointer(f,cv,pts) }
+  // Ton der Handys an den Schalter koppeln, letzte Aufnahme merken
+  function hook(f){ try{ var w=f.contentWindow, P=w.HTMLMediaElement.prototype; if(P.__demo) return; var orig=P.play; P.__demo=1;
+    P.play=function(){ w.__last=this; if(mute()){ return Promise.resolve() } return orig.apply(this,arguments) } }catch(e){} }
+  async function waitAudio(f,maxMs){ if(!snd()) { await sleep(2500); return } var w=f.contentWindow; await sleep(600); var a=w.__last, t=0;
+    while(a&&!a.ended&&!a.paused&&t<(maxMs||40000)){ if(stopFlag) { a.pause(); throw "stop" } if(paused){ a.pause(); while(paused){ await sleep(200) } a.play().catch(function(){}) } await new Promise(function(r){setTimeout(r,200)}); t+=200 } await sleep(800) }
+  async function audio(f,sec){ var a=el(f,"#v-"+sec+" audio"); if(!a) return; into(f,a); flash(a);
+    if(!snd()){ await sleep(2500); return }
+    try{ a.currentTime=0; await a.play() }catch(e){ await sleep(3000); return }
+    await waitAudio(f) }
+  async function pointer(f,cv,pts){ var r=cv.getBoundingClientRect(); for(var i=0;i<pts.length;i++){ var x=r.left+pts[i][0]*r.width/300, y=r.top+pts[i][1]*r.height/400;
+      cv.dispatchEvent(new f.contentWindow.PointerEvent("pointermove",{clientX:x,clientY:y,pointerType:"mouse",buttons:1,bubbles:true})); await sleep(60) } }
+  async function tapAt(f,sel,fx,fy){ var e=el(f,sel); if(!e) return; into(f,e); await sleep(600); var r=e.getBoundingClientRect();
+    e.dispatchEvent(new f.contentWindow.MouseEvent("click",{clientX:r.left+fx*r.width,clientY:r.top+fy*r.height,bubbles:true})) }
+  async function upload(f,sel,url){ var inp=el(f,sel); if(!inp) return; try{ var bl=await (await fetch(url)).blob(); var w=f.contentWindow, file=new w.File([bl],"blatt.jpg",{type:"image/jpeg"}), dt=new w.DataTransfer(); dt.items.add(file); inp.files=dt.files; inp.dispatchEvent(new w.Event("change",{bubbles:true})) }catch(e){ fail("Foto-Upload: "+e) } }
+  function G(f){ return f.contentWindow.__kgame }
+  function pts(f,a){ var g=G(f), s=g.state(); return Math.max(0,10-g.dedAct(a)-(s.blue[a]?s.blue[a].d:0)) }
+  function expect(t,ok){ if(!ok) fail(t) }
+  async function waitFor(fn,maxMs){ var t=0; while(!fn()&&t<maxMs){ if(stopFlag) throw "stop"; await new Promise(function(r){setTimeout(r,100)}); t+=100 } return fn() }
+
+  // Verdacht versiegeln (beide) und Übergabe von Blau an Rot
+  async function sealBoth(a,sr,sb,nameR,nameB){
+    cap("rot","Jeder versiegelt geheim seinen Hauptverdacht nach Akt "+a+". "+nameR+" tippt auf "+nameR2(sr)+" …");
+    await view(R,"akt"); await pick(R,"#sus",sr); await click(R,"#sealBtn"); await sleep(1200); await click(R,"#sealYes"); await sleep(2000);
+    cap("blau","… "+nameB+" auf "+nameR2(sb)+". Nach dem Versiegeln lässt sich nichts mehr ändern – auch Prüfen und Hinweise sind für Akt "+a+" zu.");
+    await view(B,"akt"); await pick(B,"#sus",sb); await click(B,"#sealBtn"); await sleep(1200); await click(B,"#sealYes"); await sleep(1200); await scrollIn(B,"#blueGive"); await sleep(3000);
+    expect("Akt "+a+": Rot nicht versiegelt",G(R).sealed(a)); expect("Akt "+a+": Blau nicht versiegelt",G(B).sealed(a));
+    var code=""; try{ code=G(B).state().seal[a].code }catch(e){} if(!code) fail("Akt "+a+": kein Übergabe-Code bei Blau");
+    cap("rot",nameB+" zeigt den Übergabe-QR-Code, "+nameR+" scannt ihn in der Web-App. (In der Demo wird der Scan nachgestellt.)");
+    await scrollIn(R,"#redTake"); await sleep(1200); var sb2=el(R,"#scanBtn"); into(R,sb2); await sleep(500); if(sb2) flash(sb2); await sleep(1000);
+    if(!R.contentWindow.__kgame.importCode(code,nameB)) fail("Akt "+a+": Übergabe-Code abgelehnt"); await sleep(1000); await scrollIn(R,"#teamSum"); await sleep(2500);
+    if(a<3){ await click(B,"#goNext"); await sleep(800) }
+  }
+  var SUS=["Mark Böttcher","Angelika Wohlfahrt","Siggi Kowalski","Marco Lenz","Sven Ruppert","Nova Sommer","Rita Schäfer"];
+  function nameR2(i){ return SUS[i] }
+
+  // ---------- Kapitel ----------
+  async function setup(){
+    CH="Start";
+    cap("beide","Die beiden schlagen das Buch auf. Seite 2 erklärt die Regeln, auf Seite 3 steht der Brief der Kommissarin – mit dem Kennwort ganz unten."); book(2); await sleep(5000);
+    cap("beide","Seite 4 und 5 erklären die Web-App mit Bildern: einrichten, Akten öffnen, Punkte, Hinweise."); book(4); await sleep(5000);
+    cap("beide","Jeder scannt den QR-Code im Brief mit dem eigenen Handy und gibt das Kennwort TRETBOOT ein.");
     await type(R,"#pw","TRETBOOT"); await submit(R,"#loginForm"); await type(B,"#pw","TRETBOOT"); await submit(B,"#loginForm"); await sleep(1200);
-    cap(S(),"beide","Jeder trägt seinen Vornamen ein – hier Claudia (Akte Rot) und Mike (Akte Blau) – und wählt seine Farbe. Ab jetzt sieht jedes Handy nur die eigene Akte und die gemeinsamen Seiten.");
+    cap("beide","Jeder trägt seinen Vornamen ein – hier Claudia (Akte Rot) und Mike (Akte Blau) – und wählt seine Farbe. Ab jetzt sieht jedes Handy nur die eigene Akte und die gemeinsamen Seiten.");
     await type(R,"#pname","Claudia"); await type(B,"#pname","Mike"); await click(R,'[data-role="rot"]'); await click(B,'[data-role="blau"]'); await sleep(2200);
-    cap(S(),"beide","Seite 6: der Auftrag. Drei Fragen – Wo? Wann? Was fehlt? Daneben das Personenregister."); book(4); await sleep(5000);
-    cap(S(),"beide","Seite 8: der Lageplan. Seite 9 zeigt, wie man sitzt: gegenüber, das Buch dazwischen. Die blauen Seiten stehen für Rot auf dem Kopf."); book(5); await sleep(5500);
-    cap(S(),"rot","Seite 10, Akte R-1. Rot liest vor: „In der Kopfwunde stecken Holzsplitter – Lärche, mit grauer Lasur.“"); book(6); await view(R,"r1"); await sleep(2000); await scrollIn(R,"#v-r1 dd:nth-of-type(7)"); await sleep(4000);
-    cap(S(),"blau","Seite 11, Akte B-1. Blau erzählt: Bei der Versammlung hatte Brandner eine rote Ledermappe mit dem Vorvertrag dabei."); await view(B,"b1"); await sleep(5000);
-    cap(S(),"blau","Seite 13, Akte B-2, der Chat der Dauercamper: Marco hat am Donnerstag den Steg grau lasiert. Frage 1 klärt sich – die Splitter stammen vom Bootssteg!"); book(7); await view(B,"b2"); await sleep(6000);
-    cap(S(),"rot","Seite 12, Akte R-2: Auf der Fundliste fehlt die rote Mappe. Brieftasche mit 240 € und Handy sind noch da. Das ist Frage 3."); await view(R,"r2"); await sleep(5500);
-    cap(S(),"rot","Seite 14, Akte R-3, Rundgangsprotokoll: Um 23:30 waren beide Tretboote angekettet, um 0:30 fehlte die „Chantal“."); book(8); await view(R,"r3"); await sleep(5500);
-    cap(S(),"blau","Seite 15, Akte B-3: Blau spielt die Sprachnachricht vom Handy des Opfers ab. 23:41 Uhr – da lebte Brandner also noch."); await view(B,"b3"); await sleep(1200); await audio(B,"b3"); await sleep(1500);
-    cap(S(),"rot","Seite 16, Akte R-4: Rita hat um 1:30 Uhr ein lautes Platschen gehört. War das die Tat?"); book(9); await view(R,"r4"); await sleep(5000);
-    cap(S(),"blau","Seite 17, Akte B-4: Novas Story um 1:28 Uhr – ihr Hund Pepper springt vom Steg ins Wasser. Das Platschen war eine falsche Fährte!"); await view(B,"b4"); await sleep(1500); await scrollIn(B,"#v-b4 .frame:nth-of-type(2)"); await sleep(5000);
-    cap(S(),"rot","Seite 18, Akte R-5: Wetterdaten und der Notruf von Rita um 6:44 Uhr. Der Südwestwind trieb das Boot ins Schilf."); book(10); await view(R,"r5"); await sleep(1500); await audio(R,"r5"); await sleep(1200);
-    cap(S(),"beide","Seite 21: Die beiden einigen sich und prüfen in der Web-App. Erster Versuch – bei Frage 3 tippen sie auf die Brieftasche."); book(11); await view(R,"code");
-    await pick(R,"#q1","2"); await pick(R,"#q2","2"); await pick(R,"#q3","2"); await submit(R,"#codeForm"); await sleep(1000); await scrollIn(R,"#codeMsg"); await sleep(5500);
-    cap(S(),"blau","Falsch, 2 Punkte weg. Blau holt sich auf Seite 22 einen kleinen Tipp zu Frage 3 – das kostet 1 Punkt. Nur einer öffnet ihn und liest vor."); book(12); await view(B,"hints"); await sleep(800);
-    var hb=doc(B).querySelectorAll("#hintBox button"); if(hb[6]){ into(B,hb[6]); await sleep(600); flash(hb[6]); await sleep(400); hb[6].click() } await sleep(5500);
-    cap(S(),"beide","„Vergleicht, was Brandner dabeihatte, mit der Fundliste.“ Klar: die rote Mappe! Zweiter Versuch …"); await pick(R,"#q3","3"); await submit(R,"#codeForm"); await sleep(1000); await scrollIn(R,"#codeMsg"); await sleep(5000);
-    cap(S(),"beide","Richtig! Die Web-App zeigt es an. Seite 23 warnt mit STOPP – jetzt dürfen sie umblättern."); await sleep(4000);
-    cap(S(),"beide","Seite 24: die Auflösung von Akt 1. Ganz unten: Verdacht versiegeln."); book(13); await sleep(5000);
-    cap(S(),"rot","Jeder versiegelt geheim seinen Hauptverdacht. Rot tippt auf Siggi Kowalski …"); await view(R,"akt"); await pick(R,"#sus","2"); await click(R,"#sealBtn"); await sleep(1500); await click(R,"#sealYes"); await sleep(2500);
-    cap(S(),"blau","… Blau verdächtigt Marco Lenz. Nach dem Versiegeln kann niemand mehr etwas ändern."); await view(B,"akt"); await pick(B,"#sus","3"); await click(B,"#sealBtn"); await sleep(1500); await click(B,"#sealYes"); await sleep(1500); await scrollIn(B,"#blueGive"); await sleep(3500);
-    var code=""; try{code=JSON.parse(localStorage.getItem("kiefernsee-spiel-demoblau")).seal[1].code}catch(e){}
-    cap(S(),"rot","Mike zeigt seinen Übergabe-QR-Code, Claudia scannt ihn mit der Web-App. (In der Demo wird der Scan nur nachgestellt.)"); await scrollIn(R,"#redTake"); await sleep(1500); var sbt=el(R,"#scanBtn"); into(R,sbt); await sleep(500); flash(sbt); await sleep(1200); R.contentWindow.__kgame.importCode(code,"Mike"); await sleep(1200); await scrollIn(R,"#teamSum"); await sleep(3000);
-    cap(S(),"rot","Fertig! Das Handy von Akte Rot zeigt die Punkte nach Akt 1: 10 − 2 (Fehlversuch von Claudia) − 1 (Hinweis von Mike) = 7. Beide Verdachte bleiben bis zur großen Auflösung versiegelt.");
+    try{ expect("Rolle Rot fehlt",R.contentWindow.localStorage.getItem("kiefernsee-rolle-demorot")==="rot"); expect("Rolle Blau fehlt",B.contentWindow.localStorage.getItem("kiefernsee-rolle-demoblau")==="blau") }catch(e){}
+  }
+  async function uebung(){
+    CH="Übungsfall";
+    cap("beide","Seite 6 und 7: Bevor es ernst wird, ein Übungsfall von etwa 10 Minuten. Gartenzwerg Gustav ist aus Parzelle 12 verschwunden."); book(6); await sleep(5000);
+    cap("rot","Seite 8, Akte Rot: Spurensicherung. Kleine Gummistiefel, Größe 32, mit Entenkopf im Profil – daneben die Radspur eines Bollerwagens. Entstanden nach dem Regen."); book(8); await sleep(5500);
+    cap("blau","Seite 9, Akte Blau: Befragungen. Opa Paul erzählt von Enkelin Mia und ihrer Projektwoche. Ernst Haller war beim Skat, Doris Pahl bei ihrer Schwester in Hamburg."); await sleep(5500);
+    cap("blau","Den Fund aus dem Internet gibt es nur in der Web-App: Mike öffnet den Klassenblog der 5b. Gustav ist mit dem Bollerwagen am Bahnhof – Projektwoche!");
+    await view(B,"ueb"); await sleep(1500); await scrollIn(B,"#v-ueb figure"); await sleep(4500);
+    cap("beide","Seite 10: Erst einigen, dann prüfen. Erster Versuch: Mia Krüger – wegen der Vereinssatzung?"); book(10);
+    await view(R,"uebcode"); await pick(R,"#ue1","3"); await pick(R,"#ue2","2"); await submit(R,"#ueForm"); await sleep(900); await scrollIn(R,"#ueMsg"); msgOk(R,"#ueMsg","bad"); await sleep(4500);
+    cap("beide","Frage 2 passt noch nicht. Im Übungsfall kostet das nichts. Zweiter Versuch: für ein Schulprojekt.");
+    await pick(R,"#ue2","3"); await submit(R,"#ueForm"); await sleep(900); await scrollIn(R,"#ueMsg"); msgOk(R,"#ueMsg","ok"); await sleep(5500);
+    cap("beide","Seite 11: Bestanden! Vier Dinge, die die beiden für den echten Fall mitnehmen. Jetzt beginnt Akt 1."); await sleep(4500);
+  }
+  async function akt1(){
+    CH="Akt 1";
+    cap("beide","Seite 12 und 13: der Auftrag von Hauptkommissarin Wendland. Drei Fragen – Wo? Wann? Was fehlt? Daneben das Personenregister."); book(12); await sleep(5000);
+    cap("beide","Seite 14: der Lageplan. Seite 15 zeigt, wie man sitzt: gegenüber, das Buch dazwischen. Die blauen Seiten stehen für Rot auf dem Kopf."); book(14); await sleep(5500);
+    cap("rot","Seite 16, Akte R-1. Rot liest vor: „In der Kopfwunde stecken Holzsplitter – Lärche, mit grauer Lasur.“"); book(16); await view(R,"r1"); await sleep(2000); await scrollIn(R,"#v-r1 dd:nth-of-type(7)"); await sleep(4000);
+    cap("blau","Seite 17, Akte B-1. Blau erzählt: Bei der Versammlung hatte Brandner eine rote Ledermappe mit dem Vorvertrag dabei."); await view(B,"b1"); await sleep(5000);
+    cap("blau","Seite 19, Akte B-2, der Chat der Dauercamper: Marco hat am Donnerstag den Steg grau lasiert. Frage 1 klärt sich – die Splitter stammen vom Bootssteg!"); book(18); await view(B,"b2"); await sleep(6000);
+    cap("rot","Seite 18, Akte R-2: Auf der Fundliste fehlt die rote Mappe. Brieftasche mit 240 € und Handy sind noch da. Das ist Frage 3."); await view(R,"r2"); await sleep(5500);
+    cap("rot","Seite 20, Akte R-3, Rundgangsprotokoll: Um 23:30 waren beide Tretboote angekettet, um 0:30 fehlte die „Chantal“."); book(20); await view(R,"r3"); await sleep(5500);
+    cap("blau","Seite 21, Akte B-3: Blau spielt die Sprachnachricht vom Handy des Opfers ab. 23:41 Uhr – da lebte Brandner also noch."); await view(B,"b3"); await sleep(1200); await audio(B,"b3"); await sleep(1000);
+    cap("rot","Seite 22, Akte R-4: Rita hat um 1:30 Uhr ein lautes Platschen gehört. War das die Tat?"); book(22); await view(R,"r4"); await sleep(5000);
+    cap("blau","Seite 23, Akte B-4: Novas Story um 1:28 Uhr – ihr Hund Pepper springt vom Steg ins Wasser. Das Platschen war eine falsche Fährte!"); await view(B,"b4"); await sleep(1500); await scrollIn(B,"#v-b4 .frame:nth-of-type(2)"); await sleep(5000);
+    cap("rot","Seite 24, Akte R-5: Wetterdaten und der Notruf von Rita um 6:44 Uhr. Der Südwestwind trieb das Boot ins Schilf."); book(24); await view(R,"r5"); await sleep(1500); await audio(R,"r5"); await sleep(1000);
+    cap("beide","Seite 27: Die beiden einigen sich und prüfen in der Web-App. Erster Versuch – bei Frage 3 tippen sie auf die Brieftasche."); book(26); await view(R,"code");
+    await pick(R,"#q1","2"); await pick(R,"#q2","2"); await pick(R,"#q3","2"); await submit(R,"#codeForm"); await sleep(1000); await scrollIn(R,"#codeMsg"); msgOk(R,"#codeMsg","bad"); await sleep(5000);
+    cap("blau","Falsch, 2 Punkte weg. Blau holt sich auf Seite 28 einen kleinen Tipp zu Frage 3 – das kostet 1 Punkt. Nur einer öffnet ihn und liest vor."); book(28); await view(B,"hints"); await sleep(800);
+    var hb=doc(B).querySelectorAll("#hintBox button"); if(hb[6]){ into(B,hb[6]); await sleep(600); flash(hb[6]); await sleep(400); hb[6].click() } else fail("Hinweis-Knopf Akt 1 fehlt"); await sleep(5000);
+    cap("beide","„Vergleicht, was Brandner dabeihatte, mit der Fundliste.“ Klar: die rote Mappe! Zweiter Versuch …"); await pick(R,"#q3","3"); await submit(R,"#codeForm"); await sleep(1000); await scrollIn(R,"#codeMsg"); msgOk(R,"#codeMsg","ok"); await sleep(4500);
+    cap("beide","Richtig! Seite 29 warnt mit STOPP – jetzt dürfen sie umblättern. Seite 30: die Auflösung von Akt 1."); book(30); await sleep(5500);
+    await sealBoth(1,"2","3","Claudia","Mike");
+    expect("Akt 1: Punkte "+pts(R,1)+" statt 7",pts(R,1)===7);
+    cap("rot","Akt 1 geschafft: 10 − 2 (Fehlversuch) − 1 (Tipp von Mike) = 7 von 10 Punkten. Die Verdachte bleiben bis zur großen Auflösung versiegelt. Auf beiden Handys sind jetzt die Akten von Akt 2 offen."); await sleep(6000);
+  }
+  async function akt2(){
+    CH="Akt 2";
+    cap("beide","Seite 32 und 33: Akt 2 „Wer lügt?“. Drei versiegelte Akten öffnen sich nur mit Rätseln: UV-Lampe, alte Karte, Mailbox."); book(32); await sleep(5500);
+    cap("rot","Seite 34, R-6: Marco Lenz sagt aus: „Ab zehn lag ich im Bett. Allein.“ Den Code vom Schlüsselkasten kennen nur er und der Chef."); book(34); await view(R,"r6"); await sleep(1200); await scrollText(R,"#v-r6","Ab zehn lag ich"); await sleep(4500);
+    cap("blau","Seite 35, B-6: Ein Bodengutachten von 1996. Etwa 12 Fässer Altöl wurden im Schilf vor der alten Tankstelle versenkt."); await view(B,"b6"); await sleep(5500);
+    cap("rot","Seite 36, R-7: Mark Böttcher war angeblich „bis halb eins in der Seeklause“. Seine Visitenkarte ist verwischt: 0171 3?2 0? 15."); book(36); await view(R,"r7"); await sleep(5500);
+    cap("blau","Seite 37, B-7: Die Karte von 1996. Die alte Tankstelle lag am Nordostufer – einen Steg gab es damals noch nicht. Blau beschreibt die Stelle."); await view(B,"b7"); await sleep(5500);
+    cap("rot","Seite 38, R-8: der Schlüsselkasten. Claudia fährt mit der UV-Lampe über das Zahlenfeld: Die Tasten 1, 9 und 6 leuchten."); book(38); await view(R,"r8");
+    var cv=el(R,"#uv"); if(cv){ into(R,cv); await sleep(800); await lamp(R,cv,[[150,330],[60,95,14],[150,175],[240,255,14],[240,175,14],[150,95]]); await sleep(1500) }
+    cap("blau","Seite 43, B-10: die Chronik. 1969 eröffnet der Vater – Falle! 1996 übernimmt Mark Böttcher. Der Code ist 1996."); book(42); await view(B,"b10"); await sleep(1200); await scrollText(B,"#v-b10","Im Herbst übernimmt"); await sleep(4500);
+    cap("rot","Claudia tippt 1996 – das Protokoll öffnet sich: Fach 3 mit dem Bootsschlüssel wurde um 23:09 Uhr geöffnet. Frage 1 ist klar."); await type(R,"#uvPin","1996"); await submit(R,"#uvForm"); await sleep(1200);
+    expect("UV-Kasten nicht offen",!el(R,"#uvOpen").hidden); await scrollIn(R,"#uvOpen"); await sleep(1200); await scrollText(R,"#uvOpen","23:09"); await sleep(4500);
+    cap("blau","Seite 39, B-8: die Mailbox. Mike hat die Nummer halb: +49 171 39?? 015. Zusammen mit Claudias Visitenkarte: 0171 392 00 15."); book(38); await view(B,"b8"); await sleep(1500);
+    await keys(B,"#keys","01713920015"); await sleep(600); await click(B,"#dialCall"); await sleep(1500);
+    expect("Mailbox nicht offen",!el(B,"#mailOpen").hidden);
+    cap("blau","Die Sparkasse auf der Mailbox: Ohne Kaufvertrag bis 30. September droht die Zwangsversteigerung. Böttcher braucht den Verkauf."); await scrollIn(B,"#mailOpen"); await audio(B,"b8"); await sleep(1000);
+    cap("rot","Seite 40, R-9: ein Zettel aus Chalet 3. „Ich zeige Ihnen, was Ihr Gutachter nicht weiß.“"); book(40); await view(R,"r9"); await sleep(5000);
+    cap("rot","Seite 42, R-10: Claudia tippt aufs Luftbild, wo die Taucher suchen sollen. Erst am Steg – daneben, 1 Punkt weg."); book(42); await view(R,"r10");
+    await tapAt(R,"#tapMap",0.35,0.55); await sleep(1000); msgOk(R,"#tapMsg","bad"); await scrollIn(R,"#tapMsg"); await sleep(4500);
+    cap("rot","Mike erinnert: Nordostufer, oben rechts, kein Steg. Zweiter Tipp – die Taucher bergen ein rostiges Ölfass. Frage 2 ist klar."); await tapAt(R,"#tapMap",0.86,0.12); await sleep(1500);
+    expect("Taucherbericht nicht offen",!el(R,"#tapOpen").hidden); await sleep(4500);
+    cap("blau","Seite 41, B-9: Novas Direktnachrichten. Marco schreibt um 23:02 Uhr „Bin da 🔧“. Er lag also nicht im Bett – Lügner Nr. 1."); book(40); await view(B,"b9"); await sleep(1200); await scrollText(B,"#v-b9","Bin da"); await sleep(4500);
+    cap("blau","Seite 47, B-12: der Bon der Seeklause. Böttcher hat um 23:14 Uhr bezahlt, nicht um halb eins – Lügner Nr. 2."); book(46); await view(B,"b12"); await sleep(5500);
+    cap("rot","Seite 44, R-11: Die Spuren auf dem Steg. Sven wirkt verdächtig, aber seine Abdrücke passen zu seinen Runden. Eine Falle."); book(44); await view(R,"r11"); await sleep(5000);
+    cap("rot","Nebenbei lösen sie das freiwillige Bonus-Rätsel: die Nummer vom Bootsschloss, 47319. Claudia bekommt den Strafpunkt von der Karte zurück.");
+    await view(R,"umschlag"); await type(R,"#bnIn","47319"); await submit(R,"#bnForm"); await sleep(1200); msgOk(R,"#bnMsg","ok"); await scrollIn(R,"#bnMsg"); await sleep(5000);
+    cap("beide","Seite 49: Akt 2 lösen. Bootsschlüssel aus dem Kasten, alte Ölfässer, Lenz und Böttcher haben gelogen. Diesmal sitzt es im ersten Versuch."); book(48);
+    await view(R,"code2"); await pick(R,"#q21","2"); await pick(R,"#q22","2"); await pick(R,"#q23","2"); await submit(R,"#codeForm2"); await sleep(1000); await scrollIn(R,"#codeMsg2"); msgOk(R,"#codeMsg2","ok"); await sleep(5000);
+    cap("beide","Seite 52: die Auflösung von Akt 2."); book(52); await sleep(5000);
+    await sealBoth(2,"0","1","Claudia","Mike");
+    expect("Akt 2: Punkte "+pts(R,2)+" statt 10",pts(R,2)===10);
+    cap("rot","Akt 2: 10 von 10 Punkten – der Bonus hat den Fehltipp ausgeglichen. Weiter mit Akt 3."); await sleep(5000);
+  }
+  async function akt3(){
+    CH="Akt 3";
+    cap("beide","Seite 54 und 55: Akt 3 „Die Wahrheit am Steg“. Das Handy wird zum Ermittlungsgerät: Spurenscanner, Van-Kamera, Kassenjournal, gesperrtes Handy."); book(54); await sleep(5500);
+    cap("rot","Seite 56, R-13: das Kontrollgerät des Wachmanns. Sven sieht um 23:58 Uhr Böttcher allein im Büro, mit Flasche."); book(56); await view(R,"r13"); await sleep(1200); await scrollText(R,"#v-r13","Chef sitzt am Schreibtisch"); await sleep(4500);
+    cap("blau","Seite 57, B-13: Novas Van-Kamera. Mike sieht sich die Clips an: 23:11 läuft eine kleine Person vom Steg zurück – unter dem Arm etwas Rotes."); await view(B,"b13");
+    await click(B,'.clip[data-clip="2"]'); await sleep(4200); await click(B,'.clip[data-clip="3"]'); await sleep(4500);
+    cap("blau","Mike trägt 23:11 ein – falsch, 1 Punkt weg. Die Web-App fragt: Stimmt die Uhr der Kamera überhaupt?"); await type(B,"#camT","23:11"); await submit(B,"#camForm"); await sleep(1000); msgOk(B,"#camMsg","bad"); await scrollIn(B,"#camMsg"); await sleep(5000);
+    cap("blau","Der Hundeclip zeigt 0:28 Uhr. Laut Novas Story (B-4) war das um 1:28 Uhr. Die Kamera geht eine Stunde nach – die echte Zeit ist 0:11 Uhr."); await click(B,'.clip[data-clip="5"]'); await sleep(4500);
+    await type(B,"#camT","0:11"); await submit(B,"#camForm"); await sleep(1200); expect("Kamera-Standbild nicht offen",!el(B,"#camOpen").hidden); await scrollIn(B,"#camOpen"); await sleep(5000);
+    cap("rot","Seite 58, R-14: das leere Blatt aus dem Block. Claudia hält den Spurenscanner darüber (in der Demo per Foto) – die Schrift erscheint: „Herr Brandner, heute 23:45 am Steg …“"); book(58); await view(R,"r14");
+    await upload(R,"#scFile","demo/r14-scan.jpg"); expect("Spurenscanner zeigt kein Bild",await waitFor(function(){ return !el(R,"#scBox",true).hidden },8000)); await scrollIn(R,"#scBox"); await sleep(7000);
+    cap("rot","Derselbe Text wie auf dem Zettel aus Akt 2. Der Block lag im Vorzelt von Parzelle 7 – bei Angelika Wohlfahrt."); await sleep(5000);
+    cap("blau","Seite 59, B-14: Durchsuchung zweier Parzellen. Bei Angelika ein leerer Karton „Gartenzwerg mit Geheimfach“, bei Rita staubige Clogs."); await view(B,"b14"); await sleep(5500);
+    cap("rot","Seite 60, R-15: Auf dem Bon aus Böttchers Papierkorb fehlen zwei Ziffern: Art. 31?? Korn. Mike liest aus der Preisliste (B-16): Korn hat die Nummer 3102."); book(60); await view(R,"r15"); await sleep(4000);
+    await type(R,"#kjNr","3102"); await submit(R,"#kjForm"); await sleep(1200); await scrollIn(R,"#kjOut"); expect("Kassenjournal leer",(el(R,"#kjOut").textContent||"").indexOf("3102")>=0);
+    cap("rot","Das Kassenjournal: Korn um 23:47, 0:04 und 0:31 Uhr, gebucht auf „Chef“. Böttcher saß die ganze Zeit allein im Büro."); await sleep(5500);
+    cap("blau","Seite 61, B-15: Angelikas Handy, gesperrt. Die PIN ist ihr Hochzeitstag, eingraviert im Ehering: 14.06.1980 – also 140680."); await view(B,"b15"); await sleep(2000);
+    await keys(B,"#pinKeys","140680"); await sleep(1500); expect("Handy nicht entsperrt",!el(B,"#pinOpen").hidden); await scrollIn(B,"#pinOpen"); await sleep(3000);
+    cap("blau","Ein gelöschter Entwurf von 0:02 Uhr: „Herbert, er hat gelacht. Ich wollte doch nur …“ Und ein Foto: Gartenzwerg Hubert auf Herberts Grab."); await sleep(6000);
+    cap("rot","Seite 64, R-17: die Rechtsmedizin. Ein Stoß mit beiden Händen, von einer Person um 1,60 m. Angelika ist 1,58 m groß."); book(64); await view(R,"r17"); await sleep(5500);
+    cap("beide","Seite 70 und 71: Zeitstrahl und Prüfung. Angelika war am Steg, die Mappe steckt in Hubert, Böttcher saß allein im Büro."); book(70);
+    await view(R,"code3"); await pick(R,"#q31","3"); await pick(R,"#q32","3"); await pick(R,"#q33","2"); await submit(R,"#codeForm3"); await sleep(1000); await scrollIn(R,"#codeMsg3"); msgOk(R,"#codeMsg3","ok"); await sleep(5000);
+    cap("beide","Seite 74: die Auflösung von Akt 3."); book(74); await sleep(4500);
+    await sealBoth(3,"1","1","Claudia","Mike");
+    expect("Akt 3: Punkte "+pts(R,3)+" statt 9",pts(R,3)===9);
+    cap("rot","Akt 3: 9 von 10 Punkten. Beide Siegel sind zu – jetzt öffnet sich auf beiden Handys das Finale."); await sleep(5000);
+  }
+  async function finale(){
+    CH="Finale";
+    cap("beide","Seite 76 und 77: So läuft das Finale. Letzte Akten, Anklage, Verhör, dann Urteil und Beförderung."); book(76); await sleep(5500);
+    cap("rot","Seite 78, R-18: Im Gartenzwerg Hubert steckt ein Geheimfach – darin die rote Mappe und der Schlüsselring."); book(78); await view(R,"r18"); await sleep(5000);
+    cap("blau","Seite 79, B-18: Brandners Notizbuch aus der Mappe: „Böttcher hat gelogen.“"); await view(B,"b18"); await sleep(5000);
+    cap("rot","Seite 80, R-19: ein Klebezettel bei Böttcher: „Fässer!! Erst NACH dem Verkauf melden.“"); book(80); await view(R,"r19"); await sleep(5000);
+    cap("blau","Seite 81, B-19: Böttchers E-Mail an Brandner: „Altlasten gibt es keine.“ Er hat ihn betrogen – das ist die Bonusfrage."); await view(B,"b19"); await sleep(5500);
+    cap("rot","Seite 82: die Anklageschrift. Angelika Wohlfahrt, ein Stoß im Streit, sie wollte ihm die Fässer zeigen, Böttcher hat betrogen. Claudia versiegelt die Anklage."); book(82);
+    await view(R,"anklage"); await pick(R,"#an_taeter","3"); await pick(R,"#an_hergang","2"); await pick(R,"#an_motiv","1"); await pick(R,"#an_bonus","2"); await submit(R,"#ankForm"); await sleep(1200); await click(R,"#ankYes"); await sleep(1500);
+    expect("Anklage nicht versiegelt",!el(R,"#ankDone").hidden);
+    cap("rot","Seite 83: das Verhör. Angelika lügt fünfmal. Für jede Lüge legen die beiden das passende Beweisstück vor – per Aktenetikett oder Aktenzeichen.");
+    await view(R,"verhoer"); await sleep(1000); await click(R,"#vhPlay"); await waitAudio(R,20000);
+    cap("rot","„I war de ganze Nacht ned am Steg.“ Claudia legt zu früh das stärkste Beweisstück vor: R-18. Angelika blockt – 1 Punkt weg.");
+    await type(R,"#vhIn","R-18"); await submit(R,"#vhForm"); await sleep(800); msgOk(R,"#vhResp","bad"); await scrollIn(R,"#vhResp"); await waitAudio(R,15000);
+    var rounds=[["B-13","Mike dreht das Buch zu Claudia: B-13, das Standbild der Van-Kamera. Sie war doch am Steg."],
+                ["R-14","Runde 2: „Den Zettel konn a jeder gschriem hom.“ – R-14, der Abdruck aus ihrem eigenen Block."],
+                ["R-17","Runde 3: „Der is ausgrutscht.“ – R-17, die Rechtsmedizin: ein Stoß mit beiden Händen."],
+                ["B-15","Runde 4: „De Nachricht war für mei Schwester.“ – B-15, ihr eigenes Handy."],
+                ["R-18","Runde 5: „De Mappn hob i nia gseng.“ – Jetzt passt R-18: die Mappe in Hubert."]];
+    var bview={"B-13":"b13","B-15":"b15"};
+    for(var i=0;i<rounds.length;i++){ cap(i?"rot":"blau",rounds[i][1]); if(bview[rounds[i][0]]) await view(B,bview[rounds[i][0]]); await sleep(1500); await type(R,"#vhIn",rounds[i][0]); await submit(R,"#vhForm"); await sleep(800);
+      msgOk(R,"#vhResp","ok",rounds[i][0]); await scrollIn(R,"#vhResp"); await sleep(3500); if(i<rounds.length-1){ if(snd()) await new Promise(function(r){setTimeout(r,2900)}); await waitAudio(R,20000) } }
+    expect("Geständnis nicht offen",await waitFor(function(){ return !el(R,"#vhEnd",true).hidden },5000)); await sleep(1000);
+    cap("rot","Angelika gesteht. Hört ihr zu – sie wollte Brandner die Fässer zeigen, damit er vom Kauf zurücktritt."); await scrollIn(R,"#vhEnd"); await audio(R,"verhoer"); await sleep(1000);
+    cap("beide","Seite 86 warnt noch einmal mit STOPP. Dann Seite 87 und 88: was in der Nacht wirklich geschah – und die zwei Wendungen."); book(86); await sleep(5000);
+    cap("rot","Seite 89, Urteil und Beförderung: Claudia öffnet „Wertung“. Alle Siegel gehen auf, die Web-App zählt die Sterne."); book(88);
+    await view(R,"wertung"); await sleep(1500); var wt=el(R,"#wtOut"); expect("Wertung leer",wt&&!wt.hidden&&wt.textContent.indexOf("Sterne")>=0); await scrollIn(R,"#wtOut"); await sleep(6000);
+    var txt=wt?wt.textContent:"", m=txt.match(/Mike:\s*(★*)/), bs=m?m[1].length:0, mr=txt.match(/Claudia:\s*(★*)/), rs=mr?mr[1].length:0;
+    expect("Sterne Claudia "+rs+" statt 5",rs===5); expect("Sterne Mike "+bs+" statt 6",bs===6);
+    cap("rot","Claudia hatte Angelika erst nach Akt 3 im Verdacht (1 Stern), Mike schon nach Akt 2 (2 Sterne). Dazu 4 Team-Sterne: Täterin, Hergang, Bonus, Punkteschnitt."); await sleep(6500);
+    cap("blau","Mike scannt den Beförderungs-Code vom Handy der Spielleitung. (In der Demo wird der Scan nachgestellt.)"); await scrollIn(R,"#wtBlue"); await sleep(2500);
+    var code=R.contentWindow.__kcode.enc(0,Math.min(7,bs),42); B.contentWindow.location.hash="#st="+code; await waitFor(function(){ return !el(B,"#wtMsg",true).hidden },5000); await sleep(1000);
+    msgOk(B,"#wtMsg","ok"); await scrollIn(B,"#wtMsg"); await sleep(4500);
+    cap("beide","Beide sind befördert – der Dienstgrad steht auf dem Ausweis und zählt über alle Fälle der Reihe weiter. Seite 90: ein letzter Brief von Wendland. Fall gelöst!"); book(90);
+    await view(R,"ausweis"); await view(B,"ausweis"); await sleep(6000);
+  }
+  var CHAPTERS=[uebung,akt1,akt2,akt3,finale];
+
+  function clearSlots(){ ["demorot","demoblau"].forEach(function(s){ try{ for(var i=localStorage.length-1;i>=0;i--){ var k=localStorage.key(i); if(k&&k.slice(-s.length-1)==="-"+s) localStorage.removeItem(k) } }catch(e){} }) }
+  function reload(){ return Promise.all([R,B].map(function(f){return new Promise(function(res){f.onload=function(){f.onload=null;hook(f);res()};f.src=f.src.split("#")[0]})})) }
+  R.addEventListener("load",function(){hook(R)}); B.addEventListener("load",function(){hook(B)});
+
+  async function run(from){
+    window.__demo.step=0; window.__demo.errors=[]; window.__demo.done=false;
+    FAST=from>0; if(FAST){ $("capTxt").textContent="Spule vor bis "+["","Akt 1","Akt 2","Akt 3","Finale"][from]+" …" }
+    await setup();
+    for(var c=0;c<CHAPTERS.length;c++){ if(c===from) FAST=false; await CHAPTERS[c]() }
+    window.__demo.done=true;
   }
   $("play").addEventListener("click",async function(){
-    if(running)return; running=true; stopFlag=false; paused=false; $("play").disabled=true; $("pause").disabled=false;
-    clearSlots(); await reload();
-    try{ await run() }catch(e){}
-    running=false; $("play").disabled=false; $("pause").disabled=true; $("pause").textContent="⏸ Pause";
+    if(running)return; running=true; stopFlag=false; paused=false; $("play").disabled=true; $("pause").disabled=false; $("from").disabled=true;
+    clearSlots(); await reload(); curSheet=0; book(1);
+    try{ await run(+$("from").value) }catch(e){ if(e!=="stop") fail("Abbruch: "+(e&&e.message||e)) }
+    FAST=false; running=false; $("play").disabled=false; $("pause").disabled=true; $("pause").textContent="⏸ Pause"; $("from").disabled=false;
   });
   $("pause").addEventListener("click",function(){ paused=!paused; this.textContent=paused?"▶ Weiter":"⏸ Pause" });
-  $("reset").addEventListener("click",async function(){ stopFlag=true; paused=false; clearSlots(); await reload(); book(1);
-    cap(0,"beide","Zurückgesetzt. Tippt auf „Ablauf vorspielen“ – oder spielt selbst mit beiden Handys."); });
+  $("reset").addEventListener("click",async function(){ stopFlag=true; paused=false; clearSlots(); await reload(); curSheet=0; book(1); CH=""; $("chap").textContent=""; $("stepno").textContent="";
+    var w=$("who"); w.className="who beide"; w.textContent="DEMO"; $("capTxt").textContent="Zurückgesetzt. Tippt auf „Ablauf vorspielen“ – oder spielt selbst mit beiden Handys."; });
 })();
 </script>
 </body>
