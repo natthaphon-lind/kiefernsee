@@ -67,7 +67,8 @@ front = front.filter(ImageFilter.UnsharpMask(radius=1.2, percent=40, threshold=2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import front_extras as fx                       # Eyecatcher, Seefoto, App-Screenshot (Harry 11.12.)
 fx.FONTS = FONTS
-fx.fix_prints(front)
+fx.fix_prints(front, os.path.join(os.path.dirname(os.path.abspath(__file__)), "seefoto.png"))
+fx.age_lock(front)
 fx.phone_screen(front, os.path.join(os.path.dirname(os.path.abspath(__file__)), "app_screen.png"))
 fx.sticker(front)
 

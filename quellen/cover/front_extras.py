@@ -1,7 +1,8 @@
 """Zusätze für die Vorderseite (300 dpi, 2588 x 3375 px, Koordinaten nach der 0,1-in-Verschiebung).
 
-- fix_prints:   Seefoto liegt als ganzer Abzug OBEN auf der roten Akte (vorher steckte es scheinbar darin)
-- worn_engrave: „Nr. 473“ abgegriffen statt neu (Bonus-Rätsel „Der Umschlag“)
+- fix_prints:   Seefoto (seefoto.png, ChatGPT-Foto) als ganzer Abzug OBEN auf der roten Akte
+- age_lock:     Messingschloss stark benutzt (Patina, Schmutz, Kratzer, stumpfer Bügel)
+- worn_engrave: „Nr. 473“ abgegriffen, Schmutz in der Gravur (Bonus-Rätsel „Der Umschlag“)
 - phone_screen: echter Screenshot der Web-App auf dem Handy (app_screen.png, siehe app_screenshot.js)
 - sticker:      gelber Aufkleber „Rätselbuch“ durchgestrichen – „SPIEL!“
 - info_bar:     Leiste unten wie auf Spielschachteln: 2 Spieler · ca. 3 Stunden · 12+ · Buch + Handy
@@ -55,7 +56,7 @@ def tape_y(x):
     return 1725 - 0.327 * (x - 1500)
 
 
-def fix_prints(front):
+def fix_prints(front, photo_path=None):
     orig = front.copy()
     ang = math.radians(16)
     ca, sa = math.cos(ang), math.sin(ang)
@@ -65,7 +66,12 @@ def fix_prints(front):
     pic = orig.transform((iw, ih), Image.QUAD, [c for p in (q[0], q[3], q[2], q[1]) for c in p], Image.BICUBIC)
     # 2) neuer Abzug: weißer Rand, leicht warmes Fotopapier
     OW, OH, bd, bb = 1390, 922, 44, 44
-    inner = pic.resize((OW - 2 * bd, OH - bd - bb), Image.LANCZOS)
+    iw2, ih2 = OW - 2 * bd, OH - bd - bb
+    if photo_path:                                   # neues echtes Foto (ChatGPT, geprüft) statt KI-Look-Original
+        ph = Image.open(photo_path).convert("RGB")
+        ch = round(ph.width * ih2 / iw2); top = (ph.height - ch) // 2
+        pic = ph.crop((0, top, ph.width, top + ch))
+    inner = pic.resize((iw2, ih2), Image.LANCZOS)
     pr = Image.new("RGB", (OW, OH), (243, 241, 235))
     A = np.asarray(pr).astype(np.float32) * _noise((OW, OH), 0.8, 0.975, 1.01)[..., None]
     A *= np.linspace(1.0, 0.95, OW)[None, :, None]
@@ -101,6 +107,66 @@ def fix_prints(front):
 
 
 # ------------------------------------------------------------------ Schloss
+LOCK_BODY = [(938, 2738), (1225, 2785), (1192, 3070), (880, 3025)]       # Messingkörper (gemessen)
+
+
+def age_lock(front):
+    """Messingschloss stark benutzt: dunkle Patina, Flecken, Kratzer, blank gegriffene Kanten, Dellen."""
+    x0, y0, x1, y1 = 860, 2520, 1250, 3090
+    reg = front.crop((x0, y0, x1, y1)); w, h = reg.size
+    A = np.asarray(reg).astype(np.float32)
+    r, g, b = A[..., 0], A[..., 1], A[..., 2]
+    mx = A.max(-1); mn = A.min(-1); sat = (mx - mn) / (mx + 1)
+    body = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(body).polygon([(px - x0, py - y0) for px, py in LOCK_BODY], fill=255)
+    brass = ((r > g) & (g > b) & (sat > 0.22)).astype(np.float32) * (np.asarray(body) / 255)
+    bm = Image.fromarray((brass * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(1.5))
+    M = np.asarray(bm).astype(np.float32) / 255
+    # 1) Patina: dunkler, bräunlicher, matter
+    lum = A.mean(-1, keepdims=True)
+    al = 38 + 0.50 * lum + 0.15 * (A - lum)                     # Glanz dämpfen
+    aged = al * np.array([1.12, 0.92, 0.58])
+    blot = _noise((w, h), 9, 0, 1); blot2 = _noise((w, h), 2.5, 0, 1)
+    grime = np.clip((blot - 0.35) * 1.8, 0, 1) * 0.62 + np.clip((blot2 - 0.55) * 3, 0, 1) * 0.25
+    grime = np.clip(grime + 0.25 * np.linspace(0, 1, h)[:, None] ** 2, 0, 0.85)   # unten mehr Schmutz
+    aged = aged * (1 - grime[..., None]) + np.array([40, 30, 16]) * grime[..., None]
+    # Grünspan-Hauch in den Flecken
+    aged += np.array([-6, 6, 2]) * np.clip((blot - 0.62) * 4, 0, 1)[..., None]
+    # 2) blank gegriffene Kanten (hell, warm)
+    edge = np.asarray(Image.fromarray((np.asarray(body) > 0).astype(np.uint8) * 255).filter(ImageFilter.GaussianBlur(14))).astype(np.float32) / 255
+    rim = np.clip((0.9 - edge) * 3, 0, 1) * (np.asarray(body) / 255) * np.clip((_noise((w, h), 6, 0, 1) - 0.3) * 2, 0, 1)
+    aged = aged * (1 - 0.45 * rim[..., None]) + A * 1.05 * 0.45 * rim[..., None]
+    A2 = A * (1 - M[..., None]) + aged * M[..., None]
+    reg2 = Image.fromarray(np.clip(A2, 0, 255).astype(np.uint8))
+    # 3) Kratzer und Dellen
+    sc = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(sc)
+    for _ in range(70):                               # feine Gebrauchskratzer, meist in Wischrichtung
+        cx = _rng.uniform(0, w); cy = _rng.uniform(220, h); L = _rng.uniform(5, 30)
+        a = _rng.normal(0.15, 0.35) if _rng.random() < 0.7 else _rng.uniform(0, math.pi)
+        col = (225, 195, 135, int(_rng.uniform(22, 55))) if _rng.random() < 0.7 else (35, 25, 10, int(_rng.uniform(25, 55)))
+        d.line((cx, cy, cx + L * math.cos(a), cy + L * math.sin(a)), fill=col, width=1)
+    for _ in range(4):                                # kleine Dellen
+        cx = _rng.uniform(80, w - 60); cy = _rng.uniform(280, h - 60); rr = _rng.uniform(5, 9)
+        d.arc((cx - rr, cy - rr * 0.7, cx + rr, cy + rr * 0.7), 20, 160, fill=(30, 20, 8, 70), width=2)
+        d.arc((cx - rr, cy - rr * 0.7, cx + rr, cy + rr * 0.7), 200, 340, fill=(235, 210, 160, 70), width=1)
+    sc = sc.filter(ImageFilter.GaussianBlur(0.6))
+    sc.putalpha(Image.fromarray((np.asarray(sc.split()[3]).astype(np.float32) * M).astype(np.uint8)))
+    reg2 = reg2.convert("RGBA"); reg2.alpha_composite(sc)
+    # 4) Bügel: stumpfer, Schmutz, Kratzer
+    sb = Image.new("L", (w, h), 0); sd = ImageDraw.Draw(sb)
+    o = (820 - x0, 2480 - y0)                         # Bügel als Bogen (gemessen)
+    sd.ellipse((140 + o[0], 55 + o[1], 418 + o[0], 540 + o[1]), fill=255)
+    sd.ellipse((192 + o[0], 112 + o[1], 368 + o[0], 520 + o[1]), fill=0)
+    sd.rectangle((0, 300 + o[1], w, h), fill=0)
+    sb = sb.filter(ImageFilter.GaussianBlur(2))
+    S = (np.asarray(sb) / 255) * (1 - M)
+    B = np.asarray(reg2.convert("RGB")).astype(np.float32)
+    dull = (B * 0.62 + B.mean(-1, keepdims=True) * 0.08 + np.array([14, 11, 6])) - 45 * np.clip((_noise((w, h), 4, 0, 1) - 0.45) * 2, 0, 1)[..., None]
+    Sb = np.asarray(Image.fromarray((S * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32)[..., None] / 255
+    B = B * (1 - Sb) + dull * Sb
+    front.paste(Image.fromarray(np.clip(B, 0, 255).astype(np.uint8)), (x0, y0))
+
+
 def worn_engrave(img, txt, cx, cy, height, angle, font_path):
     """Gravur, abgegriffen: flacher, ungleichmäßig, Kanten verschliffen, kleine Kratzer."""
     f = ImageFont.truetype(font_path, int(height * 1.35))
@@ -113,7 +179,7 @@ def worn_engrave(img, txt, cx, cy, height, angle, font_path):
     m2 = Image.fromarray((M * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.3))
     layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     layer.paste(Image.new("RGBA", (w, h), (255, 236, 190, 255)), (2, 2), m2.point(lambda v: v * 0.35))
-    layer.paste(Image.new("RGBA", (w, h), (82, 58, 22, 255)), (0, 0), m2.point(lambda v: v * 0.62))
+    layer.paste(Image.new("RGBA", (w, h), (46, 32, 14, 255)), (0, 0), m2.point(lambda v: v * 0.70))
     # Kratzer über die Gravur
     d = ImageDraw.Draw(layer)
     for _ in range(5):
@@ -125,13 +191,13 @@ def worn_engrave(img, txt, cx, cy, height, angle, font_path):
 
 # ------------------------------------------------------------------ Handy
 # Bildschirm-Ecken (gemessen): oben links, oben rechts, unten rechts, unten links
-SCREEN = [(1866, 1982), (2366, 2136), (2032, 3240), (1532, 3086)]
+SCREEN = [(1870, 1946), (2408, 2124), (2067, 3240), (1501, 3052)]
 
 
 def phone_screen(front, shot_path):
     orig = front.copy()
     shot = Image.open(shot_path).convert("RGB")
-    sw = 1170; sh = int(sw * 2.19)
+    sw = 1170; sh = int(sw * 2.06)
     bg = shot.getpixel((5, shot.height - 5))
     scr = Image.new("RGB", (sw, sh), bg)
     top = 120                                  # Platz für Statusleiste
@@ -142,15 +208,15 @@ def phone_screen(front, shot_path):
     d.rounded_rectangle((sw - 190, 46, sw - 110, 80), 9, outline=(25, 25, 28), width=4)
     d.rounded_rectangle((sw - 184, 52, sw - 136, 74), 5, fill=(25, 25, 28))
     # Bildschirmmaske mit runden Ecken
-    msk = Image.new("L", (sw, sh), 0); ImageDraw.Draw(msk).rounded_rectangle((0, 0, sw, sh), 120, fill=255)
+    msk = Image.new("L", (sw, sh), 0); ImageDraw.Draw(msk).rounded_rectangle((0, 0, sw, sh), 105, fill=255)
     W, H = front.size
     warped = _warp(scr, SCREEN, (W, H))
     wm = _warp(msk.convert("RGB"), SCREEN, (W, H)).convert("L").filter(ImageFilter.GaussianBlur(1))
     # leichte Helligkeitsanpassung + Spiegelung der Bäume aus dem Originalfoto
-    warped = Image.blend(warped, Image.new("RGB", (W, H), (0, 0, 0)), 0.10)
+    warped = Image.blend(warped, Image.new("RGB", (W, H), (0, 0, 0)), 0.04)
     refl = orig.convert("L").filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(28))   # Wellenlinie raus
     refl = ImageChops.subtract(refl, Image.new("L", (W, H), 30)).point(lambda v: min(255, v * 1.6))
-    warped = ImageChops.screen(warped, Image.merge("RGB", [refl.point(lambda v: v * 0.28)] * 3))
+    warped = ImageChops.screen(warped, Image.merge("RGB", [refl.point(lambda v: v * 0.18)] * 3))
     front.paste(warped, (0, 0), wm)
     # Kamera-Insel wieder drauf
     isl = Image.new("L", (W, H), 0)
@@ -160,7 +226,7 @@ def phone_screen(front, shot_path):
 
 
 # ------------------------------------------------------------------ Aufkleber
-def sticker(front, center=(2100, 1290), D=650, angle=-7):
+def sticker(front, center=(2100, 1290), D=650, angle=-7, tagline=("Das Krimi-Spielbuch", "mit App")):
     S = D * SS
     L = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
     d.ellipse((0, 0, S, S), fill=YEL + (255,))
@@ -170,7 +236,11 @@ def sticker(front, center=(2100, 1290), D=650, angle=-7):
     st = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     ImageDraw.Draw(st).line((S * 0.13, S * 0.37, S * 0.87, S * 0.29), fill=RED + (235,), width=int(S * 0.035))
     L.alpha_composite(st.filter(ImageFilter.GaussianBlur(SS)))
-    d.text((S / 2, S * 0.62), "SPIEL!", font=ImageFont.truetype(FONTS + "Anton-Regular.ttf", int(S * 0.27)), fill=RED, anchor="mm")
+    d.text((S / 2, S * 0.59), "SPIEL!", font=ImageFont.truetype(FONTS + "Anton-Regular.ttf", int(S * 0.27)), fill=RED, anchor="mm")
+    if tagline:
+        ft = ImageFont.truetype(FONTS + "Oswald.ttf", int(S * 0.062)); ft.set_variation_by_name(b"SemiBold")
+        for k, ln in enumerate(tagline):
+            d.text((S / 2, S * (0.775 + k * 0.07)), ln, font=ft, fill=INK, anchor="mm")
     L = L.resize((D, D), Image.LANCZOS)
     A = np.asarray(L).astype(np.float32); A[..., :3] *= _noise((D, D), 0.8, 0.97, 1.02)[..., None]
     L = Image.fromarray(np.clip(A, 0, 255).astype(np.uint8), "RGBA")
