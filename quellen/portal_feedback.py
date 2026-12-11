@@ -7,7 +7,7 @@ import html, json
 from portal_akt2 import card
 
 E = html.escape
-ACCESS_KEY = "WEB3FORMS_KEY_FEHLT"    # von Harry, siehe web3forms.com
+ACCESS_KEY = "409a44e8-9ba8-4a85-ba09-abd66c10947c"    # von Harry, siehe web3forms.com
 BAND = "Band 1 · Ausverkauf am Kiefernsee"
 ENDPOINT = "https://api.web3forms.com/submit"
 
