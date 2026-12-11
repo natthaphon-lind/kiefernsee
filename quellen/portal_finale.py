@@ -150,7 +150,7 @@ def js(suspects, portal):
     if(!S.done||role()!=="rot"||!GS){ $("wtWait").hidden=false; out.hidden=true; $("wtBlue").hidden=true;
       if(role()==="blau") $("wtWait").textContent="Die Wertung macht Akte Rot. Scannt dort den Beförderungs-Code mit der Kamera-App eures Handys."; return }
     $("wtWait").hidden=true; out.hidden=false;
-    var pts=[]; for(var a=1;a<=3;a++){ pts.push(10-G.dedAct(a)-(GS.blue[a]?GS.blue[a].d:0)) } pts.push(finPts());
+    var pts=[]; for(var a=1;a<=3;a++){ pts.push(Math.max(0,10-G.dedAct(a)-(GS.blue[a]?GS.blue[a].d:0))) } pts.push(finPts());
     var avg=pts.reduce(function(x,y){return x+y},0)/pts.length;
     var A=S.ank, t={solved:A.taeter===ANK[0][1], how:A.hergang===ANK[1][1], why:A.motiv===ANK[2][1], bonus:A.bonus===ANK[3][1], pts:avg>=7};
     var team=(t.solved?1:0)+(t.how?1:0)+(t.bonus?1:0)+(t.pts?1:0);
