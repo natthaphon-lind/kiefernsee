@@ -9,6 +9,7 @@ import portal_akt3 as PA3
 import portal_finale as PF
 import portal_uebung as PU
 import portal_bonus as PB
+import portal_feedback as PFB
 
 E = html.escape
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "index.html")
@@ -150,7 +151,7 @@ BLAU_NAV = [("b1", "B-1", "Protokoll der Versammlung"), ("b2", "B-2", "Chat der 
             ("b4", "B-4", "Novas Story"), ("b5", "B-5", "Schwarzes Brett")]
 ALL_NAV = [("uebcode", "Übungsfall", "Der Fall Gartenzwerg"), ("plan", "Lageplan", "Luftbild"), ("cast", "Personen", "Wer ist wer"), ("code", "Akt 1 lösen", "Antworten prüfen"),
            ("hints", "Hinweise Akt 1", "Hilfe in drei Stufen"), ("akt", "Akt abschließen", "Verdacht versiegeln"),
-           *PB.NAV,
+           *PB.NAV, *PFB.NAV,
            ("ausweis", "Mein Ausweis", "Dienstgrad und Dienstnummer"), ("neu", "Neues Spiel", "Spielstand löschen")]
 SUSPECTS = [n for n, _a, _d in B.CAST if n != "Holger Brandner"]
 
@@ -371,7 +372,7 @@ page = f'''<!doctype html>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
-<style>{CSS}{PG.GAME_CSS}{PC.CSS}{PA2.CSS}{PA3.CSS}{PF.CSS}</style>
+<style>{CSS}{PG.GAME_CSS}{PC.CSS}{PA2.CSS}{PA3.CSS}{PF.CSS}{PFB.CSS}</style>
 </head>
 <body>
 <div class="wrap">
@@ -424,6 +425,7 @@ page = f'''<!doctype html>
 {"".join(PF.S.values())}
 {"".join(PU.S.values())}
 {"".join(PB.S.values())}
+{"".join(PFB.S.values())}
 {PG.game_html(SUSPECTS)}
 {PC.VIEW_HTML}
 </div>
@@ -438,6 +440,7 @@ page = f'''<!doctype html>
 {PF.js(SUSPECTS, B.PORTAL)}
 {PU.JS}
 {PB.JS}
+{PFB.js()}
 </body>
 </html>
 '''

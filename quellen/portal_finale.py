@@ -57,7 +57,8 @@ S["wertung"] = card("wertung", "Finale · Urteil und Beförderung", "Die Wertung
                     '<div id="wtBlue" hidden style="display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center">'
                     '<h3>Beförderung für Akte Blau</h3><p class="small">Akte Blau scannt diesen Code mit der Kamera-App des eigenen Handys.</p>'
                     '<div id="wtQr" class="qrbox"></div></div>'
-                    '<div id="wtMsg" class="msg" hidden></div>', "alle")
+                    '<div id="wtMsg" class="msg" hidden></div>'
+                    '<button type="button" data-view="feedback">2 Minuten Feedback geben</button>', "alle")
 
 S["lock4"] = card("lock4", "Finale · Die Anklage", "Noch versiegelt",
                   '<p>Das Finale öffnet sich auf diesem Handy, sobald ihr Akt 3 gelöst und euren Verdacht unter „Akt abschließen“ versiegelt habt.</p>'
