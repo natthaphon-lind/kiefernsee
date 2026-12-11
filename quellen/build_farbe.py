@@ -252,8 +252,60 @@ def photo(name, x, y, w, h=None, crop=None, border=True, caption=None):
         src = IMG + name   # JPEG direkt einbetten, hält das PDF klein
     c.drawImage(src, x, y, w, h)
     if caption:
-        c.setFont("Sans", 7.5); c.setFillGray(0.35); c.drawString(x, y - 16, caption); c.setFillGray(0)
+        c.setFont("Sans", 7.5); c.setFillGray(0.35); c.drawString(x, y - 16, caption)
+    c.setFillGray(0)
     return h
+
+
+def chat_export(x, y, w, rows, own, meta, photo_name=None, ph=150, own_label=None, size=8.6, lead=11.2, bottom=58):
+    """Chat als Ausdruck der Kriminaltechnik (Extraktionsbericht), optional mit Foto des Geräts oben links."""
+    c.setFillGray(0.2); c.rect(x, y - 18, w, 18, fill=1, stroke=0)
+    c.setFillGray(1); c.setFont("FormB", 8.2); c.drawString(x + 8, y - 12.5, "EXTRAKTIONSBERICHT · KRIMINALTECHNIK SEEBRÜCK")
+    c.drawRightString(x + w - 8, y - 12.5, "Seite 1/1"); c.setFillGray(0)
+    y -= 26
+    mx = x
+    if photo_name:
+        pw = ph * 1086 / 1448
+        photo(photo_name, x + 5, y - ph - 2, pw, ph)
+        mx = x + pw + 24
+    yy = y - 8
+    for k, v in meta:
+        c.setFont("FormB", 7.8); c.drawString(mx, yy, k.upper())
+        yy = text(mx + 70, yy, x + w - mx - 70, v, "Mono", 8.2, 10.6, gap=0) - 4
+    y = min(yy, y - ph - 14 if photo_name else yy) - 6
+    cz, ca = 44, 104
+    c.setFillColorRGB(0.88, 0.9, 0.93); c.rect(x, y - 15, w, 15, fill=1, stroke=0); c.setFillGray(0)
+    c.setFont("FormB", 7.6); c.drawString(x + 6, y - 10.5, "ZEIT"); c.drawString(x + cz + 6, y - 10.5, "ABSENDER"); c.drawString(x + cz + ca + 6, y - 10.5, "NACHRICHT")
+    y -= 15
+    k = 0
+    for who, t, msg in rows:
+        if t is None:
+            c.setFillColorRGB(0.95, 0.95, 0.95); c.rect(x, y - 13, w, 13, fill=1, stroke=0); c.setFillGray(0.3)
+            c.setFont("FormB", 7.4); c.drawString(x + 6, y - 9.5, who.title() if who.isupper() else who); c.setFillGray(0)
+            y -= 13; continue
+        deleted = msg.startswith("\U0001f6ab")
+        txt = "Diese Nachricht wurde gelöscht." if deleted else (noemo(msg) or "(Emoji)")
+        lines = simpleSplit(txt, "Form", size, w - cz - ca - 12)
+        rh = len(lines) * lead + 6
+        if k % 2:
+            c.setFillColorRGB(0.985, 0.985, 0.98); c.rect(x, y - rh, w, rh, fill=1, stroke=0); c.setFillGray(0)
+        c.setStrokeGray(0.85); c.setLineWidth(0.3); c.line(x, y - rh, x + w, y - rh)
+        c.setFont("Mono", 8); c.drawString(x + 6, y - lead + 1, t)
+        nm = (own_label or "Ich") + " (Gerät)" if who == own or who.startswith(own) else who
+        c.setFont("FormB" if who == own or who.startswith(own) else "Form", 7.8); c.drawString(x + cz + 6, y - lead + 1, nm[:24])
+        yy = y - lead + 1
+        for ln in lines:
+            if deleted:
+                c.setFillGray(0.45); c.setFont("SerifI", size)
+            else:
+                c.setFont("Form", size)
+            c.drawString(x + cz + ca + 6, yy, ln); yy -= lead
+        c.setFillGray(0)
+        y -= rh; k += 1
+    c.setStrokeGray(0.4); c.setLineWidth(0.6); c.rect(x, y, w, 0.1, fill=0, stroke=1)
+    if y < bottom:
+        print("WARNUNG chat_export zu lang:", round(y))
+    return y
 
 
 def form_table(x, y, w, rows, lw=150, size=9.6, lead=13):
@@ -745,29 +797,9 @@ def b2():
     flip(); akte_tab("blau")
     y = doc_head("B-2  ·  AKTE BLAU", "Chat „Kiefernsee Dauercamper“",
                  "Auszug aus der Gruppe, vom Handy von Angelika Wohlfahrt, Donnerstag bis Samstag")
-    x0, w0 = ML + 40, W - ML - MR - 110
-    c.setFillColorRGB(0.93, 0.90, 0.84); c.roundRect(x0 - 14, 46, w0 + 28, y - 38, 14, fill=1, stroke=0); c.setFillGray(0)
-    y -= 14
-    for who, t, msg in CHAT:
-        if t is None:
-            c.setFont("SansB", 7.5); c.setFillGray(0.4); c.drawCentredString(x0 + w0 / 2, y - 4, who); c.setFillGray(0)
-            y -= 15; continue
-        own = who.startswith("Angelika")
-        bw = w0 * 0.84
-        msg = noemo(msg)
-        ls = simpleSplit(msg, "Sans", 8.8, bw - 18)
-        bh = 19 + len(ls) * 10.8
-        bx = x0 + (w0 - bw if own else 0)
-        c.setFillColorRGB(*((0.85, 0.96, 0.78) if own else (1, 1, 1))); c.setStrokeColorRGB(0.8, 0.78, 0.72); c.setLineWidth(0.4)
-        c.roundRect(bx, y - bh, bw, bh, 7, fill=1, stroke=1); c.setFillGray(0)
-        nmcol = {"Marco": (0.8, 0.45, 0.1), "Siggi": (0.6, 0.2, 0.6), "Mark": (0.1, 0.5, 0.45),
-                 "Sven": (0.2, 0.35, 0.75), "Rita": (0.75, 0.2, 0.3)}.get(who.split()[0], (0.2, 0.5, 0.2))
-        fc(nmcol); c.setFont("SansB", 7.8); c.drawString(bx + 9, y - 11, "Ich" if own else who); c.setFillGray(0)
-        yy = y - 21
-        for l in ls:
-            c.setFont("Sans", 8.8); c.drawString(bx + 9, yy, l); yy -= 10.8
-        c.setFont("Sans", 7); c.setFillGray(0.4); c.drawRightString(bx + bw - 8, y - 11, t); c.setFillGray(0)
-        y -= bh + 4
+    chat_export(ML, y, W - ML - MR - 40, CHAT, "Angelika", [("Gerät", "Smartphone A. Wohlfahrt (Asservat B-15)"),
+                ("App", "Messenger · Gruppe „Kiefernsee Dauercamper“ (31 Mitglieder)"), ("Zeitraum", "Do 24.09. bis Sa 26.09., Auszug")],
+                photo_name="handy_angelika.jpg", ph=120, own_label="A. Wohlfahrt")
     new_page()
 
 
@@ -785,23 +817,8 @@ def b3():
              "Das Handy von Holger Brandner war nass, ließ sich aber auslesen. Die letzte Aktivität vor dem "
              "Tod ist eine Sprachnachricht an seinen Anwalt. Die Technik hat sie abgeschrieben. "
              "Die Aufnahme selbst liegt im Ermittlerportal.", "Serif", 10.6, 15) - 10
-    px, pw, ph = ML + 10, 210, 380
-    py = y - ph
-    c.setFillGray(0.12); c.roundRect(px, py, pw, ph, 26, fill=1, stroke=0)
-    c.setFillGray(0.96); c.roundRect(px + 10, py + 14, pw - 20, ph - 28, 18, fill=1, stroke=0)
-    c.setFillColorRGB(0.82, 0.9, 0.86); c.rect(px + 10, py + ph - 70, pw - 20, 42, fill=1, stroke=0); c.setFillGray(0)
-    c.setFont("SansB", 10); c.drawString(px + 24, py + ph - 48, "Dr. Kessler (Kanzlei)")
-    c.setFont("Sans", 7.5); c.drawString(px + 24, py + ph - 60, "zuletzt online Fr 23:58")
-    by = py + ph - 140
-    c.setFillColorRGB(0.85, 0.96, 0.78); c.roundRect(px + 40, by, pw - 64, 46, 10, fill=1, stroke=0); c.setFillColorRGB(0.2, 0.45, 0.3)
-    p = c.beginPath(); p.moveTo(px + 54, by + 14); p.lineTo(px + 54, by + 32); p.lineTo(px + 68, by + 23); p.close()
-    c.drawPath(p, fill=1, stroke=0)
-    random.seed(2)
-    for k in range(22):
-        hgt = 3 + random.random() * 14
-        c.rect(px + 76 + k * 4, by + 23 - hgt / 2, 2, hgt, fill=1, stroke=0)
-    c.setFont("Sans", 7); c.drawString(px + 76, by + 5, "0:19"); c.drawRightString(px + pw - 30, by + 5, "23:41 ✓✓")
-    c.setFont("SansB", 7.5); c.setFillGray(0.4); c.drawCentredString(px + pw / 2, by + 60, "FREITAG"); c.setFillGray(0)
+    ph = 360; pw = ph * 1086 / 1448; px = ML + 5
+    photo("handy_opfer.jpg", px, y - ph, pw, ph, caption="Lichtbild: Handy des Opfers aus dem Tretboot")
     qx = px + pw + 30
     qw = W - MR - 20 - qx
     c.setFont("SansB", 12); c.drawString(qx, y - 30, "Abschrift der Technik")
