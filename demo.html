@@ -101,7 +101,7 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
   async function lamp(f,cv,path){ var pts=[]; for(var i=1;i<path.length;i++){ var a=path[i-1],b=path[i]; for(var k=1;k<=10;k++) pts.push([a[0]+(b[0]-a[0])*k/10,a[1]+(b[1]-a[1])*k/10]); for(var h=0;h<(path[i][2]||0);h++) pts.push(b) } await pointer(f,cv,pts) }
   // Ton der Handys an den Schalter koppeln, letzte Aufnahme merken
   function hook(f){ try{ var w=f.contentWindow, P=w.HTMLMediaElement.prototype; if(P.__demo) return; var orig=P.play; P.__demo=1;
-    P.play=function(){ w.__last=this; if(mute()){ return Promise.resolve() } return orig.apply(this,arguments) } }catch(e){} }
+    P.play=function(){ if(this.tagName==="VIDEO") return orig.apply(this,arguments); w.__last=this; if(mute()){ return Promise.resolve() } return orig.apply(this,arguments) } }catch(e){} }
   async function waitAudio(f,maxMs){ if(!snd()) { await sleep(2500); return } var w=f.contentWindow; await sleep(600); var a=w.__last, t=0;
     while(a&&!a.ended&&!a.paused&&t<(maxMs||40000)){ if(stopFlag) { a.pause(); throw "stop" } if(paused){ a.pause(); while(paused){ await sleep(200) } a.play().catch(function(){}) } await new Promise(function(r){setTimeout(r,200)}); t+=200 } await sleep(800) }
   async function audio(f,sec){ var a=el(f,"#v-"+sec+" audio"); if(!a) return; into(f,a); flash(a);

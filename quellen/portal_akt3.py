@@ -48,7 +48,7 @@ clips = "".join(f'<button type="button" class="clip" data-clip="{i}"><b class="m
 S["b13"] = card("b13", "B-13 · Clips der Nacht 25./26.09.", "Novas Van-Kamera",
                 f"<p>{E(A.CAM_INTRO)}</p><p><i>{E(A.CAM_NOVA)}</i></p>"
                 f'<div class="clips">{clips}</div>'
-                '<div class="camwrap"><canvas id="camCv" width="640" height="384" aria-label="Videobild der Van-Kamera"></canvas>'
+                '<div class="camwrap"><video id="camVid" playsinline muted preload="none" poster="video/b13-standbild.jpg" aria-label="Videobild der Van-Kamera"></video>'
                 '<p id="camCap" class="small">Tippt auf einen Clip.</p></div>'
                 '<h3>Echte Uhrzeit eintragen</h3><p>Wann ist die kleine Person mit dem roten Gegenstand <b>wirklich</b> vorbeigelaufen?</p>'
                 '<form id="camForm" class="pinrow"><label for="camT">Uhrzeit (z. B. 23:45)</label>'
@@ -122,7 +122,7 @@ CSS = r"""
 .clip{display:flex;flex-direction:column;align-items:flex-start;background:#13201a;color:#9fe3a6;border:1px solid #2c4a35;border-radius:6px;padding:8px}
 .clip[aria-pressed=true]{outline:2px solid #9fe3a6}
 .clip .small{color:#7fb98a}
-.camwrap{display:flex;flex-direction:column;gap:6px} #camCv{width:100%;height:auto;border-radius:6px;background:#0b140e}
+.camwrap{display:flex;flex-direction:column;gap:6px} #camVid{width:100%;aspect-ratio:16/9;height:auto;border-radius:6px;background:#0b140e;object-fit:cover}
 ol.durch{display:flex;flex-direction:column;gap:10px;padding-left:18px} ol.durch ul{padding-left:18px;margin:4px 0 0}
 .phone.lock{background:#1d3a2b} .lockclock{color:#fff;font-size:40px;font-weight:700;text-align:center;font-family:var(--f-display)}
 .pindots{display:flex;gap:12px;justify-content:center;min-height:16px} .pindots i{width:12px;height:12px;border-radius:50%;border:2px solid #fff;display:block}
@@ -184,42 +184,14 @@ JS = r'''<script>
     $("kjMsg").hidden=true; kjShow(v); if(v==="3102"){ setP("kasse"); unlockTile("r15") } });
   if(getP().kasse){ unlockTile("r15") }
 
-  // ---------- Van-Kamera (B-13): gezeichnete Nachtsicht-Clips ----------
-  var CL='''+json.dumps([list(x) for x in A.CAM_CLIPS], ensure_ascii=False)+r''', cc=$("camCv").getContext("2d"), anim=0, cur=-1;
-  function noise(){ for(var i=0;i<500;i++){ var g=40+Math.random()*80; cc.fillStyle="rgba("+(g*0.5|0)+","+(g|0)+","+(g*0.6|0)+",0.35)"; cc.fillRect(Math.random()*640,Math.random()*384,2,2) } }
-  function scene(){
-    var g=cc.createLinearGradient(0,0,0,384); g.addColorStop(0,"#0d1a12"); g.addColorStop(0.45,"#1a3122"); g.addColorStop(1,"#22402b"); cc.fillStyle=g; cc.fillRect(0,0,640,384);
-    cc.fillStyle="#2c5638"; cc.fillRect(0,150,640,8);                       // See-Kante
-    cc.fillStyle="#132a1c"; cc.fillRect(0,0,640,150);                        // See
-    cc.fillStyle="#3a6a46"; cc.beginPath(); cc.moveTo(250,384); cc.lineTo(330,158); cc.lineTo(360,158); cc.lineTo(470,384); cc.fill();   // Weg
-    cc.fillStyle="#4d8a5a"; cc.fillRect(325,120,90,8); cc.fillRect(405,120,6,38);   // Steg links oben
-    cc.fillStyle="#6fbf7d"; cc.font="bold 13px monospace"; cc.fillText("← Parzellen 1–9",18,250); cc.fillText("Steg →",520,140);
-    cc.fillStyle="#365f41"; cc.fillRect(40,170,14,80); cc.fillStyle="rgba(190,255,190,.25)"; cc.beginPath(); cc.arc(47,168,26,0,7); cc.fill();   // Laterne
-  }
-  function person(x,y,s,opt){ cc.save(); cc.translate(x,y); cc.scale(s,s); cc.fillStyle=opt.col||"#a9e3b1";
-    cc.beginPath(); cc.arc(0,-62,9,0,7); cc.fill(); cc.fillRect(-9,-52,18,34); cc.fillRect(-8,-18,6,22); cc.fillRect(2,-18,6,22);
-    if(opt.bag){ cc.fillStyle="#c84a3a"; cc.fillRect(-16,-46,12,18) }
-    if(opt.lamp){ cc.fillStyle="rgba(230,255,220,.55)"; cc.beginPath(); cc.moveTo(10,-34); cc.lineTo(60,-10); cc.lineTo(60,-50); cc.fill() }
-    if(opt.tool){ cc.fillStyle="#8fbf95"; cc.fillRect(10,-30,16,10) }
-    cc.restore() }
-  function draw(i,t){
-    var k=CL[i][2]; scene();
-    if(k==="man_in"||k==="man_out"){ var p=k==="man_in"?t:1-t; person(560-p*120,330,1.5,{tool:true}); cc.fillStyle="#244a31"; cc.fillRect(580,200,60,140) }
-    if(k==="guard"){ person(300+t*60,340-t*170,1.2-t*0.6,{lamp:true}) }
-    if(k==="small_to"){ person(300+t*60,340-t*170,0.95-t*0.5,{lamp:true}) }
-    if(k==="small_back"){ var u=1-t; person(330+u*20-t*250,180+t*170,0.5+t*0.55,{bag:true}) }
-    if(k==="dog"){ person(310+t*40,330-t*160,1.1-t*0.55,{}); cc.fillStyle="#b7e8bd"; var dx=330+t*70, dy=t<0.7?(320-t*230):(160-(t-0.7)*40-Math.sin((t-0.7)*10)*30); cc.fillRect(dx,dy,22,10);
-      if(t>0.85){ cc.strokeStyle="#d9ffe0"; cc.beginPath(); cc.arc(420,140,8+(t-0.85)*90,0,7); cc.stroke() } }
-    noise();
-    cc.fillStyle="#b6f5bd"; cc.font="bold 16px monospace"; cc.fillText("CAM1  25-09  "+CL[i][0]+":"+("0"+Math.floor(10+t*40)).slice(-2),14,24);
-    cc.fillStyle="#e33"; cc.beginPath(); cc.arc(620,18,6,0,7); cc.fill();
-  }
-  function play(i){ cur=i; if(anim) cancelAnimationFrame(anim); var t0=performance.now();
+  // ---------- Van-Kamera (B-13): echte Nachtsicht-Clips (video/b13-clipN.mp4, Uhrzeit eingebrannt) ----------
+  var CL='''+json.dumps([list(x) for x in A.CAM_CLIPS], ensure_ascii=False)+r''', cv=$("camVid");
+  function play(i){
     document.querySelectorAll(".clip").forEach(function(b){ b.setAttribute("aria-pressed", +b.getAttribute("data-clip")===i?"true":"false") });
     $("camCap").textContent="CAM1 "+CL[i][0]+" · "+CL[i][1];
-    (function f(now){ var t=Math.min(1,(now-t0)/3500); draw(i,t); if(t<1) anim=requestAnimationFrame(f) })(t0) }
+    cv.src="video/b13-clip"+(i+1)+".mp4"; cv.currentTime=0; var pr=cv.play(); if(pr&&pr.catch) pr.catch(function(){}) }
+  cv.addEventListener("click",function(){ if(cv.src){ if(cv.paused){ if(cv.ended) cv.currentTime=0; cv.play() } else cv.pause() } });
   document.querySelectorAll(".clip").forEach(function(b){ b.addEventListener("click",function(){ play(+b.getAttribute("data-clip")) }) });
-  scene(); noise(); cc.fillStyle="#b6f5bd"; cc.font="bold 16px monospace"; cc.fillText("CAM1  ▶ Clip wählen",14,24);
   var camBad=0;
   function camOpen(){ unlockTile("b13"); $("camOpen").hidden=false; $("camForm").hidden=true; $("camMsg").hidden=true }
   $("camForm").addEventListener("submit",function(e){ e.preventDefault(); var v=($("camT").value||"").replace(/\D/g,"").replace(/^0+/,"");
