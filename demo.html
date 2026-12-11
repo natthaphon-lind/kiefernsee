@@ -53,9 +53,9 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
 </div>
 <div class="cap"><span id="chap" class="chap"></span><span id="stepno" class="stepno"></span><span id="who" class="who beide">DEMO</span><span id="capTxt">Links das Handy von Akte Rot, rechts das von Akte Blau, in der Mitte das aufgeschlagene Buch. Tippt auf „Ablauf vorspielen“: Claudia (Rot) und Mike (Blau) spielen den ganzen Fall – Übungsfall, Akt 1 bis 3 und das Finale. Oder spielt selbst mit beiden Handys.</span></div>
 <main>
-<div class="phone rot"><div class="lab">◆ HANDY AKTE ROT</div><div class="frame"><iframe id="fRot" src="index.html?slot=demorot&v=19" title="Handy Akte Rot"></iframe></div></div>
+<div class="phone rot"><div class="lab">◆ HANDY AKTE ROT</div><div class="frame"><iframe id="fRot" src="index.html?slot=demorot&v=20" title="Handy Akte Rot"></iframe></div></div>
 <div class="book"><div class="lab" id="bookLab">Das Buch · Titel</div><div class="img"><img id="bookImg" src="demo/s-001.jpg" alt="Aufgeschlagene Doppelseite des Buchs"></div></div>
-<div class="phone blau"><div class="lab">● HANDY AKTE BLAU</div><div class="frame"><iframe id="fBlau" src="index.html?slot=demoblau&v=19" title="Handy Akte Blau"></iframe></div></div>
+<div class="phone blau"><div class="lab">● HANDY AKTE BLAU</div><div class="frame"><iframe id="fBlau" src="index.html?slot=demoblau&v=20" title="Handy Akte Blau"></iframe></div></div>
 </main>
 <script>
 (function(){
@@ -274,8 +274,10 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
     cap("blau","Mike scannt den Beförderungs-Code vom Handy der Spielleitung. (In der Demo wird der Scan nachgestellt.)"); await scrollIn(R,"#wtBlue"); await sleep(2500);
     var code=R.contentWindow.__kcode.enc(0,Math.min(7,bs),42); B.contentWindow.location.hash="#st="+code; await waitFor(function(){ return !el(B,"#wtMsg",true).hidden },5000); await sleep(1000);
     msgOk(B,"#wtMsg","ok"); await scrollIn(B,"#wtMsg"); await sleep(4500);
-    cap("beide","Beide sind befördert – der Dienstgrad steht auf dem Ausweis und zählt über alle Fälle der Reihe weiter. Seite 90: ein letzter Brief von Wendland. Fall gelöst!"); book(90);
+    cap("beide","Beide sind befördert – der Dienstgrad steht auf dem Ausweis und zählt über alle Fälle der Reihe weiter. Fall gelöst!"); book(90);
     await view(R,"ausweis"); await view(B,"ausweis"); await sleep(6000);
+    cap("beide","Zum Schluss der Epilog in der Web-App: Wendlands Brief, ein Dankeschön an euch Ermittler – und ein erster Blick auf den nächsten Fall.");
+    await view(R,"epilog"); await view(B,"epilog"); await sleep(5000); await scrollIn(R,"#v-epilog .card"); await scrollIn(B,"#v-epilog .card"); await sleep(7000);
   }
   var CHAPTERS=[uebung,akt1,akt2,akt3,finale];
 
