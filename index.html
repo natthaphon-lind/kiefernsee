@@ -534,6 +534,7 @@ ol.durch{display:flex;flex-direction:column;gap:10px;padding-left:18px} ol.durch
   function rawDed(a){var d=G.ded[a]||{c:0,h:0};return d.c*2+d.h}
   function ded(a){var r=rawDed(a);return (G.bonus&&G.bonus.a===a)?Math.max(0,r-1):r}
   function sealed(a){return !!G.seal[a]}
+  function pts(a,extra){return Math.max(0,START-ded(a)-(extra||0))}   // nie unter 0
   function unlocked(){var a=1;while(a<MAXACT&&G.seal[a])a++;return a}
   function cur(){var a=1;while(a<MAXACT&&G.seal[a]&&(G.solved[a+1]||(G.go&&G.go[a])||(role()==="rot"&&G.blue[a])))a++;return a}
   function dedAll(){var t=0;for(var a=1;a<=MAXACT;a++)t+=ded(a);return t}
@@ -556,10 +557,10 @@ ol.durch{display:flex;flex-direction:column;gap:10px;padding-left:18px} ol.durch
     var u=unlocked();
     var A=unlocked();
     if(r==="rot"){ var parts=[];
-      for(var a=1;a<A;a++){ parts.push("Akt "+a+": "+(START-ded(a)-(G.blue[a]?G.blue[a].d:0))+" von "+START+(G.blue[a]?"":" (Akte Blau fehlt noch)")) }
-      el.textContent="Akt "+A+": "+(START-ded(A)-(G.blue[A]?G.blue[A].d:0))+" von "+START+" Punkten";
+      for(var a=1;a<A;a++){ parts.push("Akt "+a+": "+pts(a,G.blue[a]?G.blue[a].d:0)+" von "+START+(G.blue[a]?"":" (Akte Blau fehlt noch)")) }
+      el.textContent="Akt "+A+": "+pts(A,G.blue[A]?G.blue[A].d:0)+" von "+START+" Punkten";
       sub.textContent="Teamstand"+(parts.length?" · "+parts.join(" · "):"")+(G.blue[A]?"":" · Abzüge von Akte Blau kommen am Ende des Akts dazu"); }
-    else { el.textContent="Akt "+A+": "+(START-ded(A))+" von "+START+" Punkten"; sub.textContent="Nur die Abzüge auf diesem Handy · am Ende des Akts gehen sie an Akte Rot"; }
+    else { el.textContent="Akt "+A+": "+pts(A)+" von "+START+" Punkten"; sub.textContent="Nur die Abzüge auf diesem Handy · am Ende des Akts gehen sie an Akte Rot"; }
   }
 
   // ---------- Code-Prüfung und Hinweise anbinden ----------
@@ -599,7 +600,7 @@ ol.durch{display:flex;flex-direction:column;gap:10px;padding-left:18px} ol.durch
     }
     var ts=$("teamSum"), lines=[], run=0;
     if(r==="rot"){
-      for(var a=1;a<=MAXACT;a++){ var b=G.blue[a]; if(!b) continue; var p=START-ded(a)-b.d; run+=p;
+      for(var a=1;a<=MAXACT;a++){ var b=G.blue[a]; if(!b) continue; var p=pts(a,b.d); run+=p;
         lines.push("🔒 Akt "+a+": Verdacht von "+esc(who("Blau",b.n))+" gespeichert. Abzüge: "+esc(myName()||"Rot")+" "+ded(a)+", "+esc(b.n||"Blau")+" "+b.d+" · <b>"+p+" von "+START+" Punkten</b>") }
       if(G.blue[ACT]) lines.push(s?(ACT<MAXACT?"Beide Verdachte für Akt "+ACT+" sind versiegelt. Weiter geht es mit Akt "+(ACT+1)+" – die neuen Akten sind jetzt offen.":"Beide Verdachte sind versiegelt. Die Siegel öffnen sich nach dem Verhör. Weiter geht es im Buch mit dem Finale ab Seite 75 – „Die Anklage“ ist jetzt offen."):"Jetzt noch deinen eigenen Verdacht oben versiegeln.");
       else if(s) lines.push("Jetzt den QR-Code von Akte Blau für Akt "+ACT+" scannen.");
@@ -802,8 +803,8 @@ ol.durch{display:flex;flex-direction:column;gap:10px;padding-left:18px} ol.durch
   $("uvForm").addEventListener("submit",function(e){ e.preventDefault(); var v=($("uvPin").value||"").replace(/\D/g,""), m=$("uvMsg"); m.hidden=false;
     if(v==="1996"){ setP("uv"); uvOpen(); return }
     m.className="msg bad"; if(v.length!==4){ m.textContent="Der Code hat genau 4 Ziffern."; return }
-    uvTries++; var pen = uvTries>1; if(pen && window.__kgame) window.__kgame.penalty(2);
-    m.textContent = "Der Kasten piept zweimal. Falscher Code"+(pen?" (−1 Punkt)":" – der nächste Fehlversuch kostet 1 Punkt")+". Welches Jahr meint Herr Lenz? Fragt Akte Blau nach der Chronik."; });
+    uvTries++; var pen = true; if(window.__kgame) window.__kgame.penalty(2);
+    m.textContent = "Der Kasten piept zweimal. Falscher Code"+" (−1 Punkt)"+". Welches Jahr meint Herr Lenz? Fragt Akte Blau nach der Chronik."; });
   if(getP().uv) uvOpen();
 
   // ---------- Karte antippen (R-10) ----------
@@ -904,7 +905,7 @@ ol.durch{display:flex;flex-direction:column;gap:10px;padding-left:18px} ol.durch
     $("kjOut").innerHTML=h }
   $("kjForm").addEventListener("submit",function(e){ e.preventDefault(); var v=($("kjNr").value||"").replace(/\D/g,"");
     if(v.length!==4){ msg("kjMsg",false,"Die Artikelnummer hat 4 Ziffern."); return }
-    if(!ART[v]){ kjBad++; var p=kjBad>1; if(p) pen(); msg("kjMsg",false,"Artikel "+v+" ist in der Kasse nicht angelegt."+(p?" (−1 Punkt)":" Der erste Fehlversuch ist frei.")); return }
+    if(!ART[v]){ kjBad++; var p=true; pen(); msg("kjMsg",false,"Artikel "+v+" ist in der Kasse nicht angelegt."+" (−1 Punkt)"); return }
     $("kjMsg").hidden=true; kjShow(v); if(v==="3102"){ setP("kasse"); unlockTile("r15") } });
   if(getP().kasse){ unlockTile("r15") }
 
@@ -948,8 +949,8 @@ ol.durch{display:flex;flex-direction:column;gap:10px;padding-left:18px} ol.durch
   function camOpen(){ unlockTile("b13"); $("camOpen").hidden=false; $("camForm").hidden=true; $("camMsg").hidden=true }
   $("camForm").addEventListener("submit",function(e){ e.preventDefault(); var v=($("camT").value||"").replace(/\D/g,"").replace(/^0+/,"");
     if(v==="11"){ setP("cam"); camOpen(); return }
-    camBad++; var p=camBad>1; if(p) pen();
-    msg("camMsg",false,(v==="2311"?"Das ist die Uhrzeit der Kamera. Stimmt deren Uhr? ":"Das passt nicht. ")+"Sucht einen Clip, dessen echte Uhrzeit ihr aus einer anderen Akte kennt."+(p?" (−1 Punkt)":" Der erste Fehlversuch ist frei.")) });
+    camBad++; var p=true; pen();
+    msg("camMsg",false,(v==="2311"?"Das ist die Uhrzeit der Kamera. Stimmt deren Uhr? ":"Das passt nicht. ")+"Sucht einen Clip, dessen echte Uhrzeit ihr aus einer anderen Akte kennt."+" (−1 Punkt)") });
   if(getP().cam) camOpen();
 
   // ---------- Handy-PIN (B-15) ----------
@@ -959,8 +960,8 @@ ol.durch{display:flex;flex-direction:column;gap:10px;padding-left:18px} ol.durch
   ["1","2","3","4","5","6","7","8","9","","0",""].forEach(function(k){ var b=document.createElement("button"); b.type="button"; b.textContent=k; if(!k){ b.style.visibility="hidden" }
     b.addEventListener("click",function(){ if(pin.length>=6) return; pin+=k; dots();
       if(pin.length===6){ if(pin===PIN){ setP("pin"); pinOpen(); return }
-        pinBad++; var p=pinBad>2; if(p) pen();
-        msg("pinMsg",false,"Falsche PIN."+(p?" (−1 Punkt)":(pinBad===1?" Noch 2 freie Versuche.":" Noch 1 freier Versuch.")));
+        pinBad++; var p=true; pen();
+        msg("pinMsg",false,"Falsche PIN."+" (−1 Punkt)");
         setTimeout(function(){ pin=""; dots() },500) } });
     $("pinKeys").appendChild(b) });
   $("pinDel").addEventListener("click",function(){ pin=pin.slice(0,-1); dots() });
@@ -1063,7 +1064,7 @@ ol.durch{display:flex;flex-direction:column;gap:10px;padding-left:18px} ol.durch
     if(!S.done||role()!=="rot"||!GS){ $("wtWait").hidden=false; out.hidden=true; $("wtBlue").hidden=true;
       if(role()==="blau") $("wtWait").textContent="Die Wertung macht Akte Rot. Scannt dort den Beförderungs-Code mit der Kamera-App eures Handys."; return }
     $("wtWait").hidden=true; out.hidden=false;
-    var pts=[]; for(var a=1;a<=3;a++){ pts.push(10-G.dedAct(a)-(GS.blue[a]?GS.blue[a].d:0)) } pts.push(finPts());
+    var pts=[]; for(var a=1;a<=3;a++){ pts.push(Math.max(0,10-G.dedAct(a)-(GS.blue[a]?GS.blue[a].d:0))) } pts.push(finPts());
     var avg=pts.reduce(function(x,y){return x+y},0)/pts.length;
     var A=S.ank, t={solved:A.taeter===ANK[0][1], how:A.hergang===ANK[1][1], why:A.motiv===ANK[2][1], bonus:A.bonus===ANK[3][1], pts:avg>=7};
     var team=(t.solved?1:0)+(t.how?1:0)+(t.bonus?1:0)+(t.pts?1:0);

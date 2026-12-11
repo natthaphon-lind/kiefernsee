@@ -79,6 +79,7 @@ def game_js(suspects, portal):
   function rawDed(a){var d=G.ded[a]||{c:0,h:0};return d.c*2+d.h}
   function ded(a){var r=rawDed(a);return (G.bonus&&G.bonus.a===a)?Math.max(0,r-1):r}
   function sealed(a){return !!G.seal[a]}
+  function pts(a,extra){return Math.max(0,START-ded(a)-(extra||0))}   // nie unter 0
   function unlocked(){var a=1;while(a<MAXACT&&G.seal[a])a++;return a}
   function cur(){var a=1;while(a<MAXACT&&G.seal[a]&&(G.solved[a+1]||(G.go&&G.go[a])||(role()==="rot"&&G.blue[a])))a++;return a}
   function dedAll(){var t=0;for(var a=1;a<=MAXACT;a++)t+=ded(a);return t}
@@ -101,10 +102,10 @@ def game_js(suspects, portal):
     var u=unlocked();
     var A=unlocked();
     if(r==="rot"){ var parts=[];
-      for(var a=1;a<A;a++){ parts.push("Akt "+a+": "+(START-ded(a)-(G.blue[a]?G.blue[a].d:0))+" von "+START+(G.blue[a]?"":" (Akte Blau fehlt noch)")) }
-      el.textContent="Akt "+A+": "+(START-ded(A)-(G.blue[A]?G.blue[A].d:0))+" von "+START+" Punkten";
+      for(var a=1;a<A;a++){ parts.push("Akt "+a+": "+pts(a,G.blue[a]?G.blue[a].d:0)+" von "+START+(G.blue[a]?"":" (Akte Blau fehlt noch)")) }
+      el.textContent="Akt "+A+": "+pts(A,G.blue[A]?G.blue[A].d:0)+" von "+START+" Punkten";
       sub.textContent="Teamstand"+(parts.length?" · "+parts.join(" · "):"")+(G.blue[A]?"":" · Abzüge von Akte Blau kommen am Ende des Akts dazu"); }
-    else { el.textContent="Akt "+A+": "+(START-ded(A))+" von "+START+" Punkten"; sub.textContent="Nur die Abzüge auf diesem Handy · am Ende des Akts gehen sie an Akte Rot"; }
+    else { el.textContent="Akt "+A+": "+pts(A)+" von "+START+" Punkten"; sub.textContent="Nur die Abzüge auf diesem Handy · am Ende des Akts gehen sie an Akte Rot"; }
   }
 
   // ---------- Code-Prüfung und Hinweise anbinden ----------
@@ -144,7 +145,7 @@ def game_js(suspects, portal):
     }
     var ts=$("teamSum"), lines=[], run=0;
     if(r==="rot"){
-      for(var a=1;a<=MAXACT;a++){ var b=G.blue[a]; if(!b) continue; var p=START-ded(a)-b.d; run+=p;
+      for(var a=1;a<=MAXACT;a++){ var b=G.blue[a]; if(!b) continue; var p=pts(a,b.d); run+=p;
         lines.push("🔒 Akt "+a+": Verdacht von "+esc(who("Blau",b.n))+" gespeichert. Abzüge: "+esc(myName()||"Rot")+" "+ded(a)+", "+esc(b.n||"Blau")+" "+b.d+" · <b>"+p+" von "+START+" Punkten</b>") }
       if(G.blue[ACT]) lines.push(s?(ACT<MAXACT?"Beide Verdachte für Akt "+ACT+" sind versiegelt. Weiter geht es mit Akt "+(ACT+1)+" – die neuen Akten sind jetzt offen.":"Beide Verdachte sind versiegelt. Die Siegel öffnen sich nach dem Verhör. Weiter geht es im Buch mit dem Finale ab Seite 75 – „Die Anklage“ ist jetzt offen."):"Jetzt noch deinen eigenen Verdacht oben versiegeln.");
       else if(s) lines.push("Jetzt den QR-Code von Akte Blau für Akt "+ACT+" scannen.");

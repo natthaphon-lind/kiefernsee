@@ -85,7 +85,7 @@ def howto():
     c.setFillColorRGB(0.99, 0.95, 0.85); c.roundRect(B.ML, y - 96, B.W - B.ML - B.MR, 96, 6, fill=1, stroke=0); c.setFillGray(0)
     c.setFont("SansB", 11.5); c.drawString(B.ML + 14, y - 22, "Fehlversuche kosten Punkte")
     B.text(B.ML + 14, y - 40, B.W - B.ML - B.MR - 28,
-           "Der erste Fehlversuch in einem Rätsel ist frei, jeder weitere kostet 1 Punkt. Wer rät, statt zu ermitteln, zahlt drauf. "
+           "Jeder Fehlversuch in einem Rätsel kostet 1 Punkt. Wer rät, statt zu ermitteln, zahlt drauf. Unter 0 fällt kein Akt. "
            "Und denkt daran: Kamera und Kasse lügen nicht – aber ihre Uhren können falsch gehen.", "Serif", 10.2, 14.2)
     B.new_page()
 
