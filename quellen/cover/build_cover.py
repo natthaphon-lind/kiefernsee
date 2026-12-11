@@ -5,6 +5,7 @@ Aufruf: python3 build_cover.py <arbeitsordner> <ausgabe.pdf>   (GUIDES=1 zeichne
 
 Arbeitsordner braucht:
   cover_v2_x4.png   Vorderseite, mit upscale.py (Real-ESRGAN x4plus, ncnn/CPU) aus cover_v2.jpg (1082x1400) hochskaliert
+  (app_screen.png liegt neben diesem Skript, neu erzeugen mit: node app_screenshot.js ../../index.html app_screen.png)
   sp-020.png, sp-021.png   Buchseiten 20/21 als Beispiel-Doppelseite (pdftoppm -f 20 -l 21 -r 150 -png <Innenteil.pdf> sp)
 Bei neuer Seitenzahl PAGES anpassen: Rücken = Seiten x 0,002252 in.
 """
@@ -63,6 +64,13 @@ front.paste(tmp.crop((cut, 0, cut + fw, fh - SHIFT)), (0, SHIFT))
 front.paste(tmp.crop((cut, 0, cut + fw, SHIFT)).transpose(Image.FLIP_TOP_BOTTOM), (0, 0))  # nur im Beschnitt
 front = front.filter(ImageFilter.UnsharpMask(radius=1.2, percent=40, threshold=2))
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import front_extras as fx                       # Eyecatcher, Seefoto, App-Screenshot (Harry 11.12.)
+fx.FONTS = FONTS
+fx.fix_prints(front)
+fx.phone_screen(front, os.path.join(os.path.dirname(os.path.abspath(__file__)), "app_screen.png"))
+fx.sticker(front)
+
 
 def engrave(img, txt, cx, cy, height, angle):
     """Bonus-Rätsel: Nummer in das Vorhängeschloss gravieren (dunkle Kerbe + helle Kante)."""
@@ -80,7 +88,10 @@ def engrave(img, txt, cx, cy, height, angle):
 
 
 # Bonus „Der Umschlag“: Anfang der Schloss-Nummer 47319 (Rest „…19“ steht hinten mit Bleistift)
-engrave(front, "Nr. 473", *[float(v) for v in os.environ.get("LOCK", "1050,2915").split(",")], 34, -8.5)
+fx.worn_engrave(front, "Nr. 473", *[float(v) for v in os.environ.get("LOCK", "1050,2915").split(",")], 34, -8.5,
+                FONTS + "LiberationSans-Bold.ttf")   # abgegriffen, Schloss soll benutzt wirken
+BAR_PX = round(float(os.environ.get("BAR_H", "61")) / 72 * DPI)
+fx.info_bar(front, fh - BAR_PX)                  # Spielschachtel-Leiste: 2 Spieler · ca. 3 Stunden · 12+ · Buch + Handy
 front.save(WORK + "front_300dpi.jpg", quality=95, subsampling=0, dpi=(DPI, DPI))
 c.drawImage(WORK + "front_300dpi.jpg", SPINE_R, 0, front_w_in * IN, H)
 
@@ -97,43 +108,12 @@ c.drawImage(WORK + "back_bg_300dpi.jpg", 0, 0, (TRIM_W + BLEED) * IN, H)
 # Navy-Leiste unten wie auf der Vorderseite (läuft über den Rücken)
 BAR_H = float(os.environ.get("BAR_H", "61"))
 c.setFillColorRGB(*NAVY)
-c.rect(0, 0, W, BAR_H, fill=1, stroke=0)
+c.rect(0, 0, SPINE_R, BAR_H, fill=1, stroke=0)   # Vorderseite: Leiste steckt schon im Bild (front_extras.info_bar)
 c.saveState()                                   # weicher Übergang oben
 for i in range(8):
     c.setFillColorRGB(*NAVY, alpha=0.5 - i * 0.06); c.rect(SPINE_R, BAR_H + i, W - SPINE_R, 1, fill=1, stroke=0)
 c.restoreState()
 
-
-def icon(kind, x, y, s):
-    """Einfache Linien-Icons, x/y = linke untere Ecke, s = Größe."""
-    c.saveState(); c.setStrokeColorRGB(1, 1, 1); c.setFillColorRGB(1, 1, 1); c.setLineWidth(s * 0.13)
-    c.setLineCap(1)
-    if kind == "ohr":
-        p = c.beginPath(); p.arc(x + s * 0.08, y + s * 0.2, x + s * 0.92, y + s * 1.05, 0, 180); c.drawPath(p, stroke=1, fill=0)
-        c.roundRect(x, y, s * 0.26, s * 0.5, s * 0.08, fill=1, stroke=0)
-        c.roundRect(x + s * 0.74, y, s * 0.26, s * 0.5, s * 0.08, fill=1, stroke=0)
-    elif kind == "handy":
-        c.setLineWidth(s * 0.11); c.roundRect(x + s * 0.2, y, s * 0.55, s, s * 0.1, fill=0, stroke=1)
-        c.circle(x + s * 0.475, y + s * 0.12, s * 0.05, fill=1, stroke=0)
-    elif kind == "lupe":
-        c.circle(x + s * 0.4, y + s * 0.6, s * 0.3, fill=0, stroke=1)
-        c.setLineWidth(s * 0.2); c.line(x + s * 0.62, y + s * 0.38, x + s * 0.95, y + s * 0.05)
-    c.restoreState()
-
-
-# Leiste Vorderseite (Vektor, ersetzt die Bildleiste)
-FS = 15.5
-items = [("ohr", "Zeugen anhören"), ("handy", "Spuren am Handy"), ("lupe", "Täter überführen")]
-isz, igap, sep = 15, 6, 22
-tot = sum(isz + igap + pdfmetrics.stringWidth(t, "LoraB", FS) for _, t in items) + sep * 2
-fx = SPINE_R + (TRIM_W * IN - tot) / 2
-by = B + (BAR_H - B) / 2 - FS * 0.34
-for k, (ic, t) in enumerate(items):
-    icon(ic, fx, by - 2, isz); fx += isz + igap
-    c.setFillColorRGB(1, 1, 1); c.setFont("LoraB", FS); c.drawString(fx, by, t)
-    fx += pdfmetrics.stringWidth(t, "LoraB", FS)
-    if k < 2:
-        c.circle(fx + sep / 2, by + FS * 0.3, 1.8, fill=1, stroke=0); fx += sep
 
 # ---------- Buchrücken ----------
 c.setFillColorRGB(*NAVY)
