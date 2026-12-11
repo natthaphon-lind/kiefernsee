@@ -69,7 +69,8 @@ import front_extras as fx                       # Eyecatcher, Seefoto, App-Scree
 fx.FONTS = FONTS
 fx.fix_prints(front, os.path.join(os.path.dirname(os.path.abspath(__file__)), "seefoto.png"))
 fx.age_lock(front)
-fx.phone_screen(front, os.path.join(os.path.dirname(os.path.abspath(__file__)), "app_screen.png"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+fx.phone_new(front, os.path.join(HERE, "handy_gruen.png"), os.path.join(HERE, "app_screen.png"))   # Handy-Foto (ChatGPT) mit echtem App-Screenshot
 fx.sticker(front)
 
 

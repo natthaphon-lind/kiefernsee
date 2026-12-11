@@ -3,7 +3,8 @@
 - fix_prints:   Seefoto (seefoto.png, ChatGPT-Foto) als ganzer Abzug OBEN auf der roten Akte
 - age_lock:     Messingschloss stark benutzt (Patina, Schmutz, Kratzer, stumpfer Bügel)
 - worn_engrave: „Nr. 473“ abgegriffen, Schmutz in der Gravur (Bonus-Rätsel „Der Umschlag“)
-- phone_screen: echter Screenshot der Web-App auf dem Handy (app_screen.png, siehe app_screenshot.js)
+- phone_new:    neues Handy-Foto (handy_gruen.png, ChatGPT, Grünfläche) mit echtem App-Screenshot (app_screen.png)
+- phone_screen: (alt) Screenshot ins Original-Handy verzerren – nicht mehr benutzt
 - sticker:      gelber Aufkleber „Rätselbuch“ durchgestrichen – „SPIEL!“
 - info_bar:     Leiste unten wie auf Spielschachteln: 2 Spieler · ca. 3 Stunden · 12+ · Buch + Handy
 """
@@ -294,3 +295,64 @@ def info_bar(front, y0, labels=("2 SPIELER", "ca. 3 STUNDEN", "JAHRE", "BUCH + H
 
 
 FONTS = ""  # wird von build_cover.py gesetzt
+
+
+# ------------------------------------------------------------------ neues Handy (ChatGPT-Foto mit Grünfläche)
+PHONE_CENTER = (1961, 2590)     # Mitte des alten Handys (gemessen)
+PHONE_ANGLE = -18.3             # im Uhrzeigersinn wie das alte Handy
+PHONE_W = 690                   # Breite des Gehäuses in px (300 dpi), deckt das alte Handy ab
+
+
+def phone_new(front, phone_path, shot_path):
+    orig = front.copy()
+    ph = Image.open(phone_path).convert("RGB")
+    A = np.asarray(ph).astype(np.float32)
+    mn = A.min(-1)
+    alpha = np.clip((248 - mn) / 18, 0, 1)                       # weißer Hintergrund raus
+    r, g, b = A[..., 0], A[..., 1], A[..., 2]
+    green = np.clip((g - np.maximum(r, b) - 60) / 80, 0, 1)      # Grünfläche = Bildschirm
+    ys, xs = np.nonzero(green > 0.5)
+    gx0, gx1, gy0, gy1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    gw, gh = gx1 - gx0, gy1 - gy0
+    # Bildschirminhalt: Statusleiste + Screenshot, auf Grünfläche skaliert
+    S = 3; sw, sh = gw * S, gh * S
+    shot = Image.open(shot_path).convert("RGB")
+    scr = Image.new("RGB", (sw, sh), shot.getpixel((5, shot.height - 5)))
+    top = int(sh * 0.045)
+    s2 = shot.resize((sw, int(shot.height * sw / shot.width)), Image.LANCZOS)
+    scr.paste(s2, (0, top))
+    d = ImageDraw.Draw(scr)
+    fsz = int(sw * 0.038)
+    d.text((sw * 0.09, top * 0.55), "23:41", font=ImageFont.truetype(FONTS + "LiberationSans-Bold.ttf", fsz), fill=(25, 25, 28), anchor="lm")
+    bx = sw * 0.84; by = top * 0.55
+    d.rounded_rectangle((bx, by - fsz * 0.32, bx + fsz * 1.5, by + fsz * 0.32), fsz * 0.12, outline=(25, 25, 28), width=max(2, fsz // 12))
+    d.rounded_rectangle((bx + fsz * 0.12, by - fsz * 0.2, bx + fsz * 1.1, by + fsz * 0.2), fsz * 0.06, fill=(25, 25, 28))
+    scr = scr.resize((gw, gh), Image.LANCZOS)
+    S_full = np.array(ph).astype(np.float32)
+    S_full[gy0:gy1, gx0:gx1] = S_full[gy0:gy1, gx0:gx1] * (1 - green[gy0:gy1, gx0:gx1, None]) + \
+        np.asarray(scr).astype(np.float32) * green[gy0:gy1, gx0:gx1, None]
+    # Grünsaum entfernen
+    R, G, B = S_full[..., 0], S_full[..., 1], S_full[..., 2]
+    S_full[..., 1] = np.minimum(G, np.maximum(R, B) + 8)
+    # Glas: leichter Glanz diagonal
+    hh, ww = mn.shape
+    yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
+    sheen = np.clip(1 - np.abs((xx - ww * 0.15) * 0.9 + (yy - hh * 0.05) * 0.35 - ww * 0.55) / (ww * 0.18), 0, 1) ** 2 * 18
+    S_full += (sheen * (green > 0.2))[..., None]
+    rgba = np.dstack([np.clip(S_full, 0, 255), alpha * 255]).astype(np.uint8)
+    P = Image.fromarray(rgba, "RGBA")
+    bx0 = int(np.nonzero(alpha.max(0) > 0.5)[0].min()); bx1 = int(np.nonzero(alpha.max(0) > 0.5)[0].max())
+    sc = PHONE_W / (bx1 - bx0)
+    P = P.resize((round(P.width * sc), round(P.height * sc)), Image.LANCZOS)
+    P = P.rotate(PHONE_ANGLE, resample=Image.BICUBIC, expand=True)
+    x, y = PHONE_CENTER[0] - P.width / 2, PHONE_CENTER[1] - P.height / 2
+    # Spiegelung der Bäume aus dem Originalfoto (weich) auf dem Glas
+    _shadow(front, P, (x, y), off=(18, 26), blur=22, op=0.6)
+    refl = orig.convert("L").filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(30))
+    refl = ImageChops.subtract(refl, Image.new("L", front.size, 35)).point(lambda v: min(255, v * 1.5) * 0.14)
+    glass = Image.new("L", front.size, 0)
+    gm = Image.fromarray((green * 255).astype(np.uint8)).resize((round(ww * sc), round(hh * sc)), Image.LANCZOS)
+    gm = gm.rotate(PHONE_ANGLE, resample=Image.BICUBIC, expand=True)
+    glass.paste(gm, (int(x), int(y)))
+    front.paste(Image.new("RGB", front.size, (255, 255, 255)), (0, 0), ImageChops.multiply(refl, glass))
+    return front
