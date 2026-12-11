@@ -144,7 +144,7 @@ def game_js(suspects, portal):
     if(r==="rot"){
       for(var a=1;a<=MAXACT;a++){ var b=G.blue[a]; if(!b) continue; var p=START-ded(a)-b.d; run+=p;
         lines.push("🔒 Akt "+a+": Verdacht von "+esc(who("Blau",b.n))+" gespeichert. Abzüge: "+esc(myName()||"Rot")+" "+ded(a)+", "+esc(b.n||"Blau")+" "+b.d+" · <b>"+p+" von "+START+" Punkten</b>") }
-      if(G.blue[ACT]) lines.push(s?(ACT<MAXACT?"Beide Verdachte für Akt "+ACT+" sind versiegelt. Weiter geht es mit Akt "+(ACT+1)+" – die neuen Akten sind jetzt offen.":"Beide Verdachte sind versiegelt. Die Siegel öffnen sich bei der großen Auflösung. Akt 3 „Die Wahrheit am Steg“ folgt im fertigen Buch."):"Jetzt noch deinen eigenen Verdacht oben versiegeln.");
+      if(G.blue[ACT]) lines.push(s?(ACT<MAXACT?"Beide Verdachte für Akt "+ACT+" sind versiegelt. Weiter geht es mit Akt "+(ACT+1)+" – die neuen Akten sind jetzt offen.":"Beide Verdachte sind versiegelt. Die Siegel öffnen sich nach dem Verhör. Weiter geht es im Buch mit dem Finale ab Seite 75 – „Die Anklage“ ist jetzt offen."):"Jetzt noch deinen eigenen Verdacht oben versiegeln.");
       else if(s) lines.push("Jetzt den QR-Code von Akte Blau für Akt "+ACT+" scannen.");
     }
     if(lines.length){ ts.hidden=false; ts.innerHTML=lines.join("<br>") } else ts.hidden=true;
@@ -190,7 +190,7 @@ def game_js(suspects, portal):
   // ---------- Neues Spiel ----------
   $("resetBtn").addEventListener("click",function(){ $("resetAsk").hidden=false });
   $("resetNo").addEventListener("click",function(){ $("resetAsk").hidden=true });
-  $("resetYes").addEventListener("click",function(){ try{localStorage.removeItem(GKEY);localStorage.removeItem(RKEY);localStorage.removeItem(NKEY);localStorage.removeItem("kiefernsee-raetsel"+SFX)}catch(e){} location.hash=""; location.reload() });
+  $("resetYes").addEventListener("click",function(){ try{localStorage.removeItem(GKEY);localStorage.removeItem(RKEY);localStorage.removeItem(NKEY);localStorage.removeItem("kiefernsee-raetsel"+SFX);localStorage.removeItem("kiefernsee-finale"+SFX)}catch(e){} location.hash=""; location.reload() });
 
   // Link aus Blaus QR-Code mit der normalen Kamera geöffnet
   function hashImport(){ var m=(location.hash||"").match(/^#k=([A-Z0-9]{6})(?:&n=([^&#]*))?$/i); if(!m) return;

@@ -60,26 +60,23 @@ def ue_fall():
     y = B.doc_head("ÜBUNGSFALL  ·  FÜR BEIDE", X.UE_TITLE, "Kleingartenverein „Am Mühlbach“, Seebrück · Mittwoch, 16. September")
     bw = B.W - B.ML - B.MR
     y = B.text(B.ML, y, bw, X.UE_LAGE, "Serif", 10.8, 15.4) - 10
-    # Skizze: drei Parzellen, Weg, Tor
-    sh = 190; sx = B.ML; sy = y - sh
-    c.setFillColorRGB(*B.GRASS); c.setStrokeGray(0.6); c.rect(sx, sy, bw, sh, fill=1, stroke=1)
-    pw = (bw - 40) / 3
-    for i, (nr, name) in enumerate([("11", "Haller"), ("12", "Krüger"), ("13", "leer")]):
-        px = sx + 10 + i * (pw + 10)
-        c.setFillColorRGB(0.97, 0.95, 0.88); c.rect(px, sy + 60, pw, sh - 70, fill=1, stroke=1)
-        c.setFillColorRGB(0.75, 0.6, 0.45); c.rect(px + pw - 62, sy + sh - 56, 52, 40, fill=1, stroke=1)
-        c.setFillGray(0); c.setFont("SansB", 10); c.drawString(px + 8, sy + sh - 24, f"Parzelle {nr}")
-        c.setFont("Form", 8.5); c.drawString(px + 8, sy + sh - 36, name); c.drawString(px + pw - 58, sy + sh - 66, "Laube")
-        if nr == "12":
-            c.setFillColorRGB(0.55, 0.45, 0.35); c.rect(px + 30, sy + 76, 34, 34, fill=1, stroke=0)
-            c.setFillGray(0); c.setFont("Form", 8); c.drawString(px + 22, sy + 66, "Beet mit Sockel")
-            c.setFillColorRGB(0.6, 0.6, 0.6); c.circle(px + 47, sy + 93, 7, fill=1, stroke=0)
-            c.setStrokeGray(0.3); c.setLineWidth(1.4); c.line(px + pw / 2 - 12, sy + 60, px + pw / 2 + 12, sy + 60)
-            c.setFillGray(0); c.drawString(px + pw / 2 - 10, sy + 48, "Tor")
-    c.setFillColorRGB(0.85, 0.8, 0.7); c.rect(sx, sy + 10, bw, 26, fill=1, stroke=0)
-    c.setFillGray(0.2); c.setFont("FormB", 8.5); c.drawString(sx + 10, sy + 19, "VEREINSWEG")
-    c.drawRightString(sx + bw - 10, sy + 19, "→ Bahnhofsweg (600 m) → Bahnhof Seebrück")
+    # Fotos: Tatort (Lichtbild Ü-1) + Gustav vorher
+    ph = 200; tw = ph * 1.5; gw = ph * 1122 / 1402
+    sy = y - 6 - ph
+    B.photo("ue_tatort.jpg", B.ML + 5, sy, tw, ph)
+    B.photo("ue_gustav.jpg", B.ML + bw - 5 - gw, sy, gw, ph)
+    for fx, fy, t in [(0.20, 0.30, "Parzelle 11 · Haller"), (0.78, 0.12, "Laube Krüger"),
+                      (0.57, 0.47, "Tor → Vereinsweg"), (0.44, 0.93, "Sockel")]:
+        tx, ty = B.ML + 5 + fx * tw, sy + (1 - fy) * ph
+        c.setFont("SansB", 7.6); sw = c.stringWidth(t, "SansB", 7.6)
+        tx = min(max(tx - sw / 2 - 4, B.ML + 8), B.ML + 2 + tw - sw - 8)
+        c.setFillColorRGB(1, 0.86, 0.2); c.roundRect(tx, ty - 4, sw + 8, 12, 2, fill=1, stroke=0)
+        c.setFillGray(0); c.drawString(tx + 4, ty - 0.5, t)
+    c.setFont("Sans", 7.5); c.setFillGray(0.35)
+    c.drawString(B.ML, sy - 18, "Lichtbild Ü-1: Parzelle 12, Mittwoch 9:30 Uhr. Vom Tor 600 m über den Bahnhofsweg zum Bahnhof Seebrück.")
+    c.drawRightString(B.ML + bw, sy - 30, "Gustav im Sommer (Foto: Paul Krüger)")
     c.setFillGray(0)
+    sy -= 30
     y = sy - 26
     c.setFont("SansB", 13); c.drawString(B.ML, y, "Wer ist wer?"); y -= 22
     for n, a, d in X.UE_CAST:
@@ -89,32 +86,22 @@ def ue_fall():
     B.new_page()
 
 
-def _boot(x, y, s=1):
-    c.saveState(); c.translate(x, y); c.scale(s, s)
-    c.setFillColorRGB(0.45, 0.35, 0.25); c.roundRect(-5, -11, 10, 22, 5, fill=1, stroke=0)
-    c.setFillColorRGB(0.98, 0.85, 0.2); c.circle(0, 6, 2.2, fill=1, stroke=0)
-    c.restoreState()
-
-
 def ue_rot():
     B.akte_tab("rot")
     y = B.doc_head("Ü-R  ·  AKTE ROT", "Spurensicherung am Sockel", "Übungsfall · Parzelle 12")
     y = A2.head_line(y, X.UE_ROT_HEAD)
     y -= 6
     y = _rows(y, X.UE_ROT)
-    # Skizze Abdrücke
-    y -= 8
+    # Lichtbilder Spur A/B + Parzelle 11
+    y -= 14
     bw = B.W - B.ML - B.MR - 40
-    _box(B.ML, y, bw, 120, fill=(0.93, 0.9, 0.84))
-    c.setFont("FormB", 8.5); c.drawString(B.ML + 10, y - 16, "SKIZZE SPUR A + B  (Maßstab grob)")
-    c.setFillColorRGB(0.6, 0.6, 0.6); c.circle(B.ML + 40, y - 70, 14, fill=1, stroke=0)
-    c.setFillGray(0); c.setFont("Form", 8); c.drawCentredString(B.ML + 40, y - 98, "Sockel")
-    for k in range(9):
-        _boot(B.ML + 80 + k * 34, y - 62 - (k % 2) * 16, 0.9)
-    c.setStrokeColorRGB(0.4, 0.3, 0.2); c.setLineWidth(1); c.setDash(4, 3)
-    c.line(B.ML + 70, y - 46, B.ML + 400, y - 46); c.line(B.ML + 70, y - 96, B.ML + 400, y - 96); c.setDash()
-    c.setFillGray(0); c.drawString(B.ML + 410, y - 74, "→ Gartentor")
-    c.setFont("Form", 7.5); c.drawString(B.ML + 80, y - 112, "Gestrichelt: Radspuren (Bollerwagen). Kreis gelb: Entenkopf im Profil.")
+    pw = (bw - 30) / 2; ph = pw / 1.5
+    B.photo("ue_sohle.jpg", B.ML + 5, y - ph, pw, ph)
+    B.photo("ue_schuhe.jpg", B.ML + bw - 5 - pw, y - ph, pw, ph)
+    c.setFont("Sans", 7.5); c.setFillGray(0.35)
+    c.drawString(B.ML, y - ph - 18, "Lichtbild Ü-2: Spur A (Sohle, Gr. 32) und Spur B (Radspur)")
+    c.drawString(B.ML + bw - pw - 10, y - ph - 18, "Lichtbild Ü-3: Gartenschuhe vor Laube 11, Gr. 46")
+    c.setFillGray(0)
     B.new_page()
 
 

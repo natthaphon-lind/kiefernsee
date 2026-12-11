@@ -160,12 +160,12 @@ def js(suspects, portal):
     function yes(b){return b?"✓":"✗"}
     var h="<h3>Die Siegel sind offen</h3><div class=scroll><table class='wt'><thead><tr><th></th><th>"+esc(name()||"Akte Rot")+"</th><th>"+esc((GS.blue[3]&&GS.blue[3].n)||"Akte Blau")+"</th></tr></thead><tbody>"+rows+"</tbody></table></div>"
       +"<h3>Eure Anklage</h3><p>"+yes(t.solved)+" Täterin · "+yes(t.how)+" Tathergang · "+yes(t.why)+" Motiv · "+yes(t.bonus)+" Böttchers Betrug</p>"
-      +"<p>Punkte: Akt 1 "+pts[0]+" · Akt 2 "+pts[1]+" · Akt 3 "+pts[2]+" · Verhör "+pts[3]+" · Schnitt "+(Math.round(avg*10)/10)+" "+yes(t.pts)+"</p>"
+      +"<p>Punkte: Akt 1 "+pts[0]+" · Akt 2 "+pts[1]+" · Akt 3 "+pts[2]+" · Verhör "+pts[3]+" · Schnitt "+String(Math.round(avg*10)/10).replace(".",",")+" "+yes(t.pts)+"</p>"
       +"<h3>Sterne</h3><p><b>"+esc(name()||"Akte Rot")+":</b> <span class=stars>"+"★".repeat(rS+team)+"</span> ("+rS+" für den Verdacht + "+team+" fürs Team)</p>"
       +"<p><b>"+esc((GS.blue[3]&&GS.blue[3].n)||"Akte Blau")+":</b> <span class=stars>"+"★".repeat(bS+team)+"</span> ("+bS+" für den Verdacht + "+team+" fürs Team)"+(GS.blue[3]?"":" · Achtung: Von Akte Blau fehlen Siegel, die nicht übergeben wurden.")+"</p>";
     if(!S.aw&&window.__career){ S.aw=window.__career.award(rS+team); save() }
     if(S.aw){ h+= S.aw.already?"<p class='msg'>Für diesen Fall habt ihr auf diesem Handy schon Sterne bekommen.</p>":
-      "<p class='msg ok'>"+(S.aw.after>S.aw.before?"Befördert! Ihr seid jetzt <b>"+esc(S.aw.title)+"</b>.":"+"+S.aw.stars+" Sterne auf eurem Ausweis.")+" <a href='#ausweis' data-view='ausweis'>Zum Ausweis</a></p>" }
+      "<p class='msg ok'>"+(S.aw.after>S.aw.before?"Befördert! Ihr seid jetzt <b>"+esc(S.aw.title)+"</b>.":"+"+S.aw.stars+(S.aw.stars===1?" Stern":" Sterne")+" auf eurem Ausweis.")+" <a href='#ausweis' data-view='ausweis'>Zum Ausweis</a></p>" }
     out.innerHTML=h;
     try{ var code=window.__kcode.enc(0,Math.min(7,bS+team),42); var q=qrcode(0,"M"); q.addData(PORTAL+"#st="+code); q.make(); $("wtQr").innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true}); $("wtBlue").hidden=false }catch(e){}
   }
@@ -174,7 +174,7 @@ def js(suspects, portal):
     window.dispatchEvent(new HashChangeEvent("hashchange")); w.hidden=false;
     if(!p||p.a!==0||p.d!==42){ w.className="msg bad"; w.textContent="Dieser Code gehört nicht zur Beförderung."; return }
     var r=window.__career?window.__career.award(p.s):null;
-    w.className="msg ok"; w.innerHTML=!r?"":r.already?"Für diesen Fall habt ihr auf diesem Handy schon Sterne bekommen.":(r.after>r.before?"Befördert! Ihr seid jetzt <b>"+esc(r.title)+"</b>.":"+"+r.stars+" Sterne auf eurem Ausweis.")+" <a href='#ausweis' data-view='ausweis'>Zum Ausweis</a>" }
+    w.className="msg ok"; w.innerHTML=!r?"":r.already?"Für diesen Fall habt ihr auf diesem Handy schon Sterne bekommen.":(r.after>r.before?"Befördert! Ihr seid jetzt <b>"+esc(r.title)+"</b>.":"+"+r.stars+(r.stars===1?" Stern":" Sterne")+" auf eurem Ausweis.")+" <a href='#ausweis' data-view='ausweis'>Zum Ausweis</a>" }
   if(G){ var oh=G.hashImport; G.hashImport=function(){ if(oh) oh(); stImport() } }
   window.addEventListener("hashchange",stImport);
   ankRender(); vhRender(); wtRender(); setTimeout(stImport,0);

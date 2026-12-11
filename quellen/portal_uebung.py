@@ -9,7 +9,8 @@ S = {}
 S["ueb"] = card("ueb", "Übungsfall · Fund aus dem Internet", "Klassenblog der 5b",
                 f'<p class="small mono">{E(X.UE_BLOG_HEAD)}</p>'
                 f'<div class="paper"><p>{E(X.UE_BLOG)}</p></div>'
-                f'<p class="small"><i>{E(X.UE_BLOG_FOTO)}</i></p>'
+                '<figure class="photo"><a href="bilder/ue_blog.jpg" target="_blank" rel="noopener"><img src="bilder/ue_blog.jpg" '
+                f'alt="{E(X.UE_BLOG_FOTO)}" loading="lazy"></a><figcaption>Foto zum Beitrag (antippen zum Vergrößern)</figcaption></figure>'
                 '<button type="button" data-view="uebcode">Zum Übungsfall lösen</button>', "alle")
 qs = "".join(f'<div class="q"><label for="ue{i}">{E(k)} · {E(q)}</label><select id="ue{i}"><option value="">bitte wählen</option>'
              + "".join(f'<option value="{n}">{n} · {E(o)}</option>' for n, o in enumerate(opts, 1)) + "</select></div>"
