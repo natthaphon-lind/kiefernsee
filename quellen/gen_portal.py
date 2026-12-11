@@ -294,14 +294,23 @@ JS = r'''<script>
     if(window.__kgame) window.__kgame.refresh();
   }
   function wanted(){ var h=(location.hash||"").slice(1); return VIEWS.indexOf(h)>=0 ? h : null }
+  function other(w){ var r=get(RKEY); if(!w||!(r==="rot"||r==="blau")) return null;
+    if(/^r\d/.test(w)&&r!=="rot") return "rot"; if(/^b\d/.test(w)&&r!=="blau") return "blau"; return null }
+  var xWant=null;
+  function askSwitch(w,t){ xWant=w; $("xWho").textContent=t==="rot"?"Akte Rot":"Akte Blau"; $("xMine").textContent=get(RKEY)==="rot"?"Akte Rot":"Akte Blau";
+    $("xConfirm").hidden=false; window.scrollTo(0,0) }
   function afterLogin(){
-    $("login").hidden=true; var w=wanted(), r=get(RKEY);
+    $("login").hidden=true; var w=wanted(), r=get(RKEY), t=other(w);
+    if(t){ setRole(r); askSwitch(w,t); if(window.__kgame) window.__kgame.hashImport(); return }
     if(w && /^r\d/.test(w)){ r="rot" } else if(w && /^b\d/.test(w)){ r="blau" }
     if(r==="rot"||r==="blau"){ setRole(r); if(w){ show(w,true); setTimeout(function(){ $("v-"+w).scrollIntoView({block:"start"}) },150) } } else { $("role").hidden=false }
     if(window.__kgame) window.__kgame.hashImport();
   }
   window.addEventListener("hashchange",function(){ if($("app").hidden) return; var w=wanted(); if(!w) return;
-    if(/^r\d/.test(w)&&get(RKEY)!=="rot") setRole("rot"); if(/^b\d/.test(w)&&get(RKEY)!=="blau") setRole("blau"); show(w) });
+    var t=other(w); if(t){ askSwitch(w,t); return } $("xConfirm").hidden=true; show(w) });
+  $("xYes").addEventListener("click",function(){ var w=xWant; $("xConfirm").hidden=true; if(!w) return; setRole(/^r/.test(w)?"rot":"blau"); show(w) });
+  $("xNo").addEventListener("click",function(){ $("xConfirm").hidden=true; xWant=null; var h=get(RKEY)==="rot"?"r1":"b1";
+    history.replaceState(null,"",location.pathname+location.search+"#"+h); show(h) });
   if(get(KEY)==="1"){ afterLogin() }
   $("loginForm").addEventListener("submit",function(e){
     e.preventDefault();
@@ -390,6 +399,8 @@ page = f'''<!doctype html>
 <button id="rankLine" type="button" data-view="ausweis" class="rankchip">Mein Ausweis</button>
 <div id="confirm" class="confirm" hidden><span>Wirklich die Akte wechseln? Dann seht ihr die Seiten der anderen Farbe. Achtung: Auf einem Handy teilen sich beide Akten Punkte und Verdacht – fürs Duell braucht jeder sein eigenes Handy.</span>
 <button id="yesSwitch" type="button">Ja, wechseln</button><button id="noSwitch" type="button" class="ghost">Abbrechen</button></div>
+<div id="xConfirm" class="confirm" hidden><span><b>Achtung: Dieser QR-Code gehört zu <span id="xWho">Akte Rot</span>.</b> Du spielst <span id="xMine">Akte Blau</span>. Wenn du wechselst, siehst du die geheimen Seiten deines Mitspielers – und auf diesem Handy teilen sich dann beide Akten Punkte und Verdacht. Wirklich wechseln?</span>
+<button id="xNo" type="button">Nein, bei meiner Akte bleiben</button><button id="xYes" type="button" class="ghost">Ja, Akte wechseln</button></div>
 <div id="navRot"><div class="navlab">Eure Akte · Akt 1</div><nav class="menu" aria-label="Akte Rot, Akt 1">{nav(ROT_NAV, "rot")}</nav>
 <div data-akt2 hidden><div class="navlab">Akt 2 · Wer lügt?</div><nav class="menu" aria-label="Akte Rot, Akt 2">{nav(PA2.ROT_NAV2, "rot")}</nav></div>
 <div data-akt3 hidden><div class="navlab">Akt 3 · Die Wahrheit am Steg</div><nav class="menu" aria-label="Akte Rot, Akt 3">{nav(PA3.ROT_NAV3, "rot")}</nav></div>
