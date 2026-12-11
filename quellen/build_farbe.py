@@ -252,7 +252,8 @@ def photo(name, x, y, w, h=None, crop=None, border=True, caption=None):
         src = IMG + name   # JPEG direkt einbetten, hält das PDF klein
     c.drawImage(src, x, y, w, h)
     if caption:
-        c.setFont("Sans", 7.5); c.setFillGray(0.35); c.drawString(x, y - 16, caption); c.setFillGray(0)
+        c.setFont("Sans", 7.5); c.setFillGray(0.35); c.drawString(x, y - 16, caption)
+    c.setFillGray(0)
     return h
 
 
