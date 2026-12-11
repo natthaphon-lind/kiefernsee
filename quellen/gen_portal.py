@@ -8,6 +8,7 @@ import portal_akt2 as PA2
 import portal_akt3 as PA3
 import portal_finale as PF
 import portal_uebung as PU
+import portal_bonus as PB
 
 E = html.escape
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "index.html")
@@ -149,6 +150,7 @@ BLAU_NAV = [("b1", "B-1", "Protokoll der Versammlung"), ("b2", "B-2", "Chat der 
             ("b4", "B-4", "Novas Story"), ("b5", "B-5", "Schwarzes Brett")]
 ALL_NAV = [("uebcode", "Übungsfall", "Der Fall Gartenzwerg"), ("plan", "Lageplan", "Luftbild"), ("cast", "Personen", "Wer ist wer"), ("code", "Akt 1 lösen", "Antworten prüfen"),
            ("hints", "Hinweise Akt 1", "Hilfe in drei Stufen"), ("akt", "Akt abschließen", "Verdacht versiegeln"),
+           *PB.NAV,
            ("ausweis", "Mein Ausweis", "Dienstgrad und Dienstnummer"), ("neu", "Neues Spiel", "Spielstand löschen")]
 SUSPECTS = [n for n, _a, _d in B.CAST if n != "Holger Brandner"]
 
@@ -410,6 +412,7 @@ page = f'''<!doctype html>
 {PA3.CODE3}
 {"".join(PF.S.values())}
 {"".join(PU.S.values())}
+{"".join(PB.S.values())}
 {PG.game_html(SUSPECTS)}
 {PC.VIEW_HTML}
 </div>
@@ -423,6 +426,7 @@ page = f'''<!doctype html>
 {PA3.JS}
 {PF.js(SUSPECTS, B.PORTAL)}
 {PU.JS}
+{PB.JS}
 </body>
 </html>
 '''
