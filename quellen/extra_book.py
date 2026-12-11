@@ -1,5 +1,8 @@
 """Zusatzseiten (Ausbau auf 100 Seiten). Nutzt die Helfer aus build_farbe und akt2_book."""
 from reportlab.lib.utils import simpleSplit
+from reportlab.graphics.barcode.qr import QrCodeWidget
+from reportlab.graphics.shapes import Drawing
+from reportlab.graphics import renderPDF
 import extra_data as X
 import akt2_book as A2
 
@@ -372,26 +375,45 @@ def nochmal():
 
 
 def vorschau():
-    # Seite 1: Akte des nächsten Falls
-    y = B.H - B.MT - 10
-    c.setFont("SansB", 9); c.setFillGray(0.45); c.drawString(B.ML, y, "VORSCHAU"); c.setFillGray(0)
-    y -= 40; c.setFont("SansB", 32); c.drawString(B.ML, y, "Euer nächster Fall")
-    y -= 22; c.setFont("SerifI", 12); c.setFillGray(0.3); c.drawString(B.ML, y, "Die Akte liegt schon auf Wendlands Schreibtisch."); c.setFillGray(0)
-    y -= 40
     bw = B.W - B.ML - B.MR
-    ph = min(y - 70, 560); pw = ph * 1086 / 1448
-    B.photo("akte_vorschau.jpg", B.ML + (bw - pw) / 2, y - ph, pw, ph)
+    # Seite 99: Epilog an die Leser + Vorschau Band 2
+    y = B.doc_head(*X.LESER_HEAD)
+    y = B.text(B.ML, y, bw, X.LESER_TEXT, "Serif", 11.4, 16.6, gap=9)
+    B.fc(B.INK); c.setFont("SerifBI", 18); c.drawString(B.ML, y - 8, X.LESER_NAME); c.setFillGray(0)
+    y -= 56
+    bh = B.lines_h(X.BAND2_TEXT, "SerifI", 11.4, bw - 56, 16.6) + 3 * 8 + 86
+    c.setFillColorRGB(0.97, 0.94, 0.86); c.setStrokeColorRGB(0.75, 0.66, 0.45); c.setLineWidth(0.8)
+    c.roundRect(B.ML, y - bh, bw, bh, 6, fill=1, stroke=1)
+    B.fc(B.ROT); c.rect(B.ML, y - bh, 5, bh, fill=1, stroke=0); c.setFillGray(0)
+    c.setFont("SansB", 9); c.setFillGray(0.45); c.drawString(B.ML + 28, y - 26, "VORSCHAU · BAND 2"); c.setFillGray(0)
+    c.setFont("SansB", 20); c.drawString(B.ML + 28, y - 52, "Der nächste Fall")
+    B.text(B.ML + 28, y - 80, bw - 56, X.BAND2_TEXT, "SerifI", 11.4, 16.6, gap=8)
+    B.stamp(B.W - B.MR - 90, y - 40, "DEMNÄCHST", -8, 14)
     B.new_page()
-    # Seite 2: Dienstnummer + Dank
+    # Seite 100: Dienstnummer, Rezension, Kontakt
     y = B.doc_head("BIS ZUM NÄCHSTEN FALL", "Euer Ausweis zählt weiter", "Sterne, Dienstgrad, Dienstnummer")
     y = B.text(B.ML, y, bw, X.VORSCHAU_NOTE, "Serif", 10.8, 15.4) - 16
     for lab in ["Akte Rot · Dienstnummer", "Akte Blau · Dienstnummer"]:
         c.setFont("SansB", 10); c.drawString(B.ML, y, lab)
         c.setStrokeGray(0.4); c.setLineWidth(0.8); c.rect(B.ML + 180, y - 10, 220, 28, fill=0, stroke=1)
         y -= 50
-    y -= 40
+    y -= 30
     c.setFont("SansB", 18); c.drawCentredString(B.W / 2, y, "Fall gelöst.")
-    c.setFont("SerifI", 11.5); c.setFillGray(0.35); c.drawCentredString(B.W / 2, y - 24, "Danke, dass ihr ermittelt habt.")
-    c.drawCentredString(B.W / 2, y - 42, "Wie hat euch der Fall gefallen? Eine Rezension hilft uns sehr.")
-    c.drawCentredString(B.W / 2, y - 60, "Und sie hilft anderen Ermittlerteams, diesen Fall zu finden."); c.setFillGray(0)
+    c.setFont("SerifI", 11.5); c.setFillGray(0.35); c.drawCentredString(B.W / 2, y - 24, "Danke, dass ihr ermittelt habt."); c.setFillGray(0)
+    y -= 60
+    # zwei Kästen: Rezension (QR) und Kontakt
+    gap = 18; kw = (bw - gap) / 2; kh = 190
+    for k, x in enumerate([B.ML, B.ML + kw + gap]):
+        c.setFillColorRGB(0.97, 0.97, 0.95); c.setStrokeGray(0.75); c.setLineWidth(0.8); c.roundRect(x, y - kh, kw, kh, 6, fill=1, stroke=1); c.setFillGray(0)
+    q = 96; qx = B.ML + 16; qy = y - kh + 18
+    w = QrCodeWidget(B.PORTAL + X.REZENSION_PFAD); w.barWidth = q; w.barHeight = q; w.barBorder = 2
+    c.setFillGray(1); c.rect(qx - 2, qy - 2, q + 4, q + 4, fill=1, stroke=0); c.setFillGray(0)
+    d = Drawing(q, q); d.add(w); renderPDF.draw(d, c, qx, qy)
+    c.setFont("SansB", 12); c.drawString(B.ML + 16, y - 28, "Wie hat euch der Fall gefallen?")
+    B.text(B.ML + q + 28, y - 60, kw - q - 40, "Scannt den Code und schreibt eine ehrliche Rezension. Das dauert zwei Minuten und hilft sehr.", "Serif", 10, 14)
+    x2 = B.ML + kw + gap + 16
+    c.setFont("SansB", 12); c.drawString(x2, y - 28, "Etwas klappt nicht?")
+    yy = B.text(x2, y - 52, kw - 32, "Ein Rätsel hakt, die Web-App streikt oder ihr habt eine Idee für den nächsten Fall? "
+                "Schreibt mir, ich lese jede Nachricht:", "Serif", 10, 14)
+    c.setFont("MonoB", 10.5); c.drawString(x2, yy - 8, X.KONTAKT_MAIL)
     B.new_page()
