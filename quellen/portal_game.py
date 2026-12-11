@@ -23,7 +23,8 @@ def game_html(suspects):
 <h3>An die Spielleitung übergeben</h3>
 <p class="small">Akte Rot ist die Spielleitung. Akte Rot öffnet in der eigenen Web-App „Akt abschließen“ und tippt auf „QR-Code scannen“. Der Code verrät euren Verdacht nicht.</p>
 <div id="giveQr" class="qrbox"></div>
-<p class="small" id="giveDed"></p></div>
+<p class="small" id="giveDed"></p>
+<button id="goNext" type="button" class="ghost" hidden>Akte Rot hat gescannt – weiter zu Akt <span id="goN">2</span></button></div>
 <div id="redTake" hidden style="display:flex;flex-direction:column;gap:10px">
 <h3>Spielstand von Akte Blau einlesen</h3>
 <p class="small">Akte Blau zeigt nach dem Versiegeln einen QR-Code. Scannt ihn am besten hier in der Web-App.</p>
@@ -80,7 +81,7 @@ def game_js(suspects, portal):
   function sealed(a){return !!G.seal[a]}
   function pts(a,extra){return Math.max(0,START-ded(a)-(extra||0))}   // nie unter 0
   function unlocked(){var a=1;while(a<MAXACT&&G.seal[a])a++;return a}
-  function cur(){var a=1;while(a<MAXACT&&G.seal[a]&&G.solved[a+1])a++;return a}
+  function cur(){var a=1;while(a<MAXACT&&G.seal[a]&&(G.solved[a+1]||(G.go&&G.go[a])||(role()==="rot"&&G.blue[a])))a++;return a}
   function dedAll(){var t=0;for(var a=1;a<=MAXACT;a++)t+=ded(a);return t}
   function blueAll(){var t=0;for(var a=1;a<=MAXACT;a++)if(G.blue[a])t+=G.blue[a].d;return t}
 
@@ -135,6 +136,7 @@ def game_js(suspects, portal):
     $("aktLocked").hidden=!!s; $("aktOpen").hidden=!!s; $("aktSealed").hidden=!s;
     if(s){ $("sealTime").textContent=" um "+s.t+" Uhr. "+(myName()?myName()+", dein":"Dein")+" Verdacht bleibt bis zur Auflösung geheim."; }
     $("blueGive").hidden=!(s&&r==="blau"); $("redTake").hidden=(r!=="rot");
+    $("goNext").hidden=!(s&&r==="blau"&&ACT<MAXACT); $("goN").textContent=ACT+1;
     if(r==="rot"){ $("aktSealed").hidden=false; if(!s){ $("aktSealed").querySelector(".seal").hidden=true } else { $("aktSealed").querySelector(".seal").hidden=false } }
     if(s&&r==="blau"){
       if(!s.code){ s.code=enc(ACT,s.s,ded(ACT)); save() }
@@ -147,6 +149,7 @@ def game_js(suspects, portal):
         lines.push("🔒 Akt "+a+": Verdacht von "+esc(who("Blau",b.n))+" gespeichert. Abzüge: "+esc(myName()||"Rot")+" "+ded(a)+", "+esc(b.n||"Blau")+" "+b.d+" · <b>"+p+" von "+START+" Punkten</b>") }
       if(G.blue[ACT]) lines.push(s?(ACT<MAXACT?"Beide Verdachte für Akt "+ACT+" sind versiegelt. Weiter geht es mit Akt "+(ACT+1)+" – die neuen Akten sind jetzt offen.":"Beide Verdachte sind versiegelt. Die Siegel öffnen sich nach dem Verhör. Weiter geht es im Buch mit dem Finale ab Seite 75 – „Die Anklage“ ist jetzt offen."):"Jetzt noch deinen eigenen Verdacht oben versiegeln.");
       else if(s) lines.push("Jetzt den QR-Code von Akte Blau für Akt "+ACT+" scannen.");
+      else if(ACT>1&&G.blue[ACT-1]) lines.push("Akt "+(ACT-1)+" ist abgeschlossen. Weiter geht es mit Akt "+ACT+" – die neuen Akten sind offen.");
     }
     if(lines.length){ ts.hidden=false; ts.innerHTML=lines.join("<br>") } else ts.hidden=true;
     // Code-Prüfung und Hinweise nach dem Versiegeln sperren
@@ -156,6 +159,7 @@ def game_js(suspects, portal):
 
   // ---------- Versiegeln ----------
   $("sealBtn").addEventListener("click",function(){ if($("sus").value===""){ $("sus").focus(); return } $("sealAsk").hidden=false });
+  $("goNext").addEventListener("click",function(){ var a=cur(); G.go=G.go||{}; G.go[a]=1; save(); refresh(); $("v-akt").scrollIntoView({block:"start"}) });
   $("sealNo").addEventListener("click",function(){ $("sealAsk").hidden=true });
   $("sealYes").addEventListener("click",function(){ var v=+$("sus").value; G.seal[cur()]={s:v,t:hhmm()}; save(); $("sealAsk").hidden=true; $("sus").value=""; refresh(); $("v-akt").scrollIntoView({block:"start"}) });
 
