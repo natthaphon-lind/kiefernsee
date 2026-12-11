@@ -276,20 +276,9 @@ def b8():
     B.flip(); B.akte_tab("blau")
     y = B.doc_head("B-8  ·  AKTE BLAU", "Die Mailbox von Mark Böttcher", "Kriminaltechnik Seebrück")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.MAILBOX_INTRO, "Serif", 10.6, 15) - 12
-    # Telefon-Tastenfeld als Zeichnung
-    px, pw, ph = B.ML + 10, 200, 330
-    py = y - ph
-    c.setFillGray(0.12); c.roundRect(px, py, pw, ph, 24, fill=1, stroke=0)
-    c.setFillGray(0.97); c.roundRect(px + 10, py + 14, pw - 20, ph - 28, 16, fill=1, stroke=0)
-    c.setFillGray(0.85); c.roundRect(px + 22, py + ph - 72, pw - 44, 34, 6, fill=1, stroke=0)
-    c.setFillGray(0.35); c.setFont("Mono", 13); c.drawCentredString(px + pw / 2, py + ph - 60, "_ _ _ _  _ _ _  _ _  _ _")
-    keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"]
-    for i, k in enumerate(keys):
-        cx = px + pw / 2 + ((i % 3) - 1) * 52; cy = py + ph - 110 - (i // 3) * 46
-        c.setFillGray(0.9); c.circle(cx, cy, 19, fill=1, stroke=0)
-        c.setFillGray(0.15); c.setFont("SansB", 14); c.drawCentredString(cx, cy - 5, k)
-    c.setFillColorRGB(0.2, 0.6, 0.3); c.circle(px + pw / 2, py + 40, 18, fill=1, stroke=0)
-    c.setFillGray(1); c.setFont("SansB", 12); c.drawCentredString(px + pw / 2, py + 36, "☎" if False else "▶"); c.setFillGray(0)
+    # Foto: Diensttelefon mit Wähltastatur
+    ph = 330; pw = ph * 1086 / 1448; px = B.ML + 5
+    B.photo("handy_tastatur.jpg", px, y - ph, pw, ph)
     tx = px + pw + 30; tw = B.W - B.MR - 40 - tx
     c.setFont("SansB", 12); c.drawString(tx, y - 20, "So geht's")
     yy = B.text(tx, y - 40, tw, "1. Akte Rot liest euch die Visitenkarte vor (R-7). Zwei Ziffern fehlen dort. Sucht die Nummer auch in euren Akten.\n"
@@ -301,33 +290,11 @@ def b8():
 
 def b9():
     B.flip(); B.akte_tab("blau")
-    y = B.doc_head("B-9  ·  AKTE BLAU", "Direktnachrichten @nova.on.wheels", "Vom Handy von Nova Sommer, Bildschirmfotos der Polizei")
+    y = B.doc_head("B-9  ·  AKTE BLAU", "Direktnachrichten @nova.on.wheels", "Vom Handy von Nova Sommer, ausgelesen von der Polizei")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.NOVA_INTRO, "SerifI", 10.4, 14.6) - 8
-    x0, w0 = B.ML + 50, B.W - B.ML - B.MR - 140
-    top = y
-    c.setFillColorRGB(0.1, 0.1, 0.12); c.roundRect(x0 - 14, 56, w0 + 28, top - 48, 16, fill=1, stroke=0)
-    c.setFillGray(1); c.setFont("SansB", 10); c.drawString(x0, top - 22, "m.lenz.repariert"); c.setFont("Sans", 7.5)
-    c.setFillGray(0.7); c.drawString(x0, top - 34, "Hausmeister · repariert alles 🔧".replace(" 🔧", "")); c.setFillGray(0)
-    y = top - 52
-    for who, t, msg in A.NOVA_DM:
-        if t is None:
-            c.setFont("SansB", 7.5); c.setFillGray(0.6); c.drawCentredString(x0 + w0 / 2, y - 4, who); c.setFillGray(0)
-            y -= 16; continue
-        own = who == "nova"
-        bw = w0 * 0.78
-        msg = B.noemo(msg) or "(Emoji)"
-        ls = simpleSplit(msg, "Sans", 9, bw - 20)
-        bh = 12 + len(ls) * 11.5
-        bx = x0 + (w0 - bw if own else 0)
-        c.setFillColorRGB(*((0.45, 0.32, 0.85) if own else (0.24, 0.24, 0.27))); c.roundRect(bx, y - bh, bw, bh, 9, fill=1, stroke=0)
-        c.setFillGray(1); yy = y - 13
-        for l in ls:
-            c.setFont("Sans", 9); c.drawString(bx + 10, yy, l); yy -= 11.5
-        c.setFillGray(0.65); c.setFont("Sans", 7); c.drawRightString(bx + bw - 8 if not own else bx - 4, y - bh + 3 if not own else y - 9, "" if own else t)
-        if own:
-            c.drawRightString(bx - 6, y - 10, t)
-        c.setFillGray(0)
-        y -= bh + 6
+    B.chat_export(B.ML, y, B.W - B.ML - B.MR - 40, A.NOVA_DM, "nova", [("Gerät", "Smartphone N. Sommer, freiwillig vorgelegt"),
+                  ("App", "Foto-App, Direktnachrichten @nova.on.wheels"), ("Chat", "mit m.lenz.repariert (Marco Lenz)")],
+                  photo_name="handy_nova.jpg", ph=170, own_label="nova.on.wheels", size=9.2, lead=12)
     B.new_page()
 
 
@@ -368,35 +335,9 @@ def b11():
     B.flip(); B.akte_tab("blau")
     y = B.doc_head("B-11  ·  AKTE BLAU", "Chat „Kiefernsee Dauercamper“ – vollständig", "Export vom Handy von Angelika Wohlfahrt")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.CHAT2_INTRO, "SerifI", 9.8, 13.4) - 4
-    x0, w0 = B.ML + 30, B.W - B.ML - B.MR - 100
-    c.setFillColorRGB(0.93, 0.90, 0.84); c.roundRect(x0 - 12, 50, w0 + 24, y - 44, 14, fill=1, stroke=0); c.setFillGray(0)
-    y -= 10
-    for who, t, msg in A.CHAT2:
-        if t is None:
-            c.setFont("SansB", 7.4); c.setFillGray(0.4); c.drawCentredString(x0 + w0 / 2, y - 4, who); c.setFillGray(0)
-            y -= 14; continue
-        own = who.startswith("Angelika")
-        bw = w0 * 0.84
-        deleted = msg.startswith("🚫")
-        txt = "Diese Nachricht wurde gelöscht." if deleted else B.noemo(msg)
-        ls = simpleSplit(txt, "SansI" if False else "Sans", 8.6, bw - 18)
-        bh = 18 + len(ls) * 10.4
-        bx = x0 + (w0 - bw if own else 0)
-        c.setFillColorRGB(*((0.85, 0.96, 0.78) if own else (1, 1, 1))); c.setStrokeColorRGB(0.8, 0.78, 0.72); c.setLineWidth(0.4)
-        c.roundRect(bx, y - bh, bw, bh, 7, fill=1, stroke=1); c.setFillGray(0)
-        nmcol = {"Marco": (0.8, 0.45, 0.1), "Siggi": (0.6, 0.2, 0.6), "Mark": (0.1, 0.5, 0.45),
-                 "Sven": (0.2, 0.35, 0.75), "Rita": (0.75, 0.2, 0.3)}.get(who.split()[0], (0.2, 0.5, 0.2))
-        B.fc(nmcol); c.setFont("SansB", 7.6); c.drawString(bx + 9, y - 10.5, "Ich" if own else who); c.setFillGray(0)
-        yy = y - 20
-        for l in ls:
-            if deleted:
-                c.setFillGray(0.45); c.setFont("SerifI", 8.6)
-            else:
-                c.setFont("Sans", 8.6)
-            c.drawString(bx + 9, yy, l); yy -= 10.4
-        c.setFillGray(0)
-        c.setFont("Sans", 7); c.setFillGray(0.4); c.drawRightString(bx + bw - 8, y - 10.5, t); c.setFillGray(0)
-        y -= bh + 3.5
+    B.chat_export(B.ML, y, B.W - B.ML - B.MR - 40, A.CHAT2, "Angelika", [("Gerät", "Smartphone A. Wohlfahrt"),
+                  ("Chat", "Gruppe „Kiefernsee Dauercamper“, vollständig"), ("Zeitraum", "Fr 25.09. 23:00 bis Sa 26.09. 12:00")],
+                  own_label="A. Wohlfahrt", size=8.4, lead=10.8)
     B.new_page()
 
 

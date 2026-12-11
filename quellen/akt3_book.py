@@ -248,21 +248,12 @@ def b13():
     y = B.doc_head("B-13  ·  AKTE BLAU", "Novas Van-Kamera", "Clips der Nacht 25./26.09., übergeben am Montag")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.CAM_INTRO, "Serif", 10.4, 14.6) - 4
     y = B.text(B.ML + 20, y, B.W - B.ML - B.MR - 80, A.CAM_NOVA, "SerifI", 10.4, 14.6) - 10
-    # kleines Standbild-Raster als Andeutung
+    # Standbild der Kamera (Foto)
     bw = B.W - B.ML - B.MR - 40
-    fw, fh = (bw - 30) / 4, (bw - 30) / 4 * 0.6
-    rnd = random.Random(13)
-    for i in range(4):
-        fx = B.ML + i * (fw + 10)
-        c.setFillColorRGB(0.08, 0.13, 0.1); c.rect(fx, y - fh, fw, fh, fill=1, stroke=0)
-        for _ in range(90):
-            g = rnd.uniform(0.15, 0.35); c.setFillColorRGB(g * 0.6, g, g * 0.7)
-            c.circle(fx + rnd.random() * fw, y - rnd.random() * fh, 0.6, fill=1, stroke=0)
-        c.setFillColorRGB(0.6, 0.9, 0.6); c.setFont("Mono", 6.5); c.drawString(fx + 4, y - 9, "CAM1  REC ●")
-        c.setFillColorRGB(0.35, 0.55, 0.35); c.rect(fx, y - fh * 0.55, fw, 2, fill=1, stroke=0)
-    c.setFillGray(0)
-    c.setFont("SansB", 10); c.drawString(B.ML, y - fh - 16, "7 Clips mit Bewegung · Nachtsicht · ohne Ton")
-    y -= fh + 34
+    fw = bw * 0.62; fh = fw * 941 / 1672
+    B.photo("kamera.jpg", B.ML + 5, y - fh, fw, fh)
+    c.setFont("SansB", 10); c.drawString(B.ML, y - fh - 20, "Standbild CAM1 · 7 Clips mit Bewegung · Nachtsicht · ohne Ton")
+    y -= fh + 38
     A2.sealed_box(B.ML, y, bw, 250, "Die Clips – versiegelt", A.CAM_HOWTO + " Ab dem zweiten Fehlversuch kostet jeder Versuch 1 Punkt.", "b13", qsize=104)
     B.new_page()
 
@@ -289,23 +280,8 @@ def b15():
     B.flip(); B.akte_tab("blau")
     y = B.doc_head("B-15  ·  AKTE BLAU", "Das Handy von Angelika Wohlfahrt", "Kriminaltechnik Seebrück, Montag, 28.09.")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.HANDY_INTRO, "Serif", 10.4, 14.6) - 12
-    px, pw, ph = B.ML + 10, 190, 330
-    py = y - ph
-    c.setFillGray(0.1); c.roundRect(px, py, pw, ph, 24, fill=1, stroke=0)
-    c.setFillColorRGB(0.16, 0.3, 0.22); c.roundRect(px + 9, py + 12, pw - 18, ph - 24, 16, fill=1, stroke=0)
-    c.setFillGray(1); c.setFont("SansB", 30); c.drawCentredString(px + pw / 2, py + ph - 70, "00:41")
-    c.setFont("Sans", 8.5); c.drawCentredString(px + pw / 2, py + ph - 86, "Montag, 28. September")
-    c.setFont("Sans", 9); c.drawCentredString(px + pw / 2, py + ph - 120, "PIN eingeben")
-    for i in range(6):
-        c.circle(px + pw / 2 - 50 + i * 20, py + ph - 136, 4, fill=0, stroke=1)
-    keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", ""]
-    c.setStrokeGray(1); c.setLineWidth(0.6)
-    for i, k in enumerate(keys):
-        if not k:
-            continue
-        cx = px + pw / 2 + ((i % 3) - 1) * 48; cy = py + ph - 170 - (i // 3) * 40
-        c.circle(cx, cy, 16, fill=0, stroke=1); c.setFont("Sans", 13); c.drawCentredString(cx, cy - 4.5, k)
-    c.setFillGray(0)
+    ph = 330; pw = ph * 1086 / 1448; px = B.ML + 5
+    B.photo("handy_angelika.jpg", px, y - ph, pw, ph, caption="Lichtbild: Asservat, Handy A. Wohlfahrt (gesperrt)")
     tx = px + pw + 30; tw = B.W - B.MR - 40 - tx
     c.setFont("SansB", 12); c.drawString(tx, y - 20, "So geht's")
     yy = B.text(tx, y - 40, tw, "1. Akte Rot weiß, was Angelika als PIN benutzt.\n2. Die Zahlen dazu findet ihr in euren eigenen Akten.\n"

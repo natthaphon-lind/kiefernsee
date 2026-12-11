@@ -208,19 +208,8 @@ def rita_b1():
     A2.rule(y + 4); y -= 14
     c.setFont("SansB", 11.5); c.drawString(B.ML, y, "Chat auf Siggis Handy"); y -= 16
     y = A2.head_line(y, X.RITA3_CHAT_HEAD, 8.2) - 4
-    bw = B.W - B.ML - B.MR - 40
-    for who, t, msg in X.RITA3_CHAT:
-        msg = B.noemo(msg)
-        own = who == "Siggi"
-        lines = simpleSplit(msg, "Sans", 9.8, bw * 0.62 - 20)
-        h = 16 + len(lines) * 13 + 6
-        x = B.ML + (bw * 0.38 if own else 0)
-        c.setFillColorRGB(*((0.86, 0.95, 0.84) if own else (0.95, 0.95, 0.95))); c.roundRect(x, y - h, bw * 0.62, h, 6, fill=1, stroke=0)
-        c.setFillGray(0.3); c.setFont("SansB", 8.4); c.drawString(x + 10, y - 12, who); c.drawRightString(x + bw * 0.62 - 10, y - 12, t)
-        c.setFillGray(0); yy = y - 26
-        for ln in lines:
-            c.setFont("Sans", 9.8); c.drawString(x + 10, yy, ln); yy -= 13
-        y -= h + 8
+    B.chat_export(B.ML, y, B.W - B.ML - B.MR - 40, X.RITA3_CHAT, "Siggi", [("Gerät", "Smartphone S. Kowalski, freiwillig vorgelegt"),
+                  ("Chat", "Privatchat mit Rita Schäfer")], photo_name="handy_siggi.jpg", ph=150, own_label="S. Kowalski", size=9.4, lead=12.4)
     B.new_page()
 
 
