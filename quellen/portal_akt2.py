@@ -263,8 +263,8 @@ JS = r'''<script>
   $("uvForm").addEventListener("submit",function(e){ e.preventDefault(); var v=($("uvPin").value||"").replace(/\D/g,""), m=$("uvMsg"); m.hidden=false;
     if(v==="'''+A.KASTEN_CODE+r'''"){ setP("uv"); uvOpen(); return }
     m.className="msg bad"; if(v.length!==4){ m.textContent="Der Code hat genau 4 Ziffern."; return }
-    uvTries++; var pen = uvTries>1; if(pen && window.__kgame) window.__kgame.penalty(2);
-    m.textContent = "Der Kasten piept zweimal. Falscher Code"+(pen?" (−1 Punkt)":" – der nächste Fehlversuch kostet 1 Punkt")+". Welches Jahr meint Herr Lenz? Fragt Akte Blau nach der Chronik."; });
+    uvTries++; var pen = true; if(window.__kgame) window.__kgame.penalty(2);
+    m.textContent = "Der Kasten piept zweimal. Falscher Code"+" (−1 Punkt)"+". Welches Jahr meint Herr Lenz? Fragt Akte Blau nach der Chronik."; });
   if(getP().uv) uvOpen();
 
   // ---------- Karte antippen (R-10) ----------

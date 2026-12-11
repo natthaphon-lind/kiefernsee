@@ -180,7 +180,7 @@ JS = r'''<script>
     $("kjOut").innerHTML=h }
   $("kjForm").addEventListener("submit",function(e){ e.preventDefault(); var v=($("kjNr").value||"").replace(/\D/g,"");
     if(v.length!==4){ msg("kjMsg",false,"Die Artikelnummer hat 4 Ziffern."); return }
-    if(!ART[v]){ kjBad++; var p=kjBad>1; if(p) pen(); msg("kjMsg",false,"Artikel "+v+" ist in der Kasse nicht angelegt."+(p?" (−1 Punkt)":" Der erste Fehlversuch ist frei.")); return }
+    if(!ART[v]){ kjBad++; var p=true; pen(); msg("kjMsg",false,"Artikel "+v+" ist in der Kasse nicht angelegt."+" (−1 Punkt)"); return }
     $("kjMsg").hidden=true; kjShow(v); if(v==="3102"){ setP("kasse"); unlockTile("r15") } });
   if(getP().kasse){ unlockTile("r15") }
 
@@ -224,8 +224,8 @@ JS = r'''<script>
   function camOpen(){ unlockTile("b13"); $("camOpen").hidden=false; $("camForm").hidden=true; $("camMsg").hidden=true }
   $("camForm").addEventListener("submit",function(e){ e.preventDefault(); var v=($("camT").value||"").replace(/\D/g,"").replace(/^0+/,"");
     if(v==="11"){ setP("cam"); camOpen(); return }
-    camBad++; var p=camBad>1; if(p) pen();
-    msg("camMsg",false,(v==="2311"?"Das ist die Uhrzeit der Kamera. Stimmt deren Uhr? ":"Das passt nicht. ")+"Sucht einen Clip, dessen echte Uhrzeit ihr aus einer anderen Akte kennt."+(p?" (−1 Punkt)":" Der erste Fehlversuch ist frei.")) });
+    camBad++; var p=true; pen();
+    msg("camMsg",false,(v==="2311"?"Das ist die Uhrzeit der Kamera. Stimmt deren Uhr? ":"Das passt nicht. ")+"Sucht einen Clip, dessen echte Uhrzeit ihr aus einer anderen Akte kennt."+" (−1 Punkt)") });
   if(getP().cam) camOpen();
 
   // ---------- Handy-PIN (B-15) ----------
@@ -235,8 +235,8 @@ JS = r'''<script>
   ["1","2","3","4","5","6","7","8","9","","0",""].forEach(function(k){ var b=document.createElement("button"); b.type="button"; b.textContent=k; if(!k){ b.style.visibility="hidden" }
     b.addEventListener("click",function(){ if(pin.length>=6) return; pin+=k; dots();
       if(pin.length===6){ if(pin===PIN){ setP("pin"); pinOpen(); return }
-        pinBad++; var p=pinBad>2; if(p) pen();
-        msg("pinMsg",false,"Falsche PIN."+(p?" (−1 Punkt)":(pinBad===1?" Noch 2 freie Versuche.":" Noch 1 freier Versuch.")));
+        pinBad++; var p=true; pen();
+        msg("pinMsg",false,"Falsche PIN."+" (−1 Punkt)");
         setTimeout(function(){ pin=""; dots() },500) } });
     $("pinKeys").appendChild(b) });
   $("pinDel").addEventListener("click",function(){ pin=pin.slice(0,-1); dots() });
