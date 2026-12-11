@@ -180,3 +180,25 @@ STERNE = [
     ("Bonus: Böttchers Betrug erkannt", "+1 Stern"),
     ("Im Schnitt mindestens 7 von 10 Punkten pro Akt (mit Verhör)", "+1 Stern"),
 ]
+
+# Epilog für die Leser (Web-App, nach der Wertung)
+LESER_GRUSS = "Liebe Ermittlerinnen, liebe Ermittler,"
+LESER_TEXT = [
+    "ihr habt es geschafft. Zwei Akten, drei Akte, ein Verhör – und am Ende eine Wahrheit, die keiner von euch allein "
+    "hätte finden können. Akte Rot wusste, was Akte Blau fehlte, und umgekehrt. Genau dafür ist dieses Spiel gemacht: "
+    "dass ihr euch gegenübersitzt, einander zuhört, zweifelt, streitet und am Ende gemeinsam sicher seid.",
+    "Holger Brandner ist nicht durch einen geplanten Mord gestorben, sondern durch einen Streit, der zu weit ging – und "
+    "durch ein Geheimnis, das seit Jahrzehnten im Schilf lag. Manchmal ist die Wahrheit kleiner und trauriger, als man denkt. "
+    "Herauszufinden, warum etwas geschehen ist, ist die eigentliche Arbeit.",
+    "Danke, dass ihr am Kiefernsee ermittelt habt. Wenn euch der Fall gefallen hat, freue ich mich sehr über eine ehrliche "
+    "Rezension. Sie hilft anderen Ermittlerteams, diesen Fall zu finden.",
+    "Euer Ausweis bleibt gültig: Sterne, Dienstgrad und Dienstnummer nehmt ihr mit in den nächsten Fall.",
+]
+LESER_NAME = "Natthaphon Lind"
+BAND2_TEXT = [
+    "Kriminalpolizei Seebrück, ein Montagmorgen. Wendland stellt einen verstaubten Karton auf den Tisch: ein ungelöster Fall "
+    "aus dem Herbst 1989, wenige Wochen bevor die Mauer fiel.",
+    "Dazu gibt es zwei Akten. Eine stammt aus dem Westen, die andere aus dem Archiv der Stasi. Jede erzählt nur die halbe "
+    "Geschichte – und jede lügt an einer anderen Stelle.",
+    "„Ihr kennt das Prinzip“, sagt Wendland. „Rot und Blau. Diesmal ist die Spur nur ein bisschen kälter.“",
+]
