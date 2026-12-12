@@ -1,5 +1,8 @@
 """Zusatzseiten (Ausbau auf 100 Seiten). Nutzt die Helfer aus build_farbe und akt2_book."""
 from reportlab.lib.utils import simpleSplit
+from reportlab.graphics.barcode.qr import QrCodeWidget
+from reportlab.graphics.shapes import Drawing
+from reportlab.graphics import renderPDF
 import extra_data as X
 import akt2_book as A2
 
@@ -192,16 +195,11 @@ def rita_r1():
     A2.rule(y + 4); y -= 14
     c.setFont("SansB", 11.5); c.drawString(B.ML, y, "Sicherstellung"); y -= 18
     y = _rows(y, X.CONT_FUND)
-    # Container-Skizze
-    y -= 6
-    bx = B.ML + 20; by = y - 130
-    c.setFillColorRGB(0.35, 0.5, 0.35); c.roundRect(bx, by, 120, 120, 6, fill=1, stroke=0)
-    c.setFillColorRGB(0.2, 0.3, 0.2); c.rect(bx + 30, by + 80, 60, 14, fill=1, stroke=0)
-    c.setFillGray(1); c.setFont("SansB", 9); c.drawCentredString(bx + 60, by + 50, "ALTKLEIDER")
-    c.setFillColorRGB(0.15, 0.3, 0.7); c.ellipse(bx + 150, by + 10, bx + 220, by + 70, fill=1, stroke=0)
-    c.setFillColorRGB(0.85, 0.25, 0.25); c.ellipse(bx + 170, by + 58, bx + 200, by + 80, fill=1, stroke=0)
-    c.setFillGray(0); c.setFont("Form", 8); c.drawString(bx + 230, by + 40, "Asservat 23: blauer Müllsack,")
-    c.drawString(bx + 230, by + 28, "oben die rote Jacke")
+    # Foto der Spurensicherung
+    y -= 4
+    pw = B.W - B.ML - B.MR - 40 - 10; ph = min(pw / 1.5, y - 90); pw = ph * 1.5
+    B.photo("container.jpg", B.ML + 5, y - ph, pw, ph,
+            caption="Lichtbild: Altkleidercontainer an der Schranke, Asservat 23 nach der Entnahme (Montag, 14:05 Uhr)")
     B.new_page()
 
 
@@ -213,19 +211,8 @@ def rita_b1():
     A2.rule(y + 4); y -= 14
     c.setFont("SansB", 11.5); c.drawString(B.ML, y, "Chat auf Siggis Handy"); y -= 16
     y = A2.head_line(y, X.RITA3_CHAT_HEAD, 8.2) - 4
-    bw = B.W - B.ML - B.MR - 40
-    for who, t, msg in X.RITA3_CHAT:
-        msg = B.noemo(msg)
-        own = who == "Siggi"
-        lines = simpleSplit(msg, "Sans", 9.8, bw * 0.62 - 20)
-        h = 16 + len(lines) * 13 + 6
-        x = B.ML + (bw * 0.38 if own else 0)
-        c.setFillColorRGB(*((0.86, 0.95, 0.84) if own else (0.95, 0.95, 0.95))); c.roundRect(x, y - h, bw * 0.62, h, 6, fill=1, stroke=0)
-        c.setFillGray(0.3); c.setFont("SansB", 8.4); c.drawString(x + 10, y - 12, who); c.drawRightString(x + bw * 0.62 - 10, y - 12, t)
-        c.setFillGray(0); yy = y - 26
-        for ln in lines:
-            c.setFont("Sans", 9.8); c.drawString(x + 10, yy, ln); yy -= 13
-        y -= h + 8
+    B.chat_export(B.ML, y, B.W - B.ML - B.MR - 40, X.RITA3_CHAT, "Siggi", [("Gerät", "Smartphone S. Kowalski, freiwillig vorgelegt"),
+                  ("Chat", "Privatchat mit Rita Schäfer")], photo_name="handy_siggi.jpg", ph=150, own_label="S. Kowalski", size=9.4, lead=12.4)
     B.new_page()
 
 
@@ -238,23 +225,15 @@ def rita_r2():
     _box(B.ML, y, bw, hh, fill=(0.97, 0.97, 0.98))
     _rows(y - 22, X.FASER, x=B.ML + 14, w=bw - 14, lw=110)
     y -= hh + 24
-    # Mikroskop-Skizze
+    # Mikroskop-Aufnahmen (Fotos)
     c.setFont("SansB", 10.5); c.drawString(B.ML, y, "Unter dem Mikroskop (200-fach)"); y -= 14
-    r = 62
-    for i, (lab, col, curly) in enumerate([("Fasern unter den Nägeln", (0.45, 0.08, 0.1), True),
-                                            ("Asservat 23 (Rita)", (0.9, 0.3, 0.3), False)]):
-        cx = B.ML + 80 + i * 220; cy = y - r - 6
-        c.setFillColorRGB(0.98, 0.97, 0.93); c.setStrokeGray(0.4); c.setLineWidth(1.2); c.circle(cx, cy, r, fill=1, stroke=1)
-        c.setStrokeColorRGB(*col); c.setLineWidth(2)
-        for k in range(6):
-            p = c.beginPath(); x0 = cx - 50; y0 = cy - 40 + k * 16; p.moveTo(x0, y0)
-            for s in range(1, 11):
-                dy = (5 if s % 2 else -5) if curly else 0.6 * (s % 3 - 1)
-                p.lineTo(x0 + s * 10, y0 + dy + (k % 2) * 2)
-            c.saveState(); p2 = c.beginPath(); p2.circle(cx, cy, r - 2); c.clipPath(p2, stroke=0, fill=0); c.drawPath(p, stroke=1, fill=0); c.restoreState()
-        c.setFillGray(0); c.setFont("Form", 8.6); c.drawCentredString(cx, cy - r - 14, lab)
-        c.setFont("Form", 7.6); c.setFillGray(0.4)
-        c.drawCentredString(cx, cy - r - 26, "gekräuselt, Schuppen sichtbar: Wolle" if curly else "glatt, gleichmäßig: Kunstfaser"); c.setFillGray(0)
+    d = min((bw - 30) / 2, y - 110)
+    for i, (img, lab, sub) in enumerate([("faser_wolle.jpg", "Fasern unter den Nägeln", "gekräuselt, Schuppen sichtbar: Wolle"),
+                                         ("faser_acryl.jpg", "Asservat 23 (Rita)", "glatt, gleichmäßig: Kunstfaser")]):
+        fx = B.ML + 5 + i * (d + 30)
+        B.photo(img, fx, y - d - 4, d, d)
+        c.setFillGray(0); c.setFont("Form", 8.6); c.drawCentredString(fx + d / 2, y - d - 22, lab)
+        c.setFont("Form", 7.6); c.setFillGray(0.4); c.drawCentredString(fx + d / 2, y - d - 34, sub); c.setFillGray(0)
     B.new_page()
 
 
@@ -263,26 +242,16 @@ def rita_b2():
     y = B.doc_head("B-17  ·  NACHTRAG 2", "Ritas Fitnessarmband", "Schlafprotokoll Freitag auf Samstag")
     y = A2.head_line(y, X.ARMBAND_HEAD) - 8
     bw = B.W - B.ML - B.MR - 40
-    # Handy-Ansicht
-    pw, ph = 230, 300
-    px = B.ML; py = y - ph
-    c.setFillGray(0.12); c.roundRect(px, py, pw, ph, 22, fill=1, stroke=0)
-    c.setFillColorRGB(0.1, 0.16, 0.28); c.roundRect(px + 10, py + 14, pw - 20, ph - 28, 14, fill=1, stroke=0)
-    c.setFillGray(1); c.setFont("SansB", 12); c.drawString(px + 24, py + ph - 42, "Schlaf · Fr 25.09.")
-    c.setFont("Sans", 9); c.setFillColorRGB(0.7, 0.8, 0.95); c.drawString(px + 24, py + ph - 58, "6 Std. 11 Min. · erholsam")
-    # Balken 22–5 Uhr
-    gx, gy, gw = px + 24, py + ph - 140, pw - 48
-    for k, (a, b, lvl) in enumerate([(22.68, 23.33, 1), (23.33, 25.17, 2), (25.17, 28.87, 1)]):
-        x0 = gx + (a - 22) / 7 * gw; x1 = gx + (b - 22) / 7 * gw
-        c.setFillColorRGB(*((0.35, 0.55, 0.95) if lvl == 2 else (0.55, 0.75, 1))); c.rect(x0, gy, x1 - x0, 20 + lvl * 14, fill=1, stroke=0)
-    c.setFillColorRGB(0.7, 0.8, 0.95); c.setFont("Sans", 7.5)
-    for h, lab in [(22, "22"), (24, "0"), (26, "2"), (28, "4"), (29, "5")]:
-        c.drawCentredString(gx + (h - 22) / 7 * gw, gy - 12, lab)
-    yy = gy - 36
+    # Foto: Ritas Handy mit Schlafauswertung (Beweismittelbeutel)
+    ph = 300; pw = ph * 1086 / 1448
+    px = B.ML + 5; py = y - ph - 4
+    B.photo("schlaf_handy.jpg", px, py, pw, ph)
+    yy = py - 24
+    c.setFont("FormB", 9); c.drawString(px, yy, "Auswertung Armband (Kriminaltechnik)"); yy -= 15
     for t, v in X.ARMBAND:
-        c.setFillGray(1); c.setFont("MonoB", 8.6); c.drawString(px + 24, yy, t)
-        c.setFont("Sans", 8.6); c.drawString(px + 108, yy, v); yy -= 15
-    c.setFillGray(0)
+        c.setFont("MonoB", 8.6); c.drawString(px, yy, t)
+        c.setFont("Form", 8.6); c.drawString(px + 84, yy, v); yy -= 13
+    pw += 5
     tx = px + pw + 24; tw = B.ML + bw - tx
     yy = B.text(tx, y - 6, tw, X.ARMBAND_NOTE, "Form", 10, 14) - 10
     B.text(tx, yy, tw, X.ARMBAND_RITA, "SerifI", 10.4, 14.6)
@@ -327,27 +296,15 @@ def asservatenkammer():
 def zeitung():
     y = B.H - B.MT - 6
     bw = B.W - B.ML - B.MR
-    c.setFillColorRGB(0.97, 0.96, 0.92); c.rect(B.ML - 10, 60, bw + 20, y - 50, fill=1, stroke=0); c.setFillGray(0)
-    c.setFont("SerifB", 30); c.drawCentredString(B.W / 2, y - 30, "Seebrücker Anzeiger")
-    c.setLineWidth(1.4); c.line(B.ML, y - 40, B.W - B.MR, y - 40); c.setLineWidth(0.5); c.line(B.ML, y - 44, B.W - B.MR, y - 44)
-    c.setFont("Form", 8.5); c.drawString(B.ML, y - 56, X.ZEITUNG_DATE); c.drawRightString(B.W - B.MR, y - 56, "1,90 €")
-    y -= 92
-    c.setFont("SerifB", 23); c.drawString(B.ML, y, X.ZEITUNG_TITLE); y -= 22
-    y = B.text(B.ML, y, bw, X.ZEITUNG_LEAD, "SerifB", 11.4, 15.6) - 6
+    ph = 520; pw = ph * 1086 / 1448
+    B.photo("zeitung.jpg", B.ML + (bw - pw) / 2, y - ph, pw, ph)
+    y -= ph + 26
     colw = (bw - 20) / 2
     paras = X.ZEITUNG_TEXT.split("\n")
-    yl = B.text(B.ML, y, colw, "\n".join(paras[:2]), "Serif", 9.8, 13.4, gap=6)
-    yr = B.text(B.ML + colw + 20, y, colw, paras[2], "Serif", 9.8, 13.4, gap=6) - 10
-    c.setStrokeGray(0.5); c.line(B.ML + colw + 10, y + 10, B.ML + colw + 10, min(yl, yr - 150))
-    _box(B.ML + colw + 20, yr, colw, 150, fill=(1, 1, 1), stroke=0.4)
-    c.setFont("SansB", 11); c.drawString(B.ML + colw + 30, yr - 20, X.ZEITUNG_BOX_TITLE)
-    B.text(B.ML + colw + 30, yr - 38, colw - 20, X.ZEITUNG_BOX, "Serif", 9.4, 12.8)
-    y = min(yl, yr - 150) - 20
-    c.setLineWidth(1); c.setStrokeGray(0); c.line(B.ML, y + 8, B.W - B.MR, y + 8)
-    c.setFont("SansB", 9); c.drawString(B.ML, y - 8, "KURZ NOTIERT"); y -= 26
-    for h, t in X.ZEITUNG_KURZ:
-        c.setFont("SansB", 9.6); c.drawString(B.ML, y, h + ":")
-        y = B.text(B.ML + 80, y, bw - 80, t, "Serif", 9.6, 13, gap=0) - 8
+    c.setFont("SansB", 8.4); c.setFillGray(0.35); c.drawString(B.ML, y + 4, "AUS DEM ARTIKEL"); c.setFillGray(0)
+    yl = B.text(B.ML, y - 10, colw, paras[2], "Serif", 9.4, 12.8)
+    c.setFont("SansB", 9.4); c.drawString(B.ML + colw + 20, y - 10, X.ZEITUNG_BOX_TITLE)
+    B.text(B.ML + colw + 20, y - 24, colw, X.ZEITUNG_BOX, "Serif", 9.4, 12.8)
     B.new_page()
 
 
@@ -418,32 +375,36 @@ def nochmal():
 
 
 def vorschau():
-    # Seite 1: Akte des nächsten Falls
-    y = B.H - B.MT - 10
-    c.setFont("SansB", 9); c.setFillGray(0.45); c.drawString(B.ML, y, "VORSCHAU"); c.setFillGray(0)
-    y -= 40; c.setFont("SansB", 32); c.drawString(B.ML, y, "Euer nächster Fall")
-    y -= 22; c.setFont("SerifI", 12); c.setFillGray(0.3); c.drawString(B.ML, y, "Die Akte liegt schon auf Wendlands Schreibtisch."); c.setFillGray(0)
-    y -= 40
     bw = B.W - B.ML - B.MR
-    # Aktendeckel
-    c.setFillColorRGB(0.86, 0.76, 0.55); c.setStrokeColorRGB(0.6, 0.5, 0.3); c.roundRect(B.ML + 30, y - 380, bw - 60, 380, 6, fill=1, stroke=1)
-    c.setFillColorRGB(0.8, 0.7, 0.5); c.roundRect(B.ML + 30, y - 6, 140, 26, 6, fill=1, stroke=0)
-    c.setFillGray(0.2); c.setFont("FormB", 9); c.drawString(B.ML + 44, y + 4, "KRIMINALPOLIZEI SEEBRÜCK")
-    c.setFillGray(0); c.setFont("Mono", 10); c.drawString(B.ML + 56, y - 40, "AZ 31 Js 1005/HO  ·  VERSCHLUSSSACHE")
-    yy = B.text(B.ML + 56, y - 80, bw - 120, X.VORSCHAU, "SerifI", 12.4, 18)
-    B.fc(B.INK); c.setFont("SerifBI", 17); c.drawString(B.ML + 56, yy - 10, "J. Wendland"); c.setFillGray(0)
-    B.stamp(B.W - B.MR - 120, y - 330, "DEMNÄCHST", -8, 18)
+    # Seite 99: Epilog an die Leser (Vorschau Band 2 vorerst raus, Harry 12.12.)
+    y = B.doc_head(*X.LESER_HEAD)
+    y = B.text(B.ML, y, bw, X.LESER_TEXT, "Serif", 11.4, 16.6, gap=9)
+    B.fc(B.INK); c.setFont("SerifBI", 18); c.drawString(B.ML, y - 8, X.LESER_NAME); c.setFillGray(0)
     B.new_page()
-    # Seite 2: Dienstnummer + Dank
+    # Seite 100: Dienstnummer, Rezension, Kontakt
     y = B.doc_head("BIS ZUM NÄCHSTEN FALL", "Euer Ausweis zählt weiter", "Sterne, Dienstgrad, Dienstnummer")
     y = B.text(B.ML, y, bw, X.VORSCHAU_NOTE, "Serif", 10.8, 15.4) - 16
     for lab in ["Akte Rot · Dienstnummer", "Akte Blau · Dienstnummer"]:
         c.setFont("SansB", 10); c.drawString(B.ML, y, lab)
         c.setStrokeGray(0.4); c.setLineWidth(0.8); c.rect(B.ML + 180, y - 10, 220, 28, fill=0, stroke=1)
         y -= 50
-    y -= 40
+    y -= 30
     c.setFont("SansB", 18); c.drawCentredString(B.W / 2, y, "Fall gelöst.")
-    c.setFont("SerifI", 11.5); c.setFillGray(0.35); c.drawCentredString(B.W / 2, y - 24, "Danke, dass ihr ermittelt habt.")
-    c.drawCentredString(B.W / 2, y - 42, "Wie hat euch der Fall gefallen? Eine Rezension hilft uns sehr.")
-    c.drawCentredString(B.W / 2, y - 60, "Und sie hilft anderen Ermittlerteams, diesen Fall zu finden."); c.setFillGray(0)
+    c.setFont("SerifI", 11.5); c.setFillGray(0.35); c.drawCentredString(B.W / 2, y - 24, "Danke, dass ihr ermittelt habt."); c.setFillGray(0)
+    y -= 60
+    # zwei Kästen: Rezension (QR) und Kontakt
+    gap = 18; kw = (bw - gap) / 2; kh = 190
+    for k, x in enumerate([B.ML, B.ML + kw + gap]):
+        c.setFillColorRGB(0.97, 0.97, 0.95); c.setStrokeGray(0.75); c.setLineWidth(0.8); c.roundRect(x, y - kh, kw, kh, 6, fill=1, stroke=1); c.setFillGray(0)
+    q = 96; qx = B.ML + 16; qy = y - kh + 18
+    w = QrCodeWidget(B.PORTAL + X.REZENSION_PFAD); w.barWidth = q; w.barHeight = q; w.barBorder = 2
+    c.setFillGray(1); c.rect(qx - 2, qy - 2, q + 4, q + 4, fill=1, stroke=0); c.setFillGray(0)
+    d = Drawing(q, q); d.add(w); renderPDF.draw(d, c, qx, qy)
+    c.setFont("SansB", 12); c.drawString(B.ML + 16, y - 28, "Wie hat euch der Fall gefallen?")
+    B.text(B.ML + q + 28, y - 60, kw - q - 40, "Scannt den Code und schreibt eine ehrliche Rezension. Das dauert zwei Minuten und hilft sehr.", "Serif", 10, 14)
+    x2 = B.ML + kw + gap + 16
+    c.setFont("SansB", 12); c.drawString(x2, y - 28, "Etwas klappt nicht?")
+    yy = B.text(x2, y - 52, kw - 32, "Ein Rätsel hakt, die Web-App streikt oder ihr habt eine Idee für den nächsten Fall? "
+                "Schreibt mir, ich lese jede Nachricht:", "Serif", 10, 14)
+    c.setFont("MonoB", 10.5); c.drawString(x2, yy - 8, X.KONTAKT_MAIL)
     B.new_page()

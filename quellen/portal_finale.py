@@ -58,16 +58,7 @@ S["wertung"] = card("wertung", "Finale · Urteil und Beförderung", "Die Wertung
                     '<h3>Beförderung für Akte Blau</h3><p class="small">Akte Blau scannt diesen Code mit der Kamera-App des eigenen Handys.</p>'
                     '<div id="wtQr" class="qrbox"></div></div>'
                     '<div id="wtMsg" class="msg" hidden></div>'
-                    '<button type="button" data-view="epilog" class="ghost">Zum Epilog</button>', "alle")
-
-S["epilog"] = card("epilog", "Finale · Zum Schluss", "Fall abgeschlossen",
-                   f'<div class="paper"><p><i>{E(F.EPILOG)}</i></p><p class="small">– J. Wendland, Kriminalpolizei Seebrück</p></div>'
-                   f'<p><b>{E(F.LESER_GRUSS)}</b></p>' + "".join(f"<p>{E(t)}</p>" for t in F.LESER_TEXT)
-                   + f'<p style="font-family:Georgia,serif;font-style:italic;font-size:20px;margin-top:4px">{E(F.LESER_NAME)}</p>'
-                   '<div class="card" style="padding:14px;border-left:4px solid var(--stamp)">'
-                   '<span class="lab">Vorschau · Band 2</span><h3>Der nächste Fall</h3>'
-                   + "".join(f"<p>{E(t)}</p>" for t in F.BAND2_TEXT)
-                   + '<p class="small">Erscheint demnächst. Bis dahin: Ausweis gut aufheben.</p></div>', "alle")
+                    '<button type="button" data-view="feedback">2 Minuten Feedback geben</button>', "alle")
 
 S["lock4"] = card("lock4", "Finale · Die Anklage", "Noch versiegelt",
                   '<p>Das Finale öffnet sich auf diesem Handy, sobald ihr Akt 3 gelöst und euren Verdacht unter „Akt abschließen“ versiegelt habt.</p>'
@@ -75,7 +66,7 @@ S["lock4"] = card("lock4", "Finale · Die Anklage", "Noch versiegelt",
 
 ROT_NAV4 = [("r18", "R-18", "Hubert"), ("r19", "R-19", "Büro Böttcher")]
 BLAU_NAV4 = [("b18", "B-18", "Brandners Notizbuch"), ("b19", "B-19", "E-Mail Böttcher")]
-ALL_NAV4 = [("anklage", "Anklage", "Versiegeln"), ("verhoer", "Verhör", "Angelika gegenüber"), ("wertung", "Wertung", "Sterne und Beförderung"), ("epilog", "Epilog", "Zum Schluss")]
+ALL_NAV4 = [("anklage", "Anklage", "Versiegeln"), ("verhoer", "Verhör", "Angelika gegenüber"), ("wertung", "Wertung", "Sterne und Beförderung")]
 VIEWS4 = [k for k, _a, _b in ROT_NAV4 + BLAU_NAV4 + ALL_NAV4]
 
 CSS = r"""

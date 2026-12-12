@@ -8,7 +8,7 @@ def game_html(suspects):
     opts = "".join(f'<option value="{i}">{E(n)}</option>' for i, n in enumerate(suspects))
     return f'''<section id="v-akt" class="card alle" hidden>
 <span class="lab"><span class="tag alle">FÜR BEIDE</span> Akt <span class="actN">1</span> · Abschluss</span><h2>Akt <span class="actN">1</span> abschließen</h2>
-<div id="aktLocked" class="msg">Versiegelt euren Verdacht erst, wenn ihr <a id="aktLink" href="#code">Akt <span class="actN">1</span></a> gelöst und die Auflösung im Buch (Seite <span id="actPage">30</span>) gelesen habt.</div>
+<div id="aktLocked" class="msg">Versiegelt euren Verdacht, sobald ihr <a id="aktLink" href="#code">Akt <span class="actN">1</span></a> gelöst habt – und zwar bevor ihr die Auflösung im Buch (Seite <span id="actPage">30</span>) lest.</div>
 <div id="aktOpen" hidden style="display:flex;flex-direction:column;gap:12px">
 <p>Wer steckt eurer Meinung nach hinter allem? Jeder wählt <b>geheim auf seinem eigenen Handy</b> einen Hauptverdacht. Zeigt dem anderen nicht euren Bildschirm.</p>
 <label for="sus">Mein Hauptverdacht nach Akt <span class="actN">1</span></label>

@@ -51,14 +51,14 @@ def opener():
 
 
 def ablauf():
-    y = B.doc_head("FINALE  ·  FÜR BEIDE", "So läuft das Finale", "Drei Schritte bis zum Urteil")
+    y = B.doc_head("FINALE  ·  FÜR BEIDE", "So läuft das Finale", "Vier Schritte bis zum Urteil")
     steps = [
         ("1", "Die letzten Akten", "Lest R-18 und R-19 (Rot) sowie B-18 und B-19 (Blau) und erzählt euch, was drinsteht. "
          "Danach gibt es keine neuen Spuren mehr."),
         ("2", "Die Anklage", "Füllt gemeinsam die Anklageschrift auf Seite 82 aus: Wer, wie, warum – und die Bonusfrage. "
          "Dann versiegelt Akte Rot die Anklage in der Web-App. Ab jetzt lässt sie sich nicht mehr ändern."),
         ("3", "Das Verhör", "Angelika Wohlfahrt lügt fünfmal. Jedes Mal legt ihr das passende Beweisstück vor: Akte Rot scannt in "
-         "der Web-App das Aktenetikett unten rechts auf der Akte. Hält das Beweisstück in Akte Blau, dreht Akte Blau das Buch "
+         "der Web-App das Aktenetikett unten rechts auf der Akte. Steckt das Beweisstück in Akte Blau, dreht Akte Blau das Buch "
          "einfach zu Akte Rot. Falsches Beweisstück: Sie blockt, und es kostet 1 Punkt."),
         ("4", "Urteil und Beförderung", "Nach dem Geständnis lest ihr die Auflösung. Die Web-App öffnet eure Siegel aus allen Akten, "
          "zählt die Sterne und befördert euch. Akte Blau holt sich die Sterne per QR-Code vom Handy der Spielleitung."),
@@ -72,7 +72,7 @@ def ablauf():
         B.text(B.ML + 64, y - 44, B.W - B.ML - B.MR - 90, d, "Serif", 10.3, 14.4, gap=0)
         y -= h + 12
     c.setFillColorRGB(0.99, 0.95, 0.85); c.roundRect(B.ML, y - 84, B.W - B.ML - B.MR, 84, 6, fill=1, stroke=0); c.setFillGray(0)
-    c.setFont("SansB", 11.5); c.drawString(B.ML + 14, y - 22, "Kein Netz für die Kamera?")
+    c.setFont("SansB", 11.5); c.drawString(B.ML + 14, y - 22, "Die Kamera klappt nicht?")
     B.text(B.ML + 14, y - 40, B.W - B.ML - B.MR - 28,
            "Ihr könnt das Aktenzeichen auch eintippen, zum Beispiel „R-14“. Die Liste aller Akten steht auf der nächsten Seite, alle Etiketten zum Scannen auf Seite 84 und 85.",
            "Serif", 10.3, 14.4)
@@ -180,7 +180,7 @@ def anklage():
 
 
 def verhoer():
-    y = B.doc_head("FINALE  ·  FÜR BEIDE", "Das Verhör", "Vernehmungsraum 2 · Dienstag, 10:00 Uhr")
+    y = B.doc_head("FINALE  ·  FÜR BEIDE", "Das Verhör", "Vernehmungsraum 2 · Dienstag, 14:00 Uhr")
     y = B.text(B.ML, y, B.W - B.ML - B.MR, F.VERHOER_INTRO, "SerifI", 10.8, 15.4) - 10
     bw = B.W - B.ML - B.MR
     bh = 260
@@ -193,7 +193,7 @@ def verhoer():
                            "Akte Rot tippt auf „Aktenetikett scannen“ und hält die Kamera auf das Etikett unten rechts auf der Akte "
                            "oder in der Asservatenkammer (Seite 84 | 85). Oder tippt das Aktenzeichen ein.",
                            "Richtig: Angelika gibt nach, die nächste Runde beginnt. Falsch: Sie blockt, −1 Punkt. Pro Runde gibt es einen Tipp für 1 Punkt.",
-                           "Nach fünf Runden kommt das Geständnis. Erst dann umblättern."], 1):
+                           "Nach fünf Runden kommt das Geständnis. Die Asservatenkammer (Seite 84 | 85) dürft ihr jederzeit nutzen, die Auflösung ab Seite 87 lest ihr erst danach."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(B.ML + 18, yy, f"{i}.")
         yy = B.text(B.ML + 36, yy, bw - 36 - 160, t, "Serif", 10.4, 14.2, gray=1, gap=5)
     c.setFillGray(0)

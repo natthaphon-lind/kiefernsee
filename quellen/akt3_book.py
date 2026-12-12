@@ -41,24 +41,20 @@ def opener():
 def task():
     y = B.doc_head("AKT 3  ·  FÜR BEIDE", A.TITLE, "Euer Auftrag für Akt 3")
     y = B.text(B.ML, y, B.W - B.ML - B.MR,
-               "Die Akten stehen auf Seite 56 bis 69: links Rot, rechts Blau. Vier davon öffnet ihr in der Web-App – zwei davon "
-               "mit der Kamera eures Handys. Tragt alles, was eine Uhrzeit hat, in den Zeitstrahl auf Seite 70 ein.",
+               "Die Akten stehen auf Seite 56 bis 69: links Rot, rechts Blau. Vier davon öffnet ihr in der Web-App, für eine davon "
+               "braucht ihr die Kamera eures Handys. Tragt alles, was eine Uhrzeit hat, in den Zeitstrahl auf Seite 70 ein.",
                "Serif", 10.6, 15) - 6
     for (k, qq, opts) in A.Q:
-        bh = 30 + len(opts) * 22 + 10
+        bh = 40
         c.setStrokeGray(0); c.setLineWidth(1); c.rect(B.ML, y - bh, B.W - B.ML - B.MR, bh, fill=0, stroke=1)
-        c.setFont("SansB", 9); c.setFillGray(0.4); c.drawString(B.ML + 14, y - 18, k.upper()); c.setFillGray(0)
-        c.setFont("SansB", 12); c.drawString(B.ML + 80, y - 18, qq)
-        yy = y - 44
-        for i, o in enumerate(opts, 1):
-            c.setLineWidth(0.8); c.rect(B.ML + 80, yy - 3, 11, 11, fill=0, stroke=1)
-            c.setFont("SansB", 10.5); c.drawString(B.ML + 100, yy, f"{i}")
-            c.setFont("Serif", 10.6); c.drawString(B.ML + 116, yy, o)
-            yy -= 22
-        y -= bh + 14
+        c.setFont("SansB", 9); c.setFillGray(0.4); c.drawString(B.ML + 14, y - 24, k.upper()); c.setFillGray(0)
+        fs = 12.5
+        while c.stringWidth(qq, "SansB", fs) > B.W - B.ML - B.MR - 96: fs -= 0.5
+        c.setFont("SansB", fs); c.drawString(B.ML + 80, y - 24, qq)
+        y -= bh + 12
     B.text(B.ML, y - 4, B.W - B.ML - B.MR,
-           "Habt ihr euch auf alle drei Antworten geeinigt? Dann prüft sie in der Web-App – wie, steht auf Seite 71. "
-           "Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
+           "Ermittelt erst, dann entscheidet: Die Antwortmöglichkeiten stehen auf Seite 71. Schlagt sie erst auf, wenn ihr eine "
+           "eigene Theorie habt. Dort prüft ihr in der Web-App und versiegelt euren Verdacht. Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
     B.new_page()
 
 
@@ -185,7 +181,7 @@ def r14():
     B.qr(B.ML + bw - qs - 4, y - qs - 4, qs, B.PORTAL + "#r14", "portal")
     B.text(B.ML, y - 4, bw - 130, A.BLOCK_HOWTO, "SerifI", 9.6, 13)
     y -= max(hh, qs + 30) + 6
-    sw = bw - 30; sh = y - 70
+    sw = bw - 30; sh = y - 112   # unten frei für Blatt-Beschriftung + Aktenetikett
     hidden_sheet(B.ML + 15, y - sh, sw, sh)
     B.new_page()
 
@@ -194,27 +190,15 @@ def r15():
     B.akte_tab("rot")
     y = B.doc_head("R-15  ·  AKTE ROT", "Kiosk-Kasse in der Rezeption", "Durchsuchung Büro Böttcher, Montag, 28.09.")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.BON_INTRO, "Serif", 10.2, 14.2) - 10
-    rw, lh = 190, 13.5
-    rh = lh * len(A.BON) + 30
+    rw = 165; rh = rw * 1448 / 1086
     x0 = B.ML + 10
-    c.saveState(); c.translate(x0 + rw / 2, y - rh / 2); c.rotate(-2)
-    c.setFillColorRGB(0.2, 0.14, 0.08); c.setFillAlpha(0.2); c.rect(-rw / 2 + 4, -rh / 2 - 4, rw, rh, fill=1, stroke=0); c.setFillAlpha(1)
-    c.setFillColorRGB(0.985, 0.98, 0.96); c.setStrokeGray(0.85); c.rect(-rw / 2, -rh / 2, rw, rh, fill=1, stroke=1)
-    yy = rh / 2 - 22
-    for t, st in A.BON:
-        c.setFillGray(0.3)
-        if st == "c":
-            c.setFont("Mono", 8.6); c.drawCentredString(0, yy, t)
-        elif t:
-            A2.smudged(-rw / 2 + 14, yy, t, "MonoB" if st == "b" else "Mono", 9 if st == "b" else 8.6, blot=(0.8, 0.78, 0.72))
-        yy -= lh
-    c.restoreState(); c.setFillGray(0)
+    B.photo("bon_kiosk.jpg", x0, y - rh, rw, rh)
     tx = x0 + rw + 34; tw = B.W - B.MR - 40 - tx
     c.setFont("SansB", 11); c.drawString(tx, y - 10, "Zustand")
     B.text(tx, y - 28, tw, A.BON_NOTE, "Serif", 10, 14)
     y -= rh + 30
     A2.sealed_box(B.ML, y, B.W - B.ML - B.MR - 40, 230, "Kassenjournal – versiegelt",
-                  A.KASSE_INTRO + " Ab dem zweiten unbekannten Artikel kostet jede Suche 1 Punkt.", "r15")
+                  A.KASSE_INTRO + " Jeder unbekannte Artikel kostet 1 Punkt.", "r15")
     B.new_page()
 
 
@@ -235,28 +219,22 @@ def r17():
     y = A2.head_line(y, A.OBDUKTION_HEAD)
     bw = B.W - B.ML - B.MR - 40
     c.setFillColorRGB(0.97, 0.97, 0.98); c.setStrokeGray(0.7)
-    rows_h = sum(max(B.lines_h(v, "Serif", 10, bw - 140, 14), 14) + 12 for _, v in A.OBDUKTION) + 30
+    rows_h = sum(max(B.lines_h(v, "Serif", 9.4, bw - 140, 12.6), 12.6) + 8 for _, v in A.OBDUKTION) + 24
     c.rect(B.ML, y - rows_h, bw, rows_h, fill=1, stroke=1); c.setFillGray(0)
-    yy = y - 22
+    yy = y - 18
     for k, v in A.OBDUKTION:
         c.setFont("FormB", 9); c.drawString(B.ML + 14, yy, k.upper())
-        yy = B.text(B.ML + 124, yy, bw - 140, v, "Serif", 10, 14, gap=0) - 12
+        yy = B.text(B.ML + 124, yy, bw - 140, v, "Serif", 9.4, 12.6, gap=0) - 8
     # Skizze Stoß
-    y -= rows_h + 26
+    y -= rows_h + 20
     c.setFont("SansB", 10.5); c.drawString(B.ML, y, "Skizze der Rechtsmedizin: Lage der Blutergüsse")
     y -= 14
-    sx = B.ML + 60; sy = y - 170
-    c.setStrokeGray(0.3); c.setLineWidth(1.2)
-    c.circle(sx + 40, sy + 160, 14, fill=0, stroke=1)                    # Kopf
-    c.line(sx + 40, sy + 146, sx + 40, sy + 70)                          # Rumpf
-    c.line(sx + 40, sy + 130, sx + 10, sy + 95); c.line(sx + 40, sy + 130, sx + 70, sy + 95)
-    c.line(sx + 40, sy + 70, sx + 22, sy); c.line(sx + 40, sy + 70, sx + 58, sy)
-    B.fc(B.ROT); c.circle(sx + 30, sy + 122, 5, fill=1, stroke=0); c.circle(sx + 50, sy + 122, 5, fill=1, stroke=0); c.setFillGray(0)
-    c.setStrokeGray(0.5); c.setLineWidth(0.6); c.setDash(3, 2)
-    c.line(sx - 20, sy, sx + 120, sy); c.line(sx + 60, sy + 122, sx + 140, sy + 122); c.setDash()
-    c.setFont("Form", 8.6); c.drawString(sx + 144, sy + 119, "1,22 m über der Fußsohle")
-    c.drawString(sx + 144, sy + 105, "Abstand 28 cm, beide Hände")
-    c.drawString(sx + 144, sy + 160, "Opfer: 1,86 m")
+    ph = min(y - 52, 300); pw = ph * 1086 / 1448
+    B.photo("koerperschema.jpg", B.ML + 5, y - ph - 4, pw, ph)
+    tx = B.ML + pw + 34
+    c.setFont("Form", 9); c.drawString(tx, y - 20, "Opfer: 1,86 m")
+    c.drawString(tx, y - 36, "Blutergüsse: 1,22 m über der Fußsohle")
+    c.drawString(tx, y - 52, "Abstand 28 cm, beide Hände")
     B.new_page()
 
 
@@ -272,7 +250,7 @@ def b13():
     B.photo("kamera.jpg", B.ML + 5, y - fh, fw, fh)
     c.setFont("SansB", 10); c.drawString(B.ML, y - fh - 20, "Standbild CAM1 · 7 Clips mit Bewegung · Nachtsicht · ohne Ton")
     y -= fh + 38
-    A2.sealed_box(B.ML, y, bw, 250, "Die Clips – versiegelt", A.CAM_HOWTO + " Ab dem zweiten Fehlversuch kostet jeder Versuch 1 Punkt.", "b13", qsize=104)
+    A2.sealed_box(B.ML, y, bw, 250, "Die Clips – versiegelt", A.CAM_HOWTO + " Jeder Fehlversuch kostet 1 Punkt.", "b13", qsize=104)
     B.new_page()
 
 
@@ -298,27 +276,12 @@ def b15():
     B.flip(); B.akte_tab("blau")
     y = B.doc_head("B-15  ·  AKTE BLAU", "Das Handy von Angelika Wohlfahrt", "Kriminaltechnik Seebrück, Montag, 28.09.")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.HANDY_INTRO, "Serif", 10.4, 14.6) - 12
-    px, pw, ph = B.ML + 10, 190, 330
-    py = y - ph
-    c.setFillGray(0.1); c.roundRect(px, py, pw, ph, 24, fill=1, stroke=0)
-    c.setFillColorRGB(0.16, 0.3, 0.22); c.roundRect(px + 9, py + 12, pw - 18, ph - 24, 16, fill=1, stroke=0)
-    c.setFillGray(1); c.setFont("SansB", 30); c.drawCentredString(px + pw / 2, py + ph - 70, "00:41")
-    c.setFont("Sans", 8.5); c.drawCentredString(px + pw / 2, py + ph - 86, "Montag, 28. September")
-    c.setFont("Sans", 9); c.drawCentredString(px + pw / 2, py + ph - 120, "PIN eingeben")
-    for i in range(6):
-        c.circle(px + pw / 2 - 50 + i * 20, py + ph - 136, 4, fill=0, stroke=1)
-    keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", ""]
-    c.setStrokeGray(1); c.setLineWidth(0.6)
-    for i, k in enumerate(keys):
-        if not k:
-            continue
-        cx = px + pw / 2 + ((i % 3) - 1) * 48; cy = py + ph - 170 - (i // 3) * 40
-        c.circle(cx, cy, 16, fill=0, stroke=1); c.setFont("Sans", 13); c.drawCentredString(cx, cy - 4.5, k)
-    c.setFillGray(0)
+    ph = 330; pw = ph * 1086 / 1448; px = B.ML + 5
+    B.photo("handy_angelika.jpg", px, y - ph, pw, ph, caption="Lichtbild: Asservat, Handy A. Wohlfahrt (gesperrt)")
     tx = px + pw + 30; tw = B.W - B.MR - 40 - tx
     c.setFont("SansB", 12); c.drawString(tx, y - 20, "So geht's")
     yy = B.text(tx, y - 40, tw, "1. Akte Rot weiß, was Angelika als PIN benutzt.\n2. Die Zahlen dazu findet ihr in euren eigenen Akten.\n"
-                "3. Öffnet B-15 in der Web-App (oder scannt den Code) und tippt die PIN ein. Ab dem dritten Fehlversuch kostet jeder Versuch 1 Punkt.",
+                "3. Öffnet B-15 in der Web-App (oder scannt den Code) und tippt die PIN ein. Jede falsche PIN kostet 1 Punkt.",
                 "Serif", 10.2, 14.2, gap=5)
     B.qr(tx + (tw - 110) / 2, yy - 130, 110, B.PORTAL + "#b15", "portal")
     B.new_page()
@@ -329,22 +292,8 @@ def b16():
     y = B.doc_head("B-16  ·  AKTE BLAU", "Preisliste im Kiosk", "Kiosk am Kiefernsee, in der Rezeption")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.PREISLISTE_HEAD, "SerifI", 10.2, 14) - 10
     bw = B.W - B.ML - B.MR - 40
-    lh = 25
-    bh = lh * len(A.ARTIKEL) + 110
-    c.setFillColorRGB(1, 0.99, 0.9); c.setStrokeColorRGB(0.8, 0.75, 0.55); c.setLineWidth(1.4)
-    c.roundRect(B.ML + 10, y - bh, bw - 20, bh, 10, fill=1, stroke=1); c.setFillGray(0)
-    B.fc(B.INK); c.setFont("SerifBI", 20); c.drawCentredString(B.ML + bw / 2, y - 36, "Preise · Kiosk")
-    c.setFont("SerifI", 9.5); c.setFillGray(0.35); c.drawString(B.ML + 40, y - 60, "Art.-Nr."); c.drawString(B.ML + 120, y - 60, "Artikel")
-    c.drawRightString(B.ML + bw - 50, y - 60, "Euro"); c.setFillGray(0)
-    yy = y - 84
-    for nr, t, p in A.ARTIKEL:
-        B.fc(B.INK); c.setFont("SerifBI", 13); c.drawString(B.ML + 40, yy, nr)
-        c.setFont("SerifI", 13); c.drawString(B.ML + 120, yy, t); c.drawRightString(B.ML + bw - 50, yy, p)
-        c.setStrokeColorRGB(0.85, 0.8, 0.6); c.setLineWidth(0.4); c.setDash(1, 3); c.line(B.ML + 40, yy - 6, B.ML + bw - 50, yy - 6); c.setDash()
-        yy -= lh
-    c.setFillColorRGB(0.6, 0.12, 0.12); c.setFont("SerifBI", 11)
-    B.text(B.ML + 40, yy - 6, bw - 90, A.PREISLISTE_NOTE, "SerifBI", 11, 15, gray=0.25)
-    c.setFillGray(0)
+    ph = min(y - 80, 470); pw = ph * 1086 / 1448
+    B.photo("preisliste.jpg", B.ML + (bw - pw) / 2, y - ph, pw, ph)
     B.new_page()
 
 
@@ -405,14 +354,14 @@ def solve():
             c.setFont("Serif", 10.6); c.drawString(B.ML + 24, y, o); y -= 19
         y -= 12
     y -= 6
-    bh = 170; bw = B.W - B.ML - B.MR
+    bh = 184; bw = B.W - B.ML - B.MR
     B.fc(B.NIGHT); c.rect(B.ML, y - bh, bw, bh, fill=1, stroke=0)
     c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 9); c.drawString(B.ML + 18, y - 24, "SO GEHT'S")
     c.setFillGray(1); c.setFont("SansB", 14); c.drawString(B.ML + 18, y - 44, "Einigt euch – dann prüfen.")
     yy = y - 70
-    for i, t in enumerate(["Kreuzt gemeinsam je eine Antwort an.",
-                           "Einer von euch öffnet in der Web-App „Akt 3 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht.",
-                           "Bei „Richtig!“ geht es auf Seite 74 weiter. Jeder Fehlversuch kostet 2 Punkte."], 1):
+    for i, t in enumerate(["Einigt euch auf je eine Antwort.",
+                           "Einer von euch öffnet in der Web-App „Akt 3 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht. Jeder Fehlversuch kostet 2 Punkte.",
+                           "Bei „Richtig!“ versiegelt jeder unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Erst dann geht es auf Seite 74 weiter."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(B.ML + 18, yy, f"{i}.")
         yy = B.text(B.ML + 36, yy, bw - 36 - 160, t, "Serif", 10.6, 14.6, gray=1, gap=5)
     c.setFillGray(0)
@@ -430,7 +379,7 @@ def help_page():
     y -= 40
     c.setFont("SansB", 12); c.drawString(B.ML, y, "Und wenn ein Werkzeug klemmt?"); y -= 18
     tips = [("Spurenscanner (R-14)", "Viel Licht, kein Schatten vom Handy auf dem Blatt. Das Blatt soll den Rahmen füllen. Geht die Kamera "
-             "nicht, macht ein normales Foto und ladet es im Scanner hoch. Notfalls zeigt der Scanner die Schrift gegen 1 Punkt."),
+             "nicht, macht ein normales Foto und ladet es im Scanner hoch. Klappt beides nicht, zeigt die Web-App die Schrift ohne Punktabzug."),
             ("Van-Kamera (B-13)", "Sucht einen Clip, dessen echte Uhrzeit ihr aus einer anderen Akte kennt. Vergleicht beide Zeiten. "
              "Geht die Kamera vor oder nach? Um wie viel?"),
             ("Kassenjournal (R-15)", "Auf dem Bon steht, was verkauft wurde. Die Preisliste (B-16) sagt, welche Nummer dazu gehört."),
@@ -448,7 +397,7 @@ def help_page():
 
 
 def solution():
-    y = B.doc_head("AUFLÖSUNG AKT 3", "Die Nacht am Steg", "Erst lesen, wenn die Web-App „Richtig!“ zeigt.")
+    y = B.doc_head("AUFLÖSUNG AKT 3", "Die Nacht am Steg", "Erst lesen, wenn die Web-App „Richtig!“ zeigt und ihr versiegelt habt.")
     for h, t in A.SOLUTION:
         B.fc(B.ROT); c.setFont("SansB", 12); c.drawString(B.ML, y, h); c.setFillGray(0)
         y = B.text(B.ML, y - 17, B.W - B.ML - B.MR - 10, t, "Serif", 9.8, 13.4, gap=0) - 12
@@ -460,7 +409,7 @@ def solution():
     yy = B.text(B.ML + 16, y - 60, B.W - B.ML - B.MR - 32, A.WENDLAND_END, "SerifI", 9.8, 13.6, gray=1) - 4
     c.setFillGray(1); c.setFont("SansB", 10.5); c.drawString(B.ML + 16, yy, "Bevor ihr weiterspielt"); yy -= 17
     qtop = yy + 12
-    for i, t in enumerate(["In der Web-App „Akt abschließen“ öffnen (oder Code scannen): Jeder versiegelt geheim seinen Hauptverdacht nach Akt 3.",
+    for i, t in enumerate(["Versiegeln gehört vor diese Seite. Vergessen? Dann ehrlich den Verdacht von vorher versiegeln (Code rechts).",
                            "Akte Blau zeigt den Übergabe-Code, Akte Rot scannt ihn.",
                            "Pause! Im Finale „Die Anklage“ sitzt ihr Angelika gegenüber."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 10); c.drawString(B.ML + 16, yy, f"{i}.")

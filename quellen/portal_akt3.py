@@ -22,8 +22,8 @@ S["r14"] = card("r14", "R-14 · Asservat 14 · Kriminaltechnik, Montag, 28.09.",
                 '<div id="scBox" hidden class="scanwrap"><video id="scVid" playsinline muted></video><canvas id="scCv"></canvas>'
                 '<div class="hrow"><button type="button" id="scStop" class="ghost">Scanner aus</button><button type="button" id="scBoost" class="ghost">Kontrast +</button></div></div>'
                 '<div id="scMsg" class="msg" hidden></div>'
-                '<details id="scHelp"><summary>Der Scanner klappt bei uns gar nicht</summary><p class="small">Dann zeigt euch die Kriminaltechnik die Schrift. Das kostet 1 Punkt.</p>'
-                '<button type="button" id="scReveal" class="ghost">Schrift zeigen · −1</button><p id="scText" class="mono zettelrev" hidden>'
+                '<details id="scHelp"><summary>Der Scanner klappt bei uns gar nicht</summary><p class="small">Dann zeigt euch die Kriminaltechnik die Schrift – ohne Punktabzug. Probiert den Scanner oder ein Foto aber vorher einmal aus, dann wird der Knopf frei.</p>'
+                '<button type="button" id="scReveal" class="ghost" disabled>Schrift zeigen</button><p id="scText" class="mono zettelrev" hidden>'
                 + "<br>".join(E(z) for z in A.BLOCK_HIDDEN) + '</p></details>', "rot")
 
 S["r15"] = card("r15", "R-15 · Durchsuchung Büro Böttcher, Montag, 28.09.", "Kiosk-Kasse in der Rezeption",
@@ -157,7 +157,8 @@ JS = r'''<script>
   }
   function msg(id,ok,t){ var m=$(id); m.hidden=false; m.className="msg "+(ok===true?"ok":ok===false?"bad":""); m.textContent=t }
   function stopSc(){ if(raf) cancelAnimationFrame(raf); raf=0; if(stream) stream.getTracks().forEach(function(t){t.stop()}); stream=null }
-  $("scStart").addEventListener("click",function(){
+  function scTried(){ setP("sctry"); if(!getP().screv) $("scReveal").disabled=false }
+  $("scStart").addEventListener("click",function(){ scTried();
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ msg("scMsg",false,"Dieses Handy erlaubt hier keine Kamera. Macht ein Foto und ladet es hoch."); return }
     navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280}}}).then(function(st){
       stream=st; vid.srcObject=st; vid.play(); $("scBox").hidden=false; $("scMsg").hidden=true; setP("scan");
@@ -167,10 +168,10 @@ JS = r'''<script>
   $("scStop").addEventListener("click",function(){ stopSc(); $("scBox").hidden=true });
   window.addEventListener("hashchange",function(){ if(stream){ stopSc(); $("scBox").hidden=true } });
   $("scBoost").addEventListener("click",function(){ gamma=gamma>=2.6?1.2:gamma+0.4; $("scBoost").textContent="Kontrast "+(Math.round(gamma*10)/10) });
-  $("scFile").addEventListener("change",function(e){ var f=e.target.files&&e.target.files[0]; if(!f) return; stopSc();
+  $("scFile").addEventListener("change",function(e){ var f=e.target.files&&e.target.files[0]; if(!f) return; scTried(); stopSc();
     var img=new Image(); img.onload=function(){ $("scBox").hidden=false; filt(img,img.naturalWidth,img.naturalHeight); setP("scan"); URL.revokeObjectURL(img.src) }; img.src=URL.createObjectURL(f) });
-  $("scReveal").addEventListener("click",function(){ if(!getP().screv){ pen(); setP("screv") } $("scText").hidden=false; $("scReveal").disabled=true });
-  if(getP().screv){ $("scText").hidden=false; $("scReveal").disabled=true }
+  $("scReveal").addEventListener("click",function(){ if(!getP().screv){ setP("screv") } $("scText").hidden=false; $("scReveal").disabled=true });
+  if(getP().screv){ $("scText").hidden=false; $("scReveal").disabled=true } else if(getP().sctry){ $("scReveal").disabled=false }
 
   // ---------- Kassenjournal (R-15) ----------
   var J='''+json.dumps(A.JOURNAL, ensure_ascii=False)+r''', ART='''+json.dumps({n: t for n, t, _p in A.ARTIKEL}, ensure_ascii=False)+r''', kjBad=0;
@@ -222,7 +223,7 @@ JS = r'''<script>
     if(G&&G.sealed(3)){ m.className="msg"; m.textContent="Akt 3 ist schon versiegelt."; return }
     for(var i=0;i<3;i++){ if(a[i]!==RIGHT[i]){ if(G) G.wrong(3); m.className="msg bad"; m.textContent="Hauptkommissarin Wendland schüttelt den Kopf. "+WRONG[i]+" (−2 Punkte)"; return } }
     if(G) G.right(3);
-    m.className="msg ok"; m.textContent='''+json.dumps(A.RIGHT_MSG.replace("Lest jetzt die Auflösung von Akt 3 im Buch.", "Lest jetzt die Auflösung von Akt 3 im Buch (Seite 74). Danach versiegelt jeder unter „Akt abschließen“ seinen Hauptverdacht."), ensure_ascii=False)+r''';
+    m.className="msg ok"; m.textContent='''+json.dumps(A.RIGHT_MSG.replace("Lest jetzt die Auflösung von Akt 3 im Buch.", "Bevor ihr die Auflösung lest: Jeder versiegelt jetzt unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Dann geht es im Buch auf Seite 74 weiter."), ensure_ascii=False)+r''';
   });
   var H='''+json.dumps([list(h) for h in A.HINTS], ensure_ascii=False)+r''', box=$("hintBox3");
   H.forEach(function(h,qi){
