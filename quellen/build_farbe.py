@@ -213,9 +213,9 @@ def stamp(x, y, s, ang=-6, size=13):
 
 
 # ================= Bonus „Der Umschlag“: Notizzettel =================
-BONUS_R2 = ("Nachtrag KHK Wendland: Das Schloss liegt jetzt eingetütet bei mir. Die eingravierte Nummer "
+BONUS_R2 = ("Nachtrag EKHK'in Wendland: Das Schloss liegt jetzt eingetütet bei mir. Die eingravierte Nummer "
             "sehen Sie auf dem Foto vorn auf dem Aktendeckel. Lesbar ist nur der Anfang.")
-BONUS_B1 = ("Notiz KHK Wendland: Den Rest der Nummer vom Bootsschloss „Chantal“ hat mir der Hersteller "
+BONUS_B1 = ("Notiz EKHK'in Wendland: Den Rest der Nummer vom Bootsschloss „Chantal“ hat mir der Hersteller "
             "durchgegeben. Ich habe ihn hinten auf den Aktendeckel geschrieben, mit Bleistift.")
 BONUS_FOOT = "→ Bonus im Portal"
 
@@ -335,8 +335,8 @@ RULES = [
     ("Ihr seid zwei Ermittler",
      "Einer übernimmt Akte Rot, der andere Akte Blau. Zu dritt oder zu viert bildet ihr zwei Teams."),
     ("So sitzt ihr",
-     "Setzt euch gegenüber, das Buch liegt aufgeschlagen zwischen euch. Ab Seite 16 (im Übungsfall schon auf Seite 8 und 9) gehört jede linke "
-     "Seite Akte Rot, jede rechte Seite Akte Blau. Die blauen Seiten stehen für Rot auf dem Kopf – für "
+     "Setzt euch gegenüber, das Buch liegt aufgeschlagen zwischen euch. Auf den Akten-Doppelseiten ab Seite 16 (im Übungsfall schon auf Seite 8 und 9) gehört die linke "
+     "Seite Akte Rot, die rechte Seite Akte Blau. Seiten „Für beide“ lest ihr gemeinsam. Die blauen Seiten stehen für Rot auf dem Kopf – für "
      "Blau stehen sie richtig herum. So lest ihr beide gleichzeitig und blättert gemeinsam weiter."),
     ("Die goldene Regel",
      "Jeder liest nur seine eigene Seite. Ihr dürft euch alles vorlesen, beschreiben und erzählen – aber "
@@ -421,13 +421,13 @@ def letter_page():
 
 # ================= SEITE 4: Auftrag Akt 1 =================
 Q = [("Frage 1", "Wo ist Holger Brandner ins Wasser gekommen?",
-      ["am Badestrand", "am Bootssteg", "mitten auf dem See, aus dem Tretboot"]),
+      ["am Badestrand", "mitten auf dem See, aus dem Tretboot", "am Bootssteg"]),
      ("Frage 2", "In welchem Zeitraum ist es passiert?",
       ["zwischen 21:30 und 23:00 Uhr", "zwischen 23:30 und 0:30 Uhr",
        "zwischen 0:30 und 2:00 Uhr", "nach 2:00 Uhr"]),
      ("Frage 3", "Welcher Gegenstand des Opfers fehlt?",
-      ["sein Handy", "seine Brieftasche", "seine rote Ledermappe", "sein Autoschlüssel"])]
-RIGHT = (2, 2, 3)
+      ["sein Zimmerschlüssel (Chalet 3)", "seine Brieftasche", "sein Handy", "seine rote Ledermappe"])]
+RIGHT = (3, 2, 4)
 
 
 def task_page():
@@ -439,20 +439,16 @@ def task_page():
              "Achtung: Einige Spuren sehen wichtig aus und sind es nicht. Andere sehen harmlos aus und sind "
              "der Schlüssel.", "Serif", 10.6, 15) - 6
     for (k, qq, opts) in Q:
-        bh = 30 + len(opts) * 22 + 10
+        bh = 40
         c.setStrokeGray(0); c.setLineWidth(1); c.rect(ML, y - bh, W - ML - MR, bh, fill=0, stroke=1)
-        c.setFont("SansB", 9); c.setFillGray(0.4); c.drawString(ML + 14, y - 18, k.upper()); c.setFillGray(0)
-        c.setFont("SansB", 12.5); c.drawString(ML + 80, y - 18, qq)
-        yy = y - 44
-        for i, o in enumerate(opts, 1):
-            c.setLineWidth(0.8); c.rect(ML + 80, yy - 3, 11, 11, fill=0, stroke=1)
-            c.setFont("SansB", 10.5); c.drawString(ML + 100, yy, f"{i}")
-            c.setFont("Serif", 10.8); c.drawString(ML + 116, yy, o)
-            yy -= 22
-        y -= bh + 14
+        c.setFont("SansB", 9); c.setFillGray(0.4); c.drawString(ML + 14, y - 24, k.upper()); c.setFillGray(0)
+        fs = 12.5
+        while c.stringWidth(qq, "SansB", fs) > W - ML - MR - 96: fs -= 0.5
+        c.setFont("SansB", fs); c.drawString(ML + 80, y - 24, qq)
+        y -= bh + 12
     text(ML, y - 4, W - ML - MR,
-         "Habt ihr euch auf alle drei Antworten geeinigt? Dann prüft sie im Ermittlerportal – "
-         "wie, steht auf Seite 27. Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
+         "Ermittelt erst, dann entscheidet: Die Antwortmöglichkeiten stehen auf Seite 27. Schlagt sie erst auf, wenn ihr eine "
+         "eigene Theorie habt. Dort prüft ihr eure Antworten im Ermittlerportal und versiegelt euren Verdacht. Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
     new_page()
 
 
@@ -489,12 +485,12 @@ def cast_page():
 
 # ================= SEITE 6: Lageplan =================
 def map_page():
-    y = doc_head("FÜR BEIDE", "Lageplan Campingplatz am Kiefernsee", "Luftbild der Polizeidrohne, Samstag, 26.09. · Norden ist oben")
+    y = doc_head("FÜR BEIDE", "Lageplan Campingplatz am Kiefernsee", "Luftbild der Polizeidrohne, Samstag, 26.09., nach der Bergung · Norden ist oben")
     side = W - ML - MR
     photo("lageplan_beschriftet.jpg", ML, y - side, side, side, border=False)
     text(ML, y - side - 20, side,
          "Rita Schäfer wohnt auf Parzelle 3, gleich oberhalb vom Steg. Nova Sommer steht mit ihrem Van auf G2. "
-         "Die Wetterstation hängt an der Gaststätte Seeklause.", "Serif", 9.8, 13.4)
+         "Die Wetterstation hängt an der Gaststätte Seeklause. Die „Chantal“ liegt auf dem Bild schon wieder am Steg.", "Serif", 9.8, 13.4)
     new_page()
 
 
@@ -796,10 +792,10 @@ CHAT = [
 def b2():
     flip(); akte_tab("blau")
     y = doc_head("B-2  ·  AKTE BLAU", "Chat „Kiefernsee Dauercamper“",
-                 "Auszug aus der Gruppe, vom Handy von Angelika Wohlfahrt, Donnerstag bis Samstag")
-    chat_export(ML, y, W - ML - MR - 40, CHAT, "Angelika", [("Gerät", "Smartphone A. Wohlfahrt (Asservat B-15)"),
+                 "Auszug aus der Gruppe, vom Handy von Siggi Kowalski (Parzelle 14), Donnerstag bis Samstag")
+    chat_export(ML, y, W - ML - MR - 40, CHAT, "Siggi", [("Gerät", "Smartphone S. Kowalski, freiwillig vorgelegt am Samstag"),
                 ("App", "Messenger · Gruppe „Kiefernsee Dauercamper“ (31 Mitglieder)"), ("Zeitraum", "Do 24.09. bis Sa 26.09., Auszug")],
-                photo_name="handy_angelika.jpg", ph=120, own_label="A. Wohlfahrt")
+                photo_name="handy_siggi_gruppe.jpg", ph=120, own_label="S. Kowalski")
     new_page()
 
 
@@ -871,35 +867,11 @@ def b5():
     flip(); akte_tab("blau")
     y = doc_head("B-5  ·  AKTE BLAU", "Das Schwarze Brett an der Rezeption",
                  "Fotografiert am Samstag, 26.09., 8:00 Uhr")
-    # Foto der Pinnwand, auf Rahmen beschnitten; Zettel liegen auf dem Kork
-    CROP = (290 / 1448, 280 / 1086, 1160 / 1448, 960 / 1086)
+    # Foto der Pinnwand mit den Zetteln (ein Bild, keine doppelten Zettel)
     bw0 = W - ML - MR
-    bh0 = bw0 * (870 / 680) ** -1
+    bh0 = bw0 * 939 / 1200
     by0 = y - bh0
-    photo("brett.jpg", ML, by0, bw0, bh0, crop=CROP, border=False)
-    # Korkfläche im Ausschnitt (Anteile vom Ausschnitt)
-    kx0, kx1 = ML + 0.075 * bw0, ML + 0.925 * bw0
-    ky1 = by0 + (1 - 0.095) * bh0
-    NOTECOL = [(1, 0.96, 0.6), (0.99, 0.82, 0.86), (0.82, 0.92, 1), (1, 1, 1), (0.85, 0.96, 0.8), (1, 0.9, 0.7)]
-    ni = [0]
-    gapx = 12
-    colw = (kx1 - kx0 - 3 * gapx) / 2
-    ys = [ky1 - 10, ky1 - 10]
-    for colk, head, body, ang in NOTES:
-        col = int(colk)
-        nx = kx0 + gapx + col * (colw + gapx)
-        ls_h = lines_h(body, "SerifI", 9.2, colw - 24, 12)
-        nh = ls_h + 38
-        ny = ys[col] - nh
-        c.saveState(); c.translate(nx + colw / 2, ny + nh / 2); c.rotate(ang)
-        c.setFillColorRGB(0.2, 0.12, 0.05); c.setFillAlpha(0.35); c.rect(-colw / 2 + 3, -nh / 2 - 3, colw, nh, fill=1, stroke=0)
-        c.setFillAlpha(1)
-        fc(NOTECOL[ni[0] % 6]); ni[0] += 1; c.rect(-colw / 2, -nh / 2, colw, nh, fill=1, stroke=0)
-        fc(ROT); c.circle(0, nh / 2 - 7, 3.5, fill=1, stroke=0); c.setFillGray(0)
-        c.setFont("SansB", 9.6); c.drawString(-colw / 2 + 11, nh / 2 - 24, head)
-        text(-colw / 2 + 11, nh / 2 - 38, colw - 24, body, "SerifI", 9.2, 12, gap=1)
-        c.restoreState()
-        ys[col] = ny - 8
+    photo("brett.jpg", ML, by0, bw0, bh0, border=False)
     c.setFont("Sans", 7.5); c.setFillGray(0.35)
     c.drawString(ML, by0 - 14, "Lichtbild: Spurensicherung Seebrück. Die Zettel hingen genau so am Brett.")
     c.setFillGray(0)
@@ -931,10 +903,10 @@ VALUES = [("Frage 1 · Wo?", [("am Badestrand", 0), ("am Bootssteg", 16), ("im T
           ("Frage 3 · Was fehlt?", [("Handy", 1), ("Brieftasche", 2), ("rote Ledermappe", 3), ("Autoschlüssel", 4)])]
 
 
-CHECK_Q = [("Frage 1 · Wo ist Brandner ins Wasser gekommen?", ["am Badestrand", "am Bootssteg", "mitten auf dem See, aus dem Tretboot"]),
+CHECK_Q = [("Frage 1 · Wo ist Brandner ins Wasser gekommen?", ["am Badestrand", "mitten auf dem See, aus dem Tretboot", "am Bootssteg"]),
            ("Frage 2 · Wann ist es passiert?", ["zwischen 21:30 und 23:00 Uhr", "zwischen 23:30 und 0:30 Uhr",
                                                 "zwischen 0:30 und 2:00 Uhr", "nach 2:00 Uhr"]),
-           ("Frage 3 · Was fehlt?", ["sein Handy", "seine Brieftasche", "seine rote Ledermappe", "sein Autoschlüssel"])]
+           ("Frage 3 · Was fehlt?", ["sein Zimmerschlüssel (Chalet 3)", "seine Brieftasche", "sein Handy", "seine rote Ledermappe"])]
 
 
 def num_step(n, x, y, t, w, gray=0, size=11, lead=15):
@@ -953,15 +925,15 @@ def code_page():
             c.setFont("Serif", 11); c.drawString(ML + 24, y, o); y -= 19
         y -= 14
     y -= 8
-    bh = 180; bw = W - ML - MR
+    bh = 222; bw = W - ML - MR
     fc(NIGHT); c.rect(ML, y - bh, bw, bh, fill=1, stroke=0)
     c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 9); c.drawString(ML + 18, y - 24, "SO GEHT'S")
     c.setFillGray(1); c.setFont("SansB", 14); c.drawString(ML + 18, y - 44, "Einigt euch – dann prüfen.")
     yy = y - 70
-    for i, t in enumerate(["Kreuzt gemeinsam je eine Antwort an.",
-                           "Einer von euch öffnet in der Web-App „Akt 1 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht.",
-                           "Bei „Richtig!“ geht es auf Seite 30 weiter. Bei „Leider falsch“ zeigt euch die Web-App, "
-                           "welche Frage noch nicht passt. Jeder Fehlversuch kostet 2 Punkte."], 1):
+    for i, t in enumerate(["Einigt euch auf je eine Antwort.",
+                           "Einer von euch öffnet in der Web-App „Akt 1 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht. "
+                           "Bei „Leider falsch“ zeigt die Web-App, welche Frage noch nicht passt. Jeder Fehlversuch kostet 2 Punkte.",
+                           "Bei „Richtig!“ versiegelt jeder unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Erst dann geht es auf Seite 30 weiter."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(ML + 18, yy, f"{i}.")
         yy = text(ML + 36, yy, bw - 36 - 160, t, "Serif", 11, 15, gray=1, gap=5)
     c.setFillGray(0)
@@ -974,13 +946,13 @@ def code_page():
 HINTS = [
     (14, "Frage 1 · Stufe 1", "Schaut genau, was in der Kopfwunde gefunden wurde. Wo auf dem Platz gibt es genau dieses Material?"),
     (31, "Frage 1 · Stufe 2", "Das Tretboot ist aus Kunststoff. Akte Blau weiß, welches Holz in dieser Woche grau gestrichen wurde – und was am Badestrand fehlt."),
-    (8,  "Frage 1 · Stufe 3", "Antwort 2: der Bootssteg. Die grau lasierten Lärchensplitter stammen vom frisch gestrichenen Steg."),
+    (8,  "Frage 1 · Stufe 3", "Antwort 3: der Bootssteg. Die grau lasierten Lärchensplitter stammen vom frisch gestrichenen Steg."),
     (22, "Frage 2 · Stufe 1", "Wer hat den Steg in der Nacht gesehen? Und wann fehlte das Boot zum ersten Mal?"),
     (5,  "Frage 2 · Stufe 2", "Brandner hat um 23:41 Uhr noch eine Sprachnachricht geschickt. Das Platschen um 1:30 Uhr hat eine harmlose Erklärung in Novas Story."),
     (36, "Frage 2 · Stufe 3", "Antwort 2: zwischen 23:30 und 0:30 Uhr. Um 23:41 lebte er noch, um 0:30 war das Boot weg."),
     (29, "Frage 3 · Stufe 1", "Vergleicht, was Brandner am Abend bei sich hatte, mit dem, was die Polizei gefunden hat."),
     (17, "Frage 3 · Stufe 2", "Das Versammlungsprotokoll nennt einen Gegenstand, der auf der Fundliste fehlt."),
-    (3,  "Frage 3 · Stufe 3", "Antwort 3: die rote Ledermappe mit dem Vorvertrag."),
+    (3,  "Frage 3 · Stufe 3", "Antwort 4: die rote Ledermappe mit dem Vorvertrag. Einen Zimmerschlüssel brauchte er nicht: Seine Tür stand offen (B-1, R-2)."),
 ]
 
 
@@ -1029,8 +1001,8 @@ SOLUTION = [
      "noch die Sprachnachricht: „Ich geh gleich noch runter zum Steg“ (B-3). Um 0:30 fehlte die „Chantal“ (R-3). "
      "Das laute Platschen um 1:30 Uhr (R-4) war Novas Hund Pepper (B-4, Story 1:28 Uhr) – eine falsche Fährte."),
     ("Was fehlt?  Die rote Ledermappe.", "Brandner hatte die Mappe mit dem Vorvertrag am Abend unter dem Arm (B-1, B-2). "
-     "Auf der Fundliste taucht sie nicht auf (R-2). Brieftasche, Geld, Handy und Autoschlüssel sind da. Wer auch immer am "
-     "Steg war, wollte kein Geld – er wollte die Mappe."),
+     "Auf der Fundliste taucht sie nicht auf (R-2). Brieftasche, Geld und Handy sind da. Einen Zimmerschlüssel brauchte er nicht: "
+     "Seine Tür stand offen (B-1, R-2). Kein Raub also. Ging es um die Mappe – oder ist sie aus einem anderen Grund verschwunden?"),
 ]
 
 
@@ -1054,9 +1026,9 @@ def solution_page():
     c.setFillGray(1); c.setFont("SansB", 10.5); c.drawString(ML + 16, yy, "Bevor ihr weiterspielt")
     yy -= 18
     qtop = yy + 12
-    for i, t in enumerate(["In der Web-App „Akt abschließen“ öffnen (oder Code scannen): Jeder versiegelt geheim auf seinem Handy seinen Hauptverdacht.",
-                           "Akte Blau zeigt danach den Übergabe-Code, Akte Rot scannt ihn. Das Handy von Akte Rot zeigt eure Punkte nach Akt 1.",
-                           "Gönnt euch eine Pause. In Akt 2 „Wer lügt?“ nehmt ihr die Verdächtigen ins Verhör. Sterne und Beförderung gibt es nach Akt 3."], 1):
+    for i, t in enumerate(["Noch nicht versiegelt? Dann jetzt „Akt abschließen“ (Code rechts).",
+                           "Akte Blau zeigt den Übergabe-Code, Akte Rot scannt ihn. Das Handy von Akte Rot zeigt eure Punkte nach Akt 1.",
+                           "Pause! In Akt 2 „Wer lügt?“ nehmt ihr die Verdächtigen ins Verhör. Sterne und Beförderung gibt es nach dem Finale."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 10); c.drawString(ML + 16, yy, f"{i}.")
         yy = text(ML + 32, yy, W - ML - MR - 50 - 130, t, "Serif", 10, 13.6, gray=1, gap=4)
     qx, qy = W - MR - 16 - 96, qtop - 96

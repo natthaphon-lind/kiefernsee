@@ -56,7 +56,7 @@ UE_BLAU = [
     ("Doris Pahl", [
         ("F", "Sie haben Herrn Krüger einen Brief geschrieben."),
         ("A", "Das ist mein gutes Recht. Satzung ist Satzung. Ich war seit Montag bei meiner Schwester in Hamburg. "
-              "Ich bin erst heute Mittag zurückgekommen."),
+              "Ich bin erst heute früh mit dem ersten Zug zurückgekommen."),
     ]),
 ]
 UE_BLAU_QR = ("Die Kollegen haben im Internet etwas gefunden, gepostet heute um 7:40 Uhr. Scannt den Code oder öffnet "
@@ -77,7 +77,7 @@ UE_RIGHT_MSG = ("Richtig! Mia hat Gustav nach dem Regen mit dem Bollerwagen zum 
                 "hat Größe 46 und war beim Skat, Doris Pahl war in Hamburg. Keiner von euch hatte alles – genau so läuft der "
                 "echte Fall. Weiter im Buch auf Seite 11.")
 UE_LEARN = [
-    ("Redet über alles", "Rot hatte die Stiefelspur, Blau den Enkel und den Blog. Allein hätte keiner den Fall gelöst."),
+    ("Redet über alles", "Rot hatte die Stiefelspur, Blau die Enkelin und den Blog. Allein hätte keiner den Fall gelöst."),
     ("Die Web-App gehört dazu", "Manche Beweise gibt es nur auf dem Handy: Fotos, Tonaufnahmen, Videos, ein Scanner. "
                                 "Der QR-Code auf einer Akte führt direkt dorthin."),
     ("Achtet auf Fallen", "Haller hatte ein Motiv, Pahl einen Grund. Ein Motiv ist noch kein Beweis. Prüft, wer wann wo war."),
@@ -127,7 +127,7 @@ ARMBAND_HEAD = ("Fitnessarmband von Rita Schäfer, freiwillig herausgegeben am M
                 "Nacht von Freitag auf Samstag")
 ARMBAND = [
     ("22:41", "eingeschlafen"),
-    ("23:20 – 1:10", "Tiefschlaf, Puls 52–56"),
+    ("23:20 – 1:10", "überwiegend Tiefschlaf, keine Wachphase, Puls 52–56"),
     ("22:41 – 4:52", "0 Schritte"),
     ("4:52", "aufgewacht, Wecker"),
     ("4:58 – 5:20", "312 Schritte"),
@@ -149,7 +149,7 @@ ZEITUNG_TEXT = (
     "Bei einem Streit stieß sie ihn, er schlug mit dem Kopf auf die Stegkante und ertrank. Statt Hilfe zu holen, ließ sie "
     "das Tretboot treiben, damit es wie ein Unfall aussah. Die Staatsanwaltschaft hat Anklage erhoben.\n"
     "„Den Fall hat ein junges Ermittlerteam gelöst, das Akten verglichen hat, die einzeln nichts bedeutet haben“, sagte "
-    "Erste Kriminalhauptkommissarin Jutta Wendland. Die beiden seien inzwischen befördert worden. Namen nannte sie nicht.")
+    "Erste Kriminalhauptkommissarin Jutta Wendland. Die beiden seien für eine Beförderung vorgeschlagen. Namen nannte sie nicht.")
 ZEITUNG_BOX_TITLE = "Altöl im Schilf: Betreiber unter Verdacht"
 ZEITUNG_BOX = ("Bei den Ermittlungen fanden Taucher alte Ölfässer im Schilf. Gegen den Platzbetreiber ermittelt das "
                "Betrugsdezernat: Er soll von den Fässern gewusst und es dem Käufer verschwiegen haben. Der Verkauf ist "
@@ -171,7 +171,7 @@ LOESUNG = [
         ("Wann?", [("R-3", "23:30 beide Boote angekettet, 0:30 „Chantal“ weg"), ("B-3", "23:41 Sprachnachricht: „gleich zum Steg“")],
          "zwischen 23:30 und 0:30 Uhr", "Das Platschen um 1:30 Uhr (R-4) war Novas Hund Pepper (B-4)."),
         ("Was fehlt?", [("B-1", "Brandner hat die rote Mappe bei der Versammlung"), ("R-2", "auf der Fundliste fehlt sie")],
-         "die rote Ledermappe", "Handy, Geld und Autoschlüssel sind da. Ein Raub war es nicht."),
+         "die rote Ledermappe", "Handy und Geld sind da, die Chalet-Tür stand offen (B-1). Ein Raub war es nicht."),
     ]),
     ("AKT 2", "Wer lügt?", [
         ("Der Schlüssel", [("R-8", "Fach 3 um 23:09 Uhr mit Code 1996 geöffnet"), ("B-10", "1996 hat Mark Böttcher übernommen"),
@@ -187,21 +187,22 @@ LOESUNG = [
     ("AKT 3", "Die Wahrheit am Steg", [
         ("Wer war am Steg?", [("B-13", "Van-Kamera geht 1 Stunde nach: 23:48 hin, 0:11 zurück"),
                               ("R-13 + R-15", "Sven auf Runde, Böttcher im Büro"),
-                              ("B-14 + B-17", "Ritas Clogs staubig, Armband: durchgeschlafen"),
+                              ("B-14 + B-17", "Ritas Clogs staubig, Armband: die ganze Nacht im Bett"),
                               ("R-17 + R-14", "Stoß von einer Person um 1,60 m, Zettel aus Angelikas Block")],
          "Angelika Wohlfahrt", "Die Kamerazeit 22:48 wirkt wie „vor der Tat“. Und Ritas Jacke im Container ist Acryl, nicht Wolle."),
         ("Wo ist die Mappe?", [("B-13", "0:11 Uhr: rote Mappe unter dem Arm"), ("B-14", "Karton: Gartenzwerg mit Geheimfach"),
                                ("B-14 + R-16", "Ehering 14.06.1980 = PIN 140680"), ("B-15", "Foto: Hubert auf Herberts Grab")],
          "in Hubert auf dem Friedhof", "„Hubert ist wieder da!“ klingt harmlos – genau deshalb ist es wichtig."),
         ("Wo war Böttcher?", [("R-13", "Sven sieht ihn um 23:58 im Büro"), ("R-15 + B-16", "Kasse bucht Korn 23:47, 0:04, 0:31")],
-         "allein im Büro der Rezeption", "Gelogen hat er aus Scham, nicht wegen der Tat."),
+         "im Büro der Rezeption", "Gelogen hat er aus Scham, nicht wegen der Tat."),
     ]),
     ("FINALE", "Die Anklage", [
         ("Das Verhör", [("B-13 / B-14", "Runde 1: Sie war doch am Steg"), ("R-14", "Runde 2: der Zettel aus ihrem Block"),
-                        ("R-17", "Runde 3: Stoß mit beiden Händen, Wollfasern"), ("B-15", "Runde 4: die gelöschte Nachricht"),
-                        ("R-18 / B-15", "Runde 5: Mappe in Hubert")],
+                        ("R-17 / R-18", "Runde 3: Stoß mit beiden Händen, Wollfasern"), ("B-15", "Runde 4: die gelöschte Nachricht"),
+                        ("R-18 / B-15 / B-13", "Runde 5: Mappe in Hubert")],
          "fünf Lügen, fünf Beweise", "Wer zu früh das stärkste Beweisstück spielt, verliert Punkte."),
-        ("Der Hergang", [("R-17", "keine Abwehrverletzungen, ein Stoß"), ("Geständnis", "Sie wollte ihn abschrecken, nicht töten")],
+        ("Der Hergang", [("R-17", "keine Abwehrverletzungen, ein Stoß"), ("R-9 + R-14", "Zettel: Treffen am Steg, um etwas zu zeigen"),
+                        ("B-18", "Brandner: „Wer hier wen abschreckt, entscheide ich.“")],
          "ein Stoß im Streit, dann vertuscht", "„Geplanter Mord“ passt zum Zettel – aber nicht zur Rechtsmedizin."),
         ("Der Bonus", [("R-19", "Klebezettel: „Erst NACH dem Verkauf melden“, März 2026"),
                        ("B-19", "Mail im Juli: „Altlasten gibt es keine“"), ("B-18", "Brandner: „Böttcher hat gelogen“")],
@@ -213,7 +214,7 @@ LOESUNG = [
 NOCHMAL = [
     ("Das Buch weitergeben", "Schreibt eure Notizen mit Bleistift oder auf ein eigenes Blatt. Dann bleibt das Buch frisch für die "
                              "Nächsten. In der Web-App startet „Neues Spiel“ den Fall von vorn. Euer Dienstgrad bleibt."),
-    ("Mit vertauschten Farben", "Ihr kennt die Lösung schon? Spielt mit Freunden, die sie nicht kennen, als Spielleitung: "
+    ("Als Spielleitung", "Ihr kennt die Lösung schon? Spielt mit Freunden, die sie nicht kennen, als Spielleitung: "
                                 "Ihr lest nichts vor, gebt nur Hinweise, wenn jemand festhängt, und achtet auf die goldene Regel."),
     ("Der Krimiabend", "Eine Person, die den Fall kennt, spielt Hauptkommissarin Wendland: Sie liest die Lageberichte laut vor, "
                        "gibt die Hinweise und spricht im Finale Angelika. Dazu ein Glas Wein und Licht aus."),
@@ -221,7 +222,7 @@ NOCHMAL = [
 VARIANTEN = [
     ("Zu dritt oder zu viert", "Bildet zwei Teams, Rot und Blau. Verteilt Rollen: Eine Person liest vor, eine schreibt mit, "
                                "eine bedient das Handy. Wechselt nach jedem Akt."),
-    ("Allein ermitteln", "Lest zuerst alle Seiten von Akte Rot, dann alle von Akte Blau. Macht euch für jede Farbe einen eigenen "
+    ("Allein ermitteln", "Lest innerhalb jedes Akts zuerst alle Seiten von Akte Rot, dann alle von Akte Blau. Macht euch für jede Farbe einen eigenen "
                          "Zettel. Die Web-App spielt ihr mit einem Handy auf Akte Rot."),
     ("Profi-Modus", "Keine Hinweise, 45 Minuten pro Akt. Stellt einen Wecker. Wer es schafft, trägt sich mit „Profi“ ins Dienstbuch ein."),
     ("Ohne Kamera", "Jeder QR-Code hat ein Ziel im Menü der Web-App. Und jedes Aktenzeichen lässt sich im Verhör auch eintippen."),

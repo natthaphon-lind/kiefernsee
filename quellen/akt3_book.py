@@ -45,20 +45,16 @@ def task():
                "mit der Kamera eures Handys. Tragt alles, was eine Uhrzeit hat, in den Zeitstrahl auf Seite 70 ein.",
                "Serif", 10.6, 15) - 6
     for (k, qq, opts) in A.Q:
-        bh = 30 + len(opts) * 22 + 10
+        bh = 40
         c.setStrokeGray(0); c.setLineWidth(1); c.rect(B.ML, y - bh, B.W - B.ML - B.MR, bh, fill=0, stroke=1)
-        c.setFont("SansB", 9); c.setFillGray(0.4); c.drawString(B.ML + 14, y - 18, k.upper()); c.setFillGray(0)
-        c.setFont("SansB", 12); c.drawString(B.ML + 80, y - 18, qq)
-        yy = y - 44
-        for i, o in enumerate(opts, 1):
-            c.setLineWidth(0.8); c.rect(B.ML + 80, yy - 3, 11, 11, fill=0, stroke=1)
-            c.setFont("SansB", 10.5); c.drawString(B.ML + 100, yy, f"{i}")
-            c.setFont("Serif", 10.6); c.drawString(B.ML + 116, yy, o)
-            yy -= 22
-        y -= bh + 14
+        c.setFont("SansB", 9); c.setFillGray(0.4); c.drawString(B.ML + 14, y - 24, k.upper()); c.setFillGray(0)
+        fs = 12.5
+        while c.stringWidth(qq, "SansB", fs) > B.W - B.ML - B.MR - 96: fs -= 0.5
+        c.setFont("SansB", fs); c.drawString(B.ML + 80, y - 24, qq)
+        y -= bh + 12
     B.text(B.ML, y - 4, B.W - B.ML - B.MR,
-           "Habt ihr euch auf alle drei Antworten geeinigt? Dann prüft sie in der Web-App – wie, steht auf Seite 71. "
-           "Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
+           "Ermittelt erst, dann entscheidet: Die Antwortmöglichkeiten stehen auf Seite 71. Schlagt sie erst auf, wenn ihr eine "
+           "eigene Theorie habt. Dort prüft ihr in der Web-App und versiegelt euren Verdacht. Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
     B.new_page()
 
 
@@ -202,7 +198,7 @@ def r15():
     B.text(tx, y - 28, tw, A.BON_NOTE, "Serif", 10, 14)
     y -= rh + 30
     A2.sealed_box(B.ML, y, B.W - B.ML - B.MR - 40, 230, "Kassenjournal – versiegelt",
-                  A.KASSE_INTRO + " Ab dem zweiten unbekannten Artikel kostet jede Suche 1 Punkt.", "r15")
+                  A.KASSE_INTRO + " Jeder unbekannte Artikel kostet 1 Punkt.", "r15")
     B.new_page()
 
 
@@ -254,7 +250,7 @@ def b13():
     B.photo("kamera.jpg", B.ML + 5, y - fh, fw, fh)
     c.setFont("SansB", 10); c.drawString(B.ML, y - fh - 20, "Standbild CAM1 · 7 Clips mit Bewegung · Nachtsicht · ohne Ton")
     y -= fh + 38
-    A2.sealed_box(B.ML, y, bw, 250, "Die Clips – versiegelt", A.CAM_HOWTO + " Ab dem zweiten Fehlversuch kostet jeder Versuch 1 Punkt.", "b13", qsize=104)
+    A2.sealed_box(B.ML, y, bw, 250, "Die Clips – versiegelt", A.CAM_HOWTO + " Jeder Fehlversuch kostet 1 Punkt.", "b13", qsize=104)
     B.new_page()
 
 
@@ -285,7 +281,7 @@ def b15():
     tx = px + pw + 30; tw = B.W - B.MR - 40 - tx
     c.setFont("SansB", 12); c.drawString(tx, y - 20, "So geht's")
     yy = B.text(tx, y - 40, tw, "1. Akte Rot weiß, was Angelika als PIN benutzt.\n2. Die Zahlen dazu findet ihr in euren eigenen Akten.\n"
-                "3. Öffnet B-15 in der Web-App (oder scannt den Code) und tippt die PIN ein. Ab dem dritten Fehlversuch kostet jeder Versuch 1 Punkt.",
+                "3. Öffnet B-15 in der Web-App (oder scannt den Code) und tippt die PIN ein. Jede falsche PIN kostet 1 Punkt.",
                 "Serif", 10.2, 14.2, gap=5)
     B.qr(tx + (tw - 110) / 2, yy - 130, 110, B.PORTAL + "#b15", "portal")
     B.new_page()
@@ -358,14 +354,14 @@ def solve():
             c.setFont("Serif", 10.6); c.drawString(B.ML + 24, y, o); y -= 19
         y -= 12
     y -= 6
-    bh = 170; bw = B.W - B.ML - B.MR
+    bh = 184; bw = B.W - B.ML - B.MR
     B.fc(B.NIGHT); c.rect(B.ML, y - bh, bw, bh, fill=1, stroke=0)
     c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 9); c.drawString(B.ML + 18, y - 24, "SO GEHT'S")
     c.setFillGray(1); c.setFont("SansB", 14); c.drawString(B.ML + 18, y - 44, "Einigt euch – dann prüfen.")
     yy = y - 70
-    for i, t in enumerate(["Kreuzt gemeinsam je eine Antwort an.",
-                           "Einer von euch öffnet in der Web-App „Akt 3 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht.",
-                           "Bei „Richtig!“ geht es auf Seite 74 weiter. Jeder Fehlversuch kostet 2 Punkte."], 1):
+    for i, t in enumerate(["Einigt euch auf je eine Antwort.",
+                           "Einer von euch öffnet in der Web-App „Akt 3 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht. Jeder Fehlversuch kostet 2 Punkte.",
+                           "Bei „Richtig!“ versiegelt jeder unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Erst dann geht es auf Seite 74 weiter."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(B.ML + 18, yy, f"{i}.")
         yy = B.text(B.ML + 36, yy, bw - 36 - 160, t, "Serif", 10.6, 14.6, gray=1, gap=5)
     c.setFillGray(0)
@@ -413,7 +409,7 @@ def solution():
     yy = B.text(B.ML + 16, y - 60, B.W - B.ML - B.MR - 32, A.WENDLAND_END, "SerifI", 9.8, 13.6, gray=1) - 4
     c.setFillGray(1); c.setFont("SansB", 10.5); c.drawString(B.ML + 16, yy, "Bevor ihr weiterspielt"); yy -= 17
     qtop = yy + 12
-    for i, t in enumerate(["In der Web-App „Akt abschließen“ öffnen (oder Code scannen): Jeder versiegelt geheim seinen Hauptverdacht nach Akt 3.",
+    for i, t in enumerate(["Noch nicht versiegelt? Dann jetzt „Akt abschließen“ (Code rechts).",
                            "Akte Blau zeigt den Übergabe-Code, Akte Rot scannt ihn.",
                            "Pause! Im Finale „Die Anklage“ sitzt ihr Angelika gegenüber."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 10); c.drawString(B.ML + 16, yy, f"{i}.")

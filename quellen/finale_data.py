@@ -15,10 +15,10 @@ DATE_LINE = "Dienstag, 29. September"
 
 LAGEBERICHT = (
     "Liebe Kollegin, lieber Kollege,\n"
-    "heute früh um 7:40 Uhr haben die Kollegen Hubert vom Friedhof geholt. Er hat ein Geheimfach im Boden. Was darin lag, "
-    "seht ihr in R-18 und B-18. Und es hat eine zweite Durchsuchung bei Mark Böttcher ausgelöst.\n"
-    "Um 10 Uhr sitzt Angelika Wohlfahrt mit mir im Vernehmungsraum. Sie wird alles abstreiten. Ihr sitzt mit am Tisch. "
-    "Jedes Mal, wenn sie lügt, legt ihr das passende Beweisstück vor – mit dem Aktenetikett oben rechts auf jeder Akte.\n"
+    "heute früh um 7:40 Uhr haben die Kollegen Hubert vom Friedhof geholt. Sein Boden lässt sich abschrauben, darunter ist ein Hohlraum. Was darin lag, "
+    "seht ihr in R-18 und B-18. Und es hat heute Vormittag eine zweite Durchsuchung bei Mark Böttcher ausgelöst.\n"
+    "Um 14 Uhr sitzt Angelika Wohlfahrt mit mir im Vernehmungsraum. Sie wird alles abstreiten. Ihr sitzt mit am Tisch. "
+    "Jedes Mal, wenn sie lügt, legt ihr das passende Beweisstück vor – mit dem Aktenetikett unten rechts auf jeder Akte.\n"
     "Vorher schreibt ihr die Anklage: Wer, wie, warum. Und eine Frage ist noch offen: Wer hat in diesem Fall außerdem betrogen?\n"
     "Das ist euer Fall. Bringt ihn zu Ende.")
 
@@ -45,14 +45,16 @@ ANKLAGE = [
 
 # ---------------- Neue Akten ----------------
 HUBERT_HEAD = "Dienstag, 29.09., 7:40 Uhr, Friedhof Seebrück, Grab Herbert Wohlfahrt. Sicherstellung durch die Spurensicherung"
-HUBERT_INTRO = ("Gartenzwerg „Hubert“, 40 cm, Kunststein, rote Mütze. Im Boden ein Schraubdeckel, 12 cm. "
-                "Das Geheimfach ist mit Erde verschmiert, aber trocken.")
+HUBERT_INTRO = ("Gartenzwerg „Hubert“, 60 cm, Kunststein, rote Mütze. Der ganze Boden lässt sich abschrauben (20 cm), "
+                "darunter ein Hohlraum bis zur Brust. Er ist mit Erde verschmiert, aber trocken. Die Mappe steckte zusammengerollt darin.")
 HUBERT_FUND = [
     ("Asservat 31", "Rote Ledermappe mit Reißverschluss, Prägung „H. B.“ Darin: Vorvertrag Kiefernsee (nicht unterschrieben), "
                     "Notizbuch von Holger Brandner (B-18), ausgedruckte E-Mail (B-19)."),
     ("Asservat 32", "Schlüsselring mit zwei Bootsschlüsseln, Anhänger „Kevin“ und „Chantal“. Passt in das Kettenschloss am Steg."),
     ("Fingerspuren", "Auf dem Reißverschluss der Mappe und am Schlüsselring: Angelika Wohlfahrt. Auf der Mappe außerdem: Holger Brandner."),
-    ("Am Deckel", "Graue Lasur, gleicher Farbton wie am Steg."),
+    ("Am Boden", "Graue Lasur, gleicher Farbton wie am Steg."),
+    ("Faservergleich", "Asservat 22, Angelikas rote Strickjacke (B-14): Schurwolle, dunkelrot, handgestrickt. Trotz Wäsche "
+                       "gleiche Faser wie unter Brandners Fingernägeln (R-17). Ergebnis vom Dienstag, 8:15 Uhr."),
 ]
 
 NOTIZBUCH_HEAD = "Asservat 31b · Notizbuch von Holger Brandner, letzte Seiten (Abschrift der Kriminaltechnik)"
@@ -88,7 +90,7 @@ MAIL_TEXT = ("Sehr geehrter Herr Brandner,\n"
 MAIL_NOTE = "Handschriftlich daneben (Brandner): „Schwarz auf weiß. Wenn das nicht stimmt, gehört der Platz uns – zu meinem Preis.“"
 
 # ---------------- Das Verhör ----------------
-VERHOER_INTRO = ("Vernehmungsraum 2, Kriminalpolizei Seebrück. Dienstag, 10:00 Uhr. Angelika Wohlfahrt sitzt aufrecht, die Hände "
+VERHOER_INTRO = ("Vernehmungsraum 2, Kriminalpolizei Seebrück. Dienstag, 14:00 Uhr. Angelika Wohlfahrt sitzt aufrecht, die Hände "
                  "auf der Handtasche. Sie hat auf einen Anwalt verzichtet. Wendland nickt euch zu.")
 # Runde: Aussage Angelika, akzeptierte Aktenzeichen, Reaktion bei richtigem Beweis, Tipp
 VERHOER = [
@@ -101,7 +103,7 @@ VERHOER = [
      "(Lange Pause.) Aus mein Block. Jo mei. I schreib hoit vui.",
      "Woher stammt der Zettel genau? Es gibt einen Block, in dem er noch steckt."),
     ("I hob den Mo ned ogfasst. Der is ausgrutscht, auf der nassn Farb. Des war doch ois no ned trucka.",
-     ["R-17"],
+     ["R-17", "R-18"],
      "(Sie greift an den Ärmel ihrer Strickjacke.) I woit doch nur, dass er weggeht vo mir.",
      "Was sagt die Rechtsmedizin über die Verletzungen an seiner Brust und unter seinen Fingernägeln?"),
     ("De Nachricht um drei nach zwölfe, de war für mei Schwester. Foisch tippt. Konn doch jedem passiern.",
@@ -109,7 +111,7 @@ VERHOER = [
      "(Ganz leise.) Er hot glacht. Herbert, er hot oafach glacht.",
      "Was stand wirklich in der gelöschten Nachricht – und an wen sollte sie gehen?"),
     ("Und de Mappn vo dem Herrn? De hob i nia gseng. Nia.",
-     ["R-18", "B-15"],
+     ["R-18", "B-15", "B-13"],
      "(Sie schließt die Augen.) Mei Hubert. Der hätt doch nur aufpassn soin.",
      "Wo war Hubert, und was steckte in ihm?"),
 ]
@@ -129,28 +131,30 @@ GESTAENDNIS = [
      "um de Höift. Und Eahna Mo hot ma des eibrockt, sogt er. Mei Herbert. Do hob i eahm gstoßen. Mit boade Händ. I woit doch nur, "
      "dass er aufhört zum Lacha."),
     ("Teil 3 · Danach",
-     "Es hot so knackst. Und nacha war er im Wossa und hot si nimma bewegt. I hob ned um Huif gruafa. I hob de Mappn gnumma und des "
-     "Boot losgmocht, damit's ausschaut wia a Unfoi. Dahoam woit i am Herbert schreim, so wia oiwei. Und nacha is's in de Gruppn ganga. "
+     "Es hot so knackst. Und nacha war er im Wossa und hot si nimma bewegt. De Leine vom Boot hot er no um sei Hand gwicklt ghobt, "
+     "er hot ja eisteign woin. I hob ned um Huif gruafa. I hob de Mappn gnumma und des Boot abgstoßn, damit's ausschaut wia a Unfoi. "
+     "Nacha bin i no am Steg gstandn und hob zittert. I woit am Herbert schreim, so wia oiwei. Und nacha is's in de Gruppn ganga. "
      "I hob's glei glöscht. Der Hubert hot nacha ois ghüat. I hätt's sowieso ned ausghoitn."),
 ]
 
 # ---------------- Auflösung ----------------
 ZEITLEISTE = [
-    ("22:30", "Angelika schiebt den Zettel unter Brandners Tür (Chalet 3)."),
-    ("22:41", "Marco schreibt Nova. Um 23:02 ist er im Van, bis 1:40 Uhr."),
+    ("ca. 22:30", "Angelika schiebt den Zettel unter Brandners Tür (Chalet 3)."),
+    ("22:41", "Marco schreibt Nova. Um 23:02 ist er im Van, bis 1:40 Uhr (Kamera)."),
     ("23:09", "Angelika holt mit dem Code 1996 den Bootsschlüssel. 23:12 Novas Foto vor der Rezeption."),
     ("23:14", "Böttcher zahlt in der Seeklause und setzt sich ins Büro. Korn um 23:47, 0:04, 0:31 Uhr."),
     ("23:29", "Sven am Steg: Boote angekettet."),
     ("23:41", "Brandners letzte Sprachnachricht. 23:35 notiert er: „Wer hier wen abschreckt, entscheide ich.“"),
-    ("23:47", "Angelika im Chat: „Hubert suchen.“ 23:48 läuft sie an Novas Van vorbei zum Steg."),
-    ("23:55", "Streit am Steg. Brandner lacht. Stoß mit beiden Händen, Kopf auf die Stegkante, Wasser."),
+    ("23:47", "Angelika im Chat: „Hubert suchen.“ 23:48 läuft sie am Badestrand entlang zum Steg (Kamera)."),
+    ("ca. 23:52", "Sie schließt die Kette auf. Brandner wickelt sich die Bugleine ums Handgelenk, um einzusteigen."),
+    ("ca. 23:55", "Streit am Steg. Brandner lacht. Stoß mit beiden Händen, Kopf auf die Stegkante, Wasser."),
     ("23:58", "Sven sieht Böttcher im Büro. Kurz vor 0 Uhr hört Siggi Clogs."),
-    ("0:02", "Angelika schließt die Kette auf, stößt die „Chantal“ ab. Brandner hängt an der Bugleine."),
-    ("0:03", "Nachricht an Herbert landet in der Gruppe. Sofort gelöscht."),
+    ("ca. 0:02", "Angelika stößt die „Chantal“ ab. Die Leine um Brandners Handgelenk zieht ihn mit."),
+    ("0:03", "Noch am Steg: Die Nachricht an Herbert landet in der Gruppe. Sofort gelöscht."),
     ("0:11", "Angelika läuft mit der Mappe zurück. Mappe und Schlüssel kommen in Hubert."),
     ("0:29", "Sven: „Chantal“ fehlt, Kette offen."),
     ("1:28", "Pepper springt vom Steg. Das Platschen um 1:30 Uhr."),
-    ("6:44", "Rita findet Brandner im Schilf und ruft die Polizei."),
+    ("6:42", "Rita findet Brandner im Schilf. Um 6:44 Uhr ruft sie die Polizei."),
 ]
 AUFLOESUNG = [
     ("Angelika Wohlfahrt",

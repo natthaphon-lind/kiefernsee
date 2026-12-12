@@ -96,20 +96,16 @@ def task():
                "Akten – ihr öffnet sie in der Web-App mit einem Rätsel. Dafür braucht ihr fast immer eine Spur vom anderen.",
                "Serif", 10.6, 15) - 6
     for (k, qq, opts) in A.Q:
-        bh = 30 + len(opts) * 22 + 10
+        bh = 40
         c.setStrokeGray(0); c.setLineWidth(1); c.rect(B.ML, y - bh, B.W - B.ML - B.MR, bh, fill=0, stroke=1)
-        c.setFont("SansB", 9); c.setFillGray(0.4); c.drawString(B.ML + 14, y - 18, k.upper()); c.setFillGray(0)
-        c.setFont("SansB", 12); c.drawString(B.ML + 80, y - 18, qq)
-        yy = y - 44
-        for i, o in enumerate(opts, 1):
-            c.setLineWidth(0.8); c.rect(B.ML + 80, yy - 3, 11, 11, fill=0, stroke=1)
-            c.setFont("SansB", 10.5); c.drawString(B.ML + 100, yy, f"{i}")
-            c.setFont("Serif", 10.6); c.drawString(B.ML + 116, yy, o)
-            yy -= 22
-        y -= bh + 14
+        c.setFont("SansB", 9); c.setFillGray(0.4); c.drawString(B.ML + 14, y - 24, k.upper()); c.setFillGray(0)
+        fs = 12.5
+        while c.stringWidth(qq, "SansB", fs) > B.W - B.ML - B.MR - 96: fs -= 0.5
+        c.setFont("SansB", fs); c.drawString(B.ML + 80, y - 24, qq)
+        y -= bh + 12
     B.text(B.ML, y - 4, B.W - B.ML - B.MR,
-           "Habt ihr euch auf alle drei Antworten geeinigt? Dann prüft sie in der Web-App – wie, steht auf Seite 49. "
-           "Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
+           "Ermittelt erst, dann entscheidet: Die Antwortmöglichkeiten stehen auf Seite 49. Schlagt sie erst auf, wenn ihr eine "
+           "eigene Theorie habt. Dort prüft ihr in der Web-App und versiegelt euren Verdacht. Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
     B.new_page()
 
 
@@ -117,7 +113,7 @@ def howto():
     y = B.doc_head("AKT 2  ·  FÜR BEIDE", "Versiegelte Akten", "So öffnet ihr sie – drei Rätsel in diesem Akt")
     items = [
         ("R-8", "Die UV-Lampe", "Akte Rot öffnet in der Web-App R-8. Dort fahrt ihr mit dem Finger eine UV-Lampe über das "
-         "Zahlenfeld des Schlüsselkastens. Welche Tasten leuchten? In welcher Reihenfolge sie gehören, verrät eine Jahreszahl "
+         "Zahlenfeld des Schlüsselkastens. Welche Tasten leuchten? In welcher Reihenfolge ihr sie drückt, verrät eine Jahreszahl "
          "aus Akte Blau. Code eintippen – das Protokoll öffnet sich."),
         ("R-10", "Die alte Karte", "Akte Blau hat eine Karte von 1996 (B-7) und beschreibt sie. Akte Rot tippt bei R-10 in der "
          "Web-App auf die richtige Stelle im heutigen Luftbild – dann öffnet sich der Taucherbericht."),
@@ -333,11 +329,11 @@ def b10():
 
 def b11():
     B.flip(); B.akte_tab("blau")
-    y = B.doc_head("B-11  ·  AKTE BLAU", "Chat „Kiefernsee Dauercamper“ – vollständig", "Export vom Handy von Angelika Wohlfahrt")
+    y = B.doc_head("B-11  ·  AKTE BLAU", "Chat „Kiefernsee Dauercamper“ – vollständig", "Export vom Handy von Siggi Kowalski")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.CHAT2_INTRO, "SerifI", 9.8, 13.4) - 4
-    B.chat_export(B.ML, y, B.W - B.ML - B.MR - 40, A.CHAT2, "Angelika", [("Gerät", "Smartphone A. Wohlfahrt"),
+    B.chat_export(B.ML, y, B.W - B.ML - B.MR - 40, A.CHAT2, "Siggi", [("Gerät", "Smartphone S. Kowalski, freiwillig vorgelegt"),
                   ("Chat", "Gruppe „Kiefernsee Dauercamper“, vollständig"), ("Zeitraum", "Fr 25.09. 23:00 bis Sa 26.09. 12:00")],
-                  own_label="A. Wohlfahrt", size=8.4, lead=10.8)
+                  own_label="S. Kowalski", size=8.4, lead=10.8)
     B.new_page()
 
 
@@ -416,14 +412,14 @@ def solve():
             c.setFont("Serif", 10.6); c.drawString(B.ML + 24, y, o); y -= 19
         y -= 12
     y -= 6
-    bh = 170; bw = B.W - B.ML - B.MR
+    bh = 184; bw = B.W - B.ML - B.MR
     B.fc(B.NIGHT); c.rect(B.ML, y - bh, bw, bh, fill=1, stroke=0)
     c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 9); c.drawString(B.ML + 18, y - 24, "SO GEHT'S")
     c.setFillGray(1); c.setFont("SansB", 14); c.drawString(B.ML + 18, y - 44, "Einigt euch – dann prüfen.")
     yy = y - 70
-    for i, t in enumerate(["Kreuzt gemeinsam je eine Antwort an.",
-                           "Einer von euch öffnet in der Web-App „Akt 2 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht.",
-                           "Bei „Richtig!“ geht es auf Seite 52 weiter. Jeder Fehlversuch kostet 2 Punkte."], 1):
+    for i, t in enumerate(["Einigt euch auf je eine Antwort.",
+                           "Einer von euch öffnet in der Web-App „Akt 2 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht. Jeder Fehlversuch kostet 2 Punkte.",
+                           "Bei „Richtig!“ versiegelt jeder unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Erst dann geht es auf Seite 52 weiter."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(B.ML + 18, yy, f"{i}.")
         yy = B.text(B.ML + 36, yy, bw - 36 - 160, t, "Serif", 10.6, 14.6, gray=1, gap=5)
     c.setFillGray(0)
@@ -441,7 +437,7 @@ def help_page():
     y -= 40
     c.setFont("SansB", 12); c.drawString(B.ML, y, "Und wenn ein Rätsel klemmt?"); y -= 18
     tips = [("UV-Lampe (R-8)", "Drei Tasten leuchten, der Code hat vier Stellen: Eine Ziffer kommt zweimal vor. "
-             "Vorsicht, in der Chronik (B-10) passen zwei Jahre. Herr Lenz (R-6) sagt genau, welches gemeint ist. Ab dem zweiten Fehlversuch kostet jeder Versuch 1 Punkt."),
+             "Vorsicht, in der Chronik (B-10) passen zwei Jahre. Herr Lenz (R-6) sagt genau, welches gemeint ist. Jeder Fehlversuch kostet 1 Punkt."),
             ("Alte Karte (R-10)", "Norden ist auf beiden Bildern oben. Den Steg gab es 1996 noch nicht – orientiert euch an der Gaststätte "
              "und der alten Tankstelle. Jeder Fehltipp kostet 1 Punkt."),
             ("Mailbox (B-8)", "Die Nummer hat 11 Ziffern. „+49“ ist die Vorwahl für Deutschland und ersetzt die erste 0. "
@@ -471,7 +467,7 @@ def solution():
     yy = B.text(B.ML + 16, y - 60, B.W - B.ML - B.MR - 32, A.WENDLAND_END, "SerifI", 10.1, 14, gray=1) - 4
     c.setFillGray(1); c.setFont("SansB", 10.5); c.drawString(B.ML + 16, yy, "Bevor ihr weiterspielt"); yy -= 17
     qtop = yy + 12
-    for i, t in enumerate(["In der Web-App „Akt abschließen“ öffnen (oder Code scannen): Jeder versiegelt geheim seinen Hauptverdacht nach Akt 2.",
+    for i, t in enumerate(["Noch nicht versiegelt? Dann jetzt „Akt abschließen“ (Code rechts).",
                            "Akte Blau zeigt den Übergabe-Code, Akte Rot scannt ihn. Das Handy von Akte Rot zeigt eure Punkte.",
                            "Pause! In Akt 3 „Die Wahrheit am Steg“ wird alles aufgedeckt."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 10); c.drawString(B.ML + 16, yy, f"{i}.")

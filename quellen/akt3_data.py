@@ -1,7 +1,7 @@
 """Akt 3 „Die Wahrheit am Steg“ – alle Inhalte an einer Stelle (Buch und Web-App lesen von hier).
 
 WAHRHEIT (Ergänzung zu akt2_data):
-- 23:47 Angelika im Chat „Hubert suchen“, 23:48 läuft sie an Novas Van vorbei Richtung Steg (Kamera zeigt 22:48).
+- 23:47 Angelika im Chat „Hubert suchen“, 23:48 läuft sie am Badestrand Richtung Steg (Kamera zeigt 22:48).
 - 23:52–0:06 Sven: Schranke 23:52, Rezeption 23:58 (sieht Böttcher im Büro), Zeltwiese 0:06. Nicht am Steg.
 - Böttcher: Seeklause bezahlt 23:14, dann allein im Büro der Rezeption. Bucht sich selbst Korn: 23:47, 0:04, 0:31.
 - ca. 23:55–0:05 Streit am Steg, Stoß mit beiden Händen, Kopf auf die Stegkante, Wasser. Angelika nimmt die Mappe,
@@ -27,12 +27,12 @@ LAGEBERICHT = (
     "Ich verlasse mich auf euch.")
 
 Q = [("Frage 1", "Wer war zwischen 23:50 und 0:10 Uhr am Steg?",
-      ["Marco Lenz", "Mark Böttcher", "Angelika Wohlfahrt", "Rita Schäfer"]),
+      ["Marco Lenz", "Angelika Wohlfahrt", "Mark Böttcher", "Rita Schäfer"]),
      ("Frage 2", "Wo ist die rote Mappe jetzt?",
-      ["auf dem Grund des Sees", "im Büro von Mark Böttcher", "im Gartenzwerg Hubert auf Herberts Grab", "in Novas Van"]),
+      ["im Altkleidercontainer an der Schranke", "im Büro von Mark Böttcher", "in Novas Van unter der Sitzbank", "im Gartenzwerg Hubert auf Herberts Grab"]),
      ("Frage 3", "Wo war Mark Böttcher um Mitternacht wirklich?",
-      ["am Steg bei Brandner", "allein im Büro der Rezeption", "noch in der Seeklause", "bei Marco Lenz"])]
-RIGHT = (3, 3, 2)
+      ["im Büro der Rezeption", "am Steg bei Brandner", "noch in der Seeklause", "bei Marco Lenz im Van"])]
+RIGHT = (2, 4, 1)
 WRONG = ["Frage 1 passt noch nicht. Tragt jede Person in den Zeitstrahl ein. Wer hat zwischen 23:50 und 0:10 Uhr einen Beleg, "
          "dass er woanders war – und wer nicht?",
          "Frage 1 stimmt. Frage 2 passt noch nicht. Was trägt die Person auf der Van-Kamera unter dem Arm, wohin läuft sie – "
@@ -40,21 +40,21 @@ WRONG = ["Frage 1 passt noch nicht. Tragt jede Person in den Zeitstrahl ein. Wer
          "Frage 1 und 2 stimmen. Frage 3 passt noch nicht. Was sah Sven Ruppert um 23:58 Uhr – und was sagt die Kiosk-Kasse?"]
 RIGHT_MSG = ("Richtig! Angelika Wohlfahrt war am Steg. Alle anderen haben für 23:50 bis 0:10 Uhr ein Alibi. "
              "Die Mappe hat sie in Hubert versteckt, und Hubert steht jetzt auf dem Grab ihres Mannes. "
-             "Und Böttcher? Er saß allein im Büro und hat sich Korn verkauft. Gelogen hat er aus Scham. "
+             "Und Böttcher? Er saß im Büro und hat sich selbst Korn verkauft. Gelogen hat er aus Scham. "
              "Lest jetzt die Auflösung von Akt 3 im Buch.")
 HINTS = [
     ("Frage 1 · Am Steg",
      "Füllt den Zeitstrahl (Seite 70). Für jede Person gibt es mindestens einen Beleg mit Uhrzeit: Kamera, Kontrollgerät, Kasse, Chat.",
      "Marco und Nova: Van-Kamera (B-13). Sven: Kontrollgerät (R-13). Böttcher: Sven um 23:58 und die Kasse (R-15). Rita: ihre Clogs (B-14) und ihr Armband (B-17, Nachtrag 2). Wer bleibt übrig?",
-     "Antwort 3: Angelika Wohlfahrt. Sie ist um 23:48 Uhr Richtung Steg gelaufen und um 0:11 Uhr zurück. In ihren Clogs steckt graue Lasur vom Steg."),
+     "Antwort 2: Angelika Wohlfahrt. Sie ist um 23:48 Uhr Richtung Steg gelaufen und um 0:11 Uhr zurück. In ihren Clogs steckt graue Lasur vom Steg."),
     ("Frage 2 · Die Mappe",
      "Die Van-Kamera zeigt um 0:11 Uhr (echte Zeit!) eine Person mit etwas Rotem unter dem Arm. Wohin geht sie?",
      "Hubert war „verschwunden“ und stand am Samstag früh „wieder im Beet“. In Angelikas Vorzelt liegt ein Karton (B-14). Und ihr Handy (B-15) zeigt, wo Hubert jetzt ist.",
-     "Antwort 3: im Gartenzwerg Hubert. Er hat ein Geheimfach, und Angelika hat ihn am Sonntag auf Herberts Grab gestellt."),
+     "Antwort 4: im Gartenzwerg Hubert. Er hat ein Geheimfach, und Angelika hat ihn am Sonntag auf Herberts Grab gestellt."),
     ("Frage 3 · Böttcher",
      "Böttcher sagt nichts mehr. Aber andere haben ihn gesehen – oder eine Maschine hat ihn gebucht.",
      "Sven Ruppert war um 23:58 Uhr an der Rezeption (R-13). Die Kiosk-Kasse öffnet ihr mit der Artikelnummer vom Bon (R-15) und der Preisliste (B-16).",
-     "Antwort 2: allein im Büro der Rezeption. Sven hat ihn um 23:58 Uhr gesehen, die Kasse bucht um 23:47, 0:04 und 0:31 Uhr Korn auf „Chef“."),
+     "Antwort 1: im Büro der Rezeption. Sven hat ihn um 23:58 Uhr gesehen, die Kasse bucht um 23:47, 0:04 und 0:31 Uhr Korn auf „Chef“."),
 ]
 
 # ---------------- AKTE ROT ----------------
@@ -148,7 +148,7 @@ OBDUKTION = [
               "Typisch für einen Stoß mit beiden Händen von vorn. Die stoßende Person war deutlich kleiner als das Opfer "
               "(1,86 m), geschätzt 1,55 bis 1,65 m."),
     ("Hände", "Unter den Fingernägeln rechts: dunkelrote Wollfasern. Bugleine zweimal um das rechte Handgelenk geschlungen "
-              "(vermutlich im Fallen danach gegriffen)."),
+              "(lose Schlinge ohne Knoten, vermutlich selbst umgewickelt)."),
     ("Todeszeit", "Zwischen 23:45 und 0:15 Uhr."),
     ("Alkohol", "0,4 Promille."),
     ("Bewertung", "Keine Abwehrverletzungen, keine Würgemale. Spricht eher gegen einen geplanten Angriff, eher für einen "
@@ -157,7 +157,7 @@ OBDUKTION = [
 
 # ---------------- AKTE BLAU ----------------
 CAM_INTRO = ("Nova Sommer hat am Van eine kleine Kamera mit Bewegungsmelder und Nachtsicht. Sie filmt vom Stellplatz G2 aus "
-             "den Weg zwischen den Parzellen 1–9 und dem Steg. Bei jeder Bewegung speichert sie einen kurzen Clip mit Uhrzeit.")
+             "den Weg am Badestrand. Wer von den Parzellen 1–9 zum Steg will, kommt hier vorbei. Bei jeder Bewegung speichert sie einen kurzen Clip mit Uhrzeit.")
 CAM_NOVA = "„Die Kamera hab ich gebraucht gekauft. Die Uhr hab ich nie eingestellt. Keine Ahnung, ob die stimmt.“ – Nova Sommer"
 CAM_HOWTO = ("Öffnet B-13 in der Web-App und schaut euch die Clips der Nacht an. Findet heraus, ob die Uhr der Kamera stimmt. "
              "Dann tragt ein, wann die Person mit dem roten Gegenstand wirklich vorbeigelaufen ist.")
@@ -216,16 +216,17 @@ NOVA2 = [
 RITA2_HEAD = "Montag, 28.09., 9:15 Uhr, Parzelle 3. Befragung durch KK Brüggemann. Rita Schäfer, 59"
 RITA2 = [
     ("F", "Frau Schäfer, Sie wohnen gleich oberhalb vom Steg. Haben Sie Freitagnacht nichts gehört?"),
-    ("A", "Ohne meine Hörgeräte hör ich nicht mal den Wecker. Ich lag um halb elf im Bett. Um fünf muss ich backen."),
+    ("A", "Ohne meine Hörgeräte hör ich nur, was richtig laut ist. Der Wecker ist am Armband, der vibriert. Ich lag um halb elf im Bett. Um fünf muss ich backen."),
     ("F", "Ihre Clogs?"),
     ("A", "Die hab ich seit Mittwoch nicht angehabt. Gucken Sie doch nach, die sind voller Staub."),
 ]
 
 SOLUTION = [
     ("Frage 1: Angelika Wohlfahrt war am Steg.",
-     "Im Tatfenster 23:50 bis 0:10 Uhr hat jeder andere einen Beleg. Marco Lenz und Nova Sommer waren im Van (Kamera, B-13). "
+     "Im Tatfenster 23:50 bis 0:10 Uhr bleibt nur eine Person. Spur C am Steg hat Größe 37/38 (R-12), das schließt alle Männer aus. "
+     "Marco Lenz und Nova Sommer waren im Van (Kamera, B-13). "
      "Sven Ruppert war an der Schranke, an der Rezeption und auf der Zeltwiese (R-13). Mark Böttcher saß im Büro (R-13, R-15). "
-     "Rita Schäfers Clogs sind staubig, sie ist 1,74 m groß (B-14), und ihr Armband zeigt: Sie hat durchgeschlafen (B-17). "
+     "Rita Schäfers Clogs sind staubig, sie ist 1,74 m groß (B-14), und ihr Armband zeigt: Sie lag die ganze Nacht im Bett (B-17). "
      "Ihre rote Jacke im Altkleidercontainer ist Acryl, nicht die Wolle unter Brandners Nägeln (R-17, Nachtrag 2). Angelika dagegen lief um 23:48 Uhr Richtung Steg und um "
      "0:11 Uhr zurück – die Kamera geht eine Stunde nach (Peppers Sprung 0:28 statt 1:28). In ihren Clogs steckt graue Lasur, "
      "ihre rote Strickjacke wurde gewaschen, unter Brandners Fingernägeln fanden sich rote Wollfasern, und der Stoß kam von "
@@ -234,12 +235,12 @@ SOLUTION = [
      "Um 0:11 Uhr trägt Angelika die rote Mappe Richtung Parzellen (B-13). Hubert war angeblich seit Freitagabend verschwunden "
      "(Aushang, Chat) und stand am Samstag früh „wieder im Beet“. In ihrem Vorzelt liegt der Karton eines Gartenzwergs mit "
      "Geheimfach (B-14). Am Sonntag hat sie Hubert auf Herberts Grab gestellt (Foto auf ihrem Handy, B-15)."),
-    ("Frage 3: Mark Böttcher saß allein im Büro der Rezeption.",
+    ("Frage 3: Mark Böttcher saß im Büro der Rezeption.",
      "Sven Ruppert hat ihn um 23:58 Uhr dort gesehen (R-13). Die Kiosk-Kasse bucht um 23:47, 0:04 und 0:31 Uhr je einen Korn auf "
      "„Chef“ (R-15). Er hat gelogen, weil niemand wissen sollte, dass er pleite ist und allein trinkt. Ein Mörder ist er nicht."),
 ]
 WENDLAND_END = (
-    "„Die Kollegen sind schon auf dem Friedhof. Wenn in Hubert die Mappe steckt, holen wir Angelika Wohlfahrt heute Nachmittag "
+    "„Morgen früh holen die Kollegen Hubert vom Friedhof. Wenn in ihm die Mappe steckt, holen wir Angelika Wohlfahrt "
     "ins Präsidium. Aber eine Frage lässt mich nicht los: Warum lockt eine 67-Jährige einen Mann nachts an den Steg, um ihm "
     "ausgerechnet das zu zeigen, was ihren Platz billiger macht? Und warum hat er gelacht? Bereitet euch gut vor. "
     "Im Verhör zählt jedes Beweisstück.“")

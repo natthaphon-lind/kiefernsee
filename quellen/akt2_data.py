@@ -22,7 +22,7 @@ DATE_LINE = "Sonntag, 27. September"
 LAGEBERICHT = (
     "Liebe Kollegin, lieber Kollege,\n"
     "gute Arbeit gestern. Wir wissen jetzt: Holger Brandner wurde zwischen 23:30 und 0:30 Uhr am Bootssteg "
-    "mit dem Kopf auf die Stegkante geschlagen und ertrunken. Seine rote Mappe mit dem Vorvertrag ist verschwunden, "
+    "mit dem Kopf auf die Stegkante geschlagen und ist ertrunken. Seine rote Mappe mit dem Vorvertrag ist verschwunden, "
     "und jemand hat das Boot losgemacht. Ein einfacher Unfall war das nicht.\n"
     "Seit gestern Nachmittag haben wir vernommen, durchsucht und getaucht. Ich habe euch alles kopiert. "
     "Drei Dinge lassen mich nicht los: Wie ist das Kettenschloss aufgegangen, ohne aufgebrochen zu werden? "
@@ -33,14 +33,14 @@ LAGEBERICHT = (
     "Viel Erfolg. Ich verlasse mich auf euch.")
 
 Q = [("Frage 1", "Womit wurde das Kettenschloss am Steg geöffnet?",
-      ["mit einem Bolzenschneider aufgebrochen", "mit dem Bootsschlüssel aus dem Schlüsselkasten der Rezeption",
-       "gar nicht – es war nie abgeschlossen", "mit einem Schlüssel, den Brandner bei sich trug"]),
+      ["mit einem Bolzenschneider aufgebrochen", "gar nicht – es war nie abgeschlossen",
+       "mit einem Schlüssel, den Brandner bei sich trug", "mit dem Bootsschlüssel aus dem Schlüsselkasten"]),
      ("Frage 2", "Was wollte jemand Brandner zeigen, das „den Preis drückt“?",
-      ["Baumängel an den Mietchalets", "alte Ölfässer, die im Schilf versenkt wurden",
+      ["alte Ölfässer, die im Schilf versenkt wurden", "Baumängel an den Mietchalets",
        "ein höheres Kaufangebot einer anderen Firma", "seltene Vögel, die im Schilf brüten"]),
      ("Frage 3", "Wer hat bei der Vernehmung gelogen? (Es können mehrere sein.)",
-      ["nur Marco Lenz", "Marco Lenz und Mark Böttcher", "Marco Lenz und Sven Ruppert", "Mark Böttcher und Siggi Kowalski"])]
-RIGHT = (2, 2, 2)
+      ["nur Marco Lenz", "Marco Lenz und Sven Ruppert", "Marco Lenz und Mark Böttcher", "Mark Böttcher und Siggi Kowalski"])]
+RIGHT = (4, 1, 3)
 WRONG = ["Frage 1 passt noch nicht. Das Schloss war nicht beschädigt, und um 23:30 Uhr war es noch zu. "
          "Wer kam an einen Schlüssel – und wann?",
          "Frage 1 stimmt. Frage 2 passt noch nicht. Was steht im alten Gutachten aus dem Archiv – und was haben die Taucher gefunden?",
@@ -54,15 +54,15 @@ HINTS = [
     ("Frage 1 · Das Schloss",
      "Um 23:30 Uhr waren beide Boote noch angekettet (R-3). Das Schloss wurde nicht beschädigt (R-2). Wo werden die Bootsschlüssel aufbewahrt?",
      "Öffnet in der Web-App das Protokoll des Schlüsselkastens (R-8). Die UV-Lampe zeigt drei Tasten. Zwei Jahre in der Chronik (B-10) passen dazu – Herr Lenz (R-6) sagt, welches gemeint ist.",
-     "Antwort 2: mit dem Bootsschlüssel aus dem Schlüsselkasten. Der Code ist 1996, das Jahr der Übernahme. Um 23:09 Uhr wurde Fach 3 geöffnet, der Schlüssel fehlt seitdem."),
+     "Antwort 4: mit dem Bootsschlüssel aus dem Schlüsselkasten. Der Code ist 1996, das Jahr der Übernahme. Um 23:09 Uhr wurde Fach 3 geöffnet, der Schlüssel fehlt seitdem."),
     ("Frage 2 · Der Preis",
      "Akte Blau hat ein altes Gutachten aus dem Archiv der Rezeption (B-6). Was steht darin über den Uferbereich?",
      "Die Karte von 1996 (B-7) zeigt, wo das Fasslager war. Akte Rot öffnet damit den Taucherbericht (R-10).",
-     "Antwort 2: alte Ölfässer im Schilf. Die Taucher haben sie gefunden – eine Sanierung hätte den Preis stark gedrückt."),
+     "Antwort 1: alte Ölfässer im Schilf. Die Taucher haben sie gefunden – eine Sanierung hätte den Preis stark gedrückt."),
     ("Frage 3 · Die Lüge",
      "Prüft jede Angabe zur Nacht: Wer sagt, wo er war? Gibt es in der anderen Akte einen Beleg dafür oder dagegen? Es kann mehr als einen Lügner geben.",
      "Akte Blau hat Novas Direktnachrichten (B-9) und den Kassenbon der Seeklause (B-12). Legt sie neben die Vernehmungen R-6 und R-7.",
-     "Antwort 2: Marco Lenz und Mark Böttcher. Lenz war nicht im Bett: Um 23:02 Uhr schreibt er Nova „Bin da“. Böttcher hat um 23:14 Uhr bezahlt und ist laut Wirt kurz nach elf gegangen – nicht erst um halb eins."),
+     "Antwort 3: Marco Lenz und Mark Böttcher. Lenz war nicht im Bett: Um 23:02 Uhr schreibt er Nova „Bin da“. Böttcher hat um 23:14 Uhr bezahlt und ist laut Wirt kurz nach elf gegangen – nicht erst um halb eins."),
 ]
 
 # ---------------- AKTE ROT ----------------
@@ -111,7 +111,7 @@ NOTFALL_NR = "+49 171 39?? 015"   # in B-10, mit Bleistift nachgetragen, zwei Zi
 MAILBOX_NUMBER = "01713920015"
 
 KASTEN_INTRO = ("Im Flur der Rezeption hängt ein Schlüsselkasten mit Zahlenschloss. Der Flur ist nachts abgeschlossen. "
-                "Schlüssel dafür haben laut Liste: Platzleitung, Hausmeister und der Vereinsraum der Dauercamper.\n"
+                "Schlüssel dafür haben laut Liste: Platzleitung, Hausmeister und die Interessengemeinschaft der Dauercamper.\n"
                 "Der Kasten speichert jede Öffnung – aber das Protokoll lässt sich nur mit dem richtigen Code auslesen.")
 KASTEN_FUND = [
     ("Fach 1", "Generalschlüssel Sanitär – vorhanden"),
@@ -145,7 +145,7 @@ TAUCHER = [
     ("Auftrag", "Absuche des Fundorts nach der vermissten roten Ledermappe, dem fehlenden Bootsschlüssel und einem möglichen Tatwerkzeug."),
     ("Suchgebiet", "Schilfgürtel am Nordostufer, Fundort und Umgebung, Wassertiefe 0,4 bis 1,8 m"),
     ("Befund", "Beim Abtasten des Grunds stößt ein Taucher im Schilf auf Metall. Ein 200-Liter-Stahlfass wird geborgen "
-               "(Lichtbild 3): stark verrostet, undicht, riecht nach Benzin und Altöl. Aufschrift teils lesbar: „Altöl“. "
+               "(Lichtbild 7): stark verrostet, undicht, riecht nach Benzin und Altöl. Aufschrift teils lesbar: „Altöl“. "
                "Liegezeit geschätzt: mehr als 25 Jahre. Mit der Sondierstange ertasten die Taucher an mindestens neun weiteren "
                "Stellen Metall, 30 bis 60 cm tief im Schlamm – von oben nicht zu sehen. Verdacht: weitere Fässer."),
     ("Maßnahmen", "Bereich abgesperrt, Ölsperre ausgelegt, Untere Wasserbehörde informiert. Weitere Untersuchung und "
@@ -237,7 +237,8 @@ SCHLUESSEL = [
     ("Notfallnummer Platzleitung", "M. Böttcher, +49 171 39?? 015 (Bleistift, halb wegradiert)"),
 ]
 
-CHAT2_INTRO = "Vollständiger Export vom Handy von Angelika Wohlfahrt, Freitagnacht bis Samstagmittag. Die Lücken im ersten Auszug (B-2) sind jetzt gefüllt."
+CHAT2_INTRO = ("Vollständiger Export vom Handy von Siggi Kowalski, Freitagnacht bis Samstagmittag. Die Lücken im ersten Auszug (B-2) sind jetzt gefüllt. "
+               "Gelöschte Nachrichten zeigt sein Handy nur als „gelöscht“ an – lesbar sind sie nur auf dem Gerät, von dem sie kamen.")
 CHAT2 = [
     ("FREITAG, 25. SEPTEMBER", None, None),
     ("Sven (Security)", "23:05", "Erinnerung: Ab 22 Uhr ist Nachtruhe. Parzelle 14, ich hör den Schlager bis zur Schranke."),
@@ -257,13 +258,13 @@ CHAT2 = [
 
 # ---------------- R-12 / B-12 (neu in Fassung 2) ----------------
 SCHUH_INTRO = ("Die Kriminaltechnik hat Spur C vom Steg (R-11) genauer untersucht und mit den Schuhgrößen "
-               "aller Personen verglichen, die Freitagnacht auf dem Platz waren.")
+               "aller Personen verglichen, die in der Nacht nachweislich unterwegs waren oder mit Brandner zu tun hatten.")
 SCHUH_BEFUND = [
     ("Größe", "37 oder 38 (Abdruck leicht verwischt)"),
     ("Profil", "Runde Noppen, Rand mit Wellenmuster. Passt zu den grünen Gartenclogs der Interessengemeinschaft. "
                "Das gleiche Modell gibt es auch im Baumarkt Seebrück."),
     ("Gangbild", "Kurze Schritte, hin bis zum Stegende und zurück. Auf dem Rückweg Abdrücke tiefer an der Spitze: "
-                 "Die Person ist zurück eher gelaufen als gegangen."),
+                 "Auf dem Rückweg hatte es die Person eilig."),
     ("Auffällig", "In zwei Abdrücken des Rückwegs feine Wassertropfen in der Lasur. Die Person hatte nasse Schuhe oder trug etwas Nasses."),
 ]
 SCHUH_LISTE = [

@@ -106,9 +106,9 @@ chat = []
 for who, t, msg in B.CHAT:
     if t is None:
         chat.append(f'<div class="day">{E(who)}</div>'); continue
-    own = who.startswith("Angelika")
+    own = who.startswith("Siggi")
     chat.append(f'<div class="bub{" own" if own else ""}"><b>{"Ich" if own else E(who)}</b><span class="t">{t}</span><p>{E(msg)}</p></div>')
-S["b2"] = card("b2", "B-2 · Auszug vom Handy von Angelika Wohlfahrt, Donnerstag bis Samstag", "Chat „Kiefernsee Dauercamper“",
+S["b2"] = card("b2", "B-2 · Auszug vom Handy von Siggi Kowalski, Donnerstag bis Samstag", "Chat „Kiefernsee Dauercamper“",
                f'<div class="chat">{"".join(chat)}</div>', "blau")
 
 vtext = B.VOICE.split("\n")[2]
@@ -138,10 +138,10 @@ S["b5"] = card("b5", "B-5 · Fotografiert am Samstag, 26.09., 8:00 Uhr", "Das Sc
                + "".join(f'<details class="voice"><summary>{E(h)}</summary><p>{E(b).replace(chr(10), "<br>")}</p></details>' for _, h, b, _a in B.NOTES), "blau")
 
 # ---------- GEMEINSAM ----------
-S["plan"] = card("plan", "Luftbild der Polizeidrohne, Samstag, 26.09. · Norden ist oben", "Lageplan",
+S["plan"] = card("plan", "Luftbild der Polizeidrohne, Samstag, 26.09., nach der Bergung · Norden ist oben", "Lageplan",
                  photo("lageplan.jpg", "Beschriftetes Luftbild des Campingplatzes am Kiefernsee", "Tippt auf den Plan, um ihn groß zu sehen.")
                  + '<p class="small">Rita Schäfer wohnt auf Parzelle 3, gleich oberhalb vom Steg. Nova Sommer steht mit ihrem Van auf G2. '
-                   'Die Wetterstation hängt an der Gaststätte Seeklause.</p>', "alle")
+                   'Die Wetterstation hängt an der Gaststätte Seeklause. Die „Chantal“ liegt auf dem Bild schon wieder am Steg.</p>', "alle")
 cast = "".join(f'<li><b>{E(n)}</b> <span class="small">{a} Jahre</span><p>{E(d)}</p></li>' for n, a, d in B.CAST)
 S["cast"] = card("cast", "Personenregister zum Fall", "Wer ist wer am Kiefernsee?", f'<ul class="cast">{cast}</ul>', "alle")
 
@@ -250,11 +250,11 @@ CODE = '''<section id="v-code" class="card alle" hidden>
 <span class="lab"><span class="tag alle">FÜR BEIDE</span> Akt 1 · Was ist passiert?</span><h2>Antworten prüfen</h2>
 <form id="codeForm" style="display:flex;flex-direction:column;gap:14px">
 <div class="q"><label for="q1">Frage 1: Wo ist Holger Brandner ins Wasser gekommen?</label>
-<select id="q1"><option value="">bitte wählen</option><option value="1">1 · am Badestrand</option><option value="2">2 · am Bootssteg</option><option value="3">3 · mitten auf dem See, aus dem Tretboot</option></select></div>
+<select id="q1"><option value="">bitte wählen</option><option value="1">1 · am Badestrand</option><option value="2">2 · mitten auf dem See, aus dem Tretboot</option><option value="3">3 · am Bootssteg</option></select></div>
 <div class="q"><label for="q2">Frage 2: In welchem Zeitraum ist es passiert?</label>
 <select id="q2"><option value="">bitte wählen</option><option value="1">1 · zwischen 21:30 und 23:00 Uhr</option><option value="2">2 · zwischen 23:30 und 0:30 Uhr</option><option value="3">3 · zwischen 0:30 und 2:00 Uhr</option><option value="4">4 · nach 2:00 Uhr</option></select></div>
 <div class="q"><label for="q3">Frage 3: Welcher Gegenstand des Opfers fehlt?</label>
-<select id="q3"><option value="">bitte wählen</option><option value="1">1 · sein Handy</option><option value="2">2 · seine Brieftasche</option><option value="3">3 · seine rote Ledermappe</option><option value="4">4 · sein Autoschlüssel</option></select></div>
+<select id="q3"><option value="">bitte wählen</option><option value="1">1 · sein Zimmerschlüssel (Chalet 3)</option><option value="2">2 · seine Brieftasche</option><option value="3">3 · sein Handy</option><option value="4">4 · seine rote Ledermappe</option></select></div>
 <button type="submit">Antwort prüfen</button><div id="codeMsg" class="msg" hidden></div></form>
 <div id="codeLock" class="msg" hidden>Akt 1 ist auf diesem Handy versiegelt. Prüfen und Hinweise sind geschlossen.</div>
 <p class="small">Jede falsche Antwort kostet euer Team 2 Punkte.</p>
@@ -324,7 +324,7 @@ JS = r'''<script>
   $("yesSwitch").addEventListener("click",function(){ $("pname").value=get(NKEY)||""; if(window.__career) window.__career.fill(); set(RKEY,null); $("app").hidden=true; $("role").hidden=false; $("confirm").hidden=true; window.scrollTo(0,0) });
   document.querySelectorAll("[data-view]").forEach(function(b){ b.addEventListener("click",function(){ show(b.getAttribute("data-view")) }) });
 
-  var RIGHT=[2,2,3];
+  var RIGHT=[3,2,4];
   var WRONG=["Frage 1 passt noch nicht. Woher stammen die Splitter in der Wunde?",
              "Frage 1 stimmt. Frage 2 passt noch nicht. Wann lebte Brandner nachweislich noch – und wann fehlte das Boot zum ersten Mal?",
              "Frage 1 und 2 stimmen. Frage 3 passt noch nicht. Was hatte Brandner bei der Versammlung in der Hand?"];
@@ -336,12 +336,12 @@ JS = r'''<script>
     var code=(a[0]-1)*16+(a[1]-1)*4+a[2];
     for(var i=0;i<3;i++){ if(a[i]!==RIGHT[i]){ if(window.__kgame) window.__kgame.wrong(); m.className="msg bad"; m.textContent="Hauptkommissarin Wendland schüttelt den Kopf. "+WRONG[i]+" (−2 Punkte)"; return } }
     if(window.__kgame) window.__kgame.right();
-    m.className="msg ok"; m.textContent="Richtig! Brandner ist zwischen 23:30 und 0:30 Uhr am Bootssteg mit dem Kopf auf die Stegkante geschlagen und ertrunken. Die rote Mappe ist verschwunden. Lest jetzt die Auflösung von Akt 1 im Buch (Seite 30). Danach versiegelt jeder unter „Akt abschließen“ seinen Hauptverdacht.";
+    m.className="msg ok"; m.textContent="Richtig! Brandner ist zwischen 23:30 und 0:30 Uhr am Bootssteg mit dem Kopf auf die Stegkante geschlagen und ertrunken. Die rote Mappe ist verschwunden. Bevor ihr die Auflösung lest: Jeder versiegelt jetzt unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Dann geht es im Buch auf Seite 30 weiter.";
   });
   var H=[
-    ["Frage 1 · Der Ort","Schaut genau, was in der Kopfwunde gefunden wurde. Wo auf dem Platz gibt es genau dieses Material?","Das Tretboot ist aus Kunststoff. Akte Blau weiß, welches Holz in dieser Woche grau gestrichen wurde.","Antwort 2: der Bootssteg. Die grau lasierten Lärchensplitter stammen vom frisch gestrichenen Steg."],
+    ["Frage 1 · Der Ort","Schaut genau, was in der Kopfwunde gefunden wurde. Wo auf dem Platz gibt es genau dieses Material?","Das Tretboot ist aus Kunststoff. Akte Blau weiß, welches Holz in dieser Woche grau gestrichen wurde.","Antwort 3: der Bootssteg. Die grau lasierten Lärchensplitter stammen vom frisch gestrichenen Steg."],
     ["Frage 2 · Die Zeit","Wer hat den Steg in der Nacht gesehen? Und wann fehlte das Boot zum ersten Mal?","Brandner hat um 23:41 Uhr noch eine Sprachnachricht geschickt. Das Platschen um 1:30 Uhr hat eine harmlose Erklärung in Novas Story.","Antwort 2: zwischen 23:30 und 0:30 Uhr. Um 23:41 lebte er noch, um 0:30 war das Boot weg."],
-    ["Frage 3 · Der Gegenstand","Vergleicht, was Brandner am Abend bei sich hatte, mit dem, was die Polizei gefunden hat.","Das Versammlungsprotokoll nennt einen Gegenstand, der auf der Fundliste fehlt.","Antwort 3: die rote Ledermappe mit dem Vorvertrag."]];
+    ["Frage 3 · Der Gegenstand","Vergleicht, was Brandner am Abend bei sich hatte, mit dem, was die Polizei gefunden hat.","Das Versammlungsprotokoll nennt einen Gegenstand, der auf der Fundliste fehlt.","Antwort 4: die rote Ledermappe mit dem Vorvertrag. Einen Zimmerschlüssel brauchte er nicht: Seine Tür stand offen (B-1, R-2)."]];
   var box=$("hintBox");
   H.forEach(function(h,qi){
     var d=document.createElement("div"); d.className="card"; d.style.padding="14px";
