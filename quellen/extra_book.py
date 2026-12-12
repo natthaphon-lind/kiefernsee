@@ -376,19 +376,10 @@ def nochmal():
 
 def vorschau():
     bw = B.W - B.ML - B.MR
-    # Seite 99: Epilog an die Leser + Vorschau Band 2
+    # Seite 99: Epilog an die Leser (Vorschau Band 2 vorerst raus, Harry 12.12.)
     y = B.doc_head(*X.LESER_HEAD)
     y = B.text(B.ML, y, bw, X.LESER_TEXT, "Serif", 11.4, 16.6, gap=9)
     B.fc(B.INK); c.setFont("SerifBI", 18); c.drawString(B.ML, y - 8, X.LESER_NAME); c.setFillGray(0)
-    y -= 56
-    bh = B.lines_h(X.BAND2_TEXT, "SerifI", 11.4, bw - 56, 16.6) + 3 * 8 + 86
-    c.setFillColorRGB(0.97, 0.94, 0.86); c.setStrokeColorRGB(0.75, 0.66, 0.45); c.setLineWidth(0.8)
-    c.roundRect(B.ML, y - bh, bw, bh, 6, fill=1, stroke=1)
-    B.fc(B.ROT); c.rect(B.ML, y - bh, 5, bh, fill=1, stroke=0); c.setFillGray(0)
-    c.setFont("SansB", 9); c.setFillGray(0.45); c.drawString(B.ML + 28, y - 26, "VORSCHAU · BAND 2"); c.setFillGray(0)
-    c.setFont("SansB", 20); c.drawString(B.ML + 28, y - 52, "Der nächste Fall")
-    B.text(B.ML + 28, y - 80, bw - 56, X.BAND2_TEXT, "SerifI", 11.4, 16.6, gap=8)
-    B.stamp(B.W - B.MR - 90, y - 40, "DEMNÄCHST", -8, 14)
     B.new_page()
     # Seite 100: Dienstnummer, Rezension, Kontakt
     y = B.doc_head("BIS ZUM NÄCHSTEN FALL", "Euer Ausweis zählt weiter", "Sterne, Dienstgrad, Dienstnummer")

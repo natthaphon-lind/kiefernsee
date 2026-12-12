@@ -55,8 +55,9 @@ S["feedback"] = card(
     + _q(8, "An wie vielen Abenden?", _radio("abende", ["an einem Stück", "2 Abende", "3 oder mehr"]))
     + _q(9, "Wer hat gespielt?", _radio("wer", ["als Paar", "mit Freunden", "in der Familie", "allein", "zu dritt oder mehr"]))
     + _q(10, "Würdet ihr einen weiteren Fall spielen?", _radio("band2", ["ja, auf jeden Fall", "vielleicht", "eher nicht"]))
-    + _q(11, "Was sollen wir beim nächsten Fall besser machen?", '<textarea name="besser" rows="3" maxlength="1500" placeholder="Alles ist willkommen – auch Kritik."></textarea>')
-    + _q(12, "Was soll unbedingt so bleiben?", '<textarea name="bleiben" rows="2" maxlength="1000"></textarea>')
+    + _q(11, "Welchen Fall wünscht ihr euch als Nächstes?", '<textarea name="wunsch" rows="3" maxlength="1500" placeholder="Ort, Zeit, Thema, Verbrechen – alles ist erlaubt. Zum Beispiel: ein Fall auf einem Kreuzfahrtschiff, in einer Skihütte, in den 1920ern …"></textarea>')
+    + _q(12, "Was sollen wir beim nächsten Fall besser machen?", '<textarea name="besser" rows="3" maxlength="1500" placeholder="Alles ist willkommen – auch Kritik."></textarea>')
+    + _q(13, "Was soll unbedingt so bleiben?", '<textarea name="bleiben" rows="2" maxlength="1000"></textarea>')
     + '<label class="opt cons"><input type="checkbox" id="fbStand" checked><span>Unseren Spielstand mitschicken (Punkte, Hinweise, Sterne – ohne Namen)</span></label>'
     '<p class="small">Anonym: Wir fragen nicht nach Namen oder E-Mail-Adresse. Eure Antworten gehen über den Dienst Web3Forms per E-Mail an den Autor.</p>'
     '<button type="button" id="fbSend">Bogen abschicken</button><div id="fbMsg" class="msg" hidden></div></div>'
@@ -111,17 +112,17 @@ def js():
     if(!val("note")){ m.hidden=false; m.className="msg bad"; m.textContent="Bitte vergebt mindestens die Sterne bei Frage 1."; box.querySelector(".fstars").scrollIntoView({behavior:"smooth",block:"center"}); return }
     var st=$("fbStand").checked?stand():null, d=new Date(), dat=d.toLocaleDateString("de-DE")+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
     var F={note:val("note")+" von 5", schwer:val("schwer"), gut:vals("gut").join(", "), highlight:val("highlight"), raetsel:val("raetsel"),
-      problem:val("problem")+(val("problem_text")?": "+val("problem_text"):""), dauer:val("dauer"), abende:val("abende"), wer:val("wer"), band2:val("band2"),
+      problem:val("problem")+(val("problem_text")?": "+val("problem_text"):""), dauer:val("dauer"), abende:val("abende"), wer:val("wer"), band2:val("band2"), wunsch:val("wunsch"),
       besser:val("besser"), bleiben:val("bleiben")};
     var L=["=== FEEDBACK-BLOCK · Ermittlungsfall Campingplatz · "+BAND+" ===","Datum: "+dat,"Gesamt: "+F.note,"Schwierigkeit: "+(F.schwer||"–"),
       "Gefallen: "+(F.gut||"–"),"Highlight: "+(F.highlight||"–"),"Festgesteckt: "+(F.raetsel||"–"),"Problem: "+(F.problem||"–"),"Spieldauer: "+(F.dauer||"–")+" · "+(F.abende||"–"),
-      "Wer: "+(F.wer||"–"),"Weiterer Fall: "+(F.band2||"–"),"Besser machen: "+(F.besser||"–"),"So bleiben: "+(F.bleiben||"–")];
+      "Wer: "+(F.wer||"–"),"Weiterer Fall: "+(F.band2||"–"),"Wunschfall: "+(F.wunsch||"–"),"Besser machen: "+(F.besser||"–"),"So bleiben: "+(F.bleiben||"–")];
     if(st){ L.push("Spielstand ("+(st.rolle?"Akte "+st.rolle:"Rolle unbekannt")+"): "+st.akte.join(" | ")+(st.verhoer?" | Verhör: "+st.verhoer:"")+(st.sterne?" | "+st.sterne:"")) }
     L.push("Gerät: "+device(),"=== ENDE ===");
     var body={access_key:KEY, subject:"Feedback Kiefernsee · "+F.note+(F.problem.indexOf("ja")===0?" · PROBLEM gemeldet":""), from_name:"Ermittlerportal Kiefernsee",
       "01 Gesamt":F.note,"02 Schwierigkeit":F.schwer,"03 Gefallen":F.gut,"04 Highlight":F.highlight,"05 Festgesteckt":F.raetsel,"06 Problem":F.problem,
-      "07 Dauer":F.dauer+" · "+F.abende,"08 Wer":F.wer,"09 Weiterer Fall":F.band2,"10 Besser machen":F.besser,"11 So bleiben":F.bleiben,
-      "12 Feedback-Block für Claude":L.join("\n")};
+      "07 Dauer":F.dauer+" · "+F.abende,"08 Wer":F.wer,"09 Weiterer Fall":F.band2,"10 Wunschfall":F.wunsch,"11 Besser machen":F.besser,"12 So bleiben":F.bleiben,
+      "13 Feedback-Block für Claude":L.join("\n")};
     b.disabled=true; m.hidden=false; m.className="msg"; m.textContent="Wird gesendet …";
     fetch(URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body)})
       .then(function(r){return r.json().catch(function(){return {success:r.ok}})})
