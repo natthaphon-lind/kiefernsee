@@ -171,7 +171,7 @@ CAM_CLIPS = [  # Kamerazeit, Kurztext, Bildtyp
     ("00:40", "Großer Mann verlässt den Van durch die Hintertür.", "man_out"),
 ]
 CAM_ANSWER = "0:11"
-CAM_ENHANCED = ("Kriminaltechnik, Standbild vergrößert: Person ca. 1,55–1,65 m groß, dunkle Strickjacke, helle Clogs. "
+CAM_ENHANCED = ("Kriminaltechnik, Standbild vergrößert: Person ca. 1,55–1,65 m groß, dunkle Strickjacke, Clogs. "
                 "Unter dem linken Arm eine rote Ledermappe mit Reißverschluss. Laufrichtung: Parzellen 1–9.")
 
 DURCHSUCHUNG_HEAD = "Durchsuchungsprotokolle, Montag, 28.09., 7:30–9:15 Uhr. Beschluss des Amtsgerichts Seebrück."
