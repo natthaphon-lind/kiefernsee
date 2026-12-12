@@ -455,7 +455,7 @@ def help_page():
 
 
 def solution():
-    y = B.doc_head("AUFLÖSUNG AKT 2", "Wer gelogen hat", "Erst lesen, wenn die Web-App „Richtig!“ zeigt.")
+    y = B.doc_head("AUFLÖSUNG AKT 2", "Wer gelogen hat", "Erst lesen, wenn die Web-App „Richtig!“ zeigt und ihr versiegelt habt.")
     for h, t in A.SOLUTION:
         B.fc(B.ROT); c.setFont("SansB", 12); c.drawString(B.ML, y, h); c.setFillGray(0)
         y = B.text(B.ML, y - 17, B.W - B.ML - B.MR - 10, t, "Serif", 10.1, 14, gap=0) - 12
@@ -467,7 +467,7 @@ def solution():
     yy = B.text(B.ML + 16, y - 60, B.W - B.ML - B.MR - 32, A.WENDLAND_END, "SerifI", 10.1, 14, gray=1) - 4
     c.setFillGray(1); c.setFont("SansB", 10.5); c.drawString(B.ML + 16, yy, "Bevor ihr weiterspielt"); yy -= 17
     qtop = yy + 12
-    for i, t in enumerate(["Noch nicht versiegelt? Dann jetzt „Akt abschließen“ (Code rechts).",
+    for i, t in enumerate(["Versiegeln gehört vor diese Seite. Vergessen? Dann ehrlich den Verdacht von vorher versiegeln (Code rechts).",
                            "Akte Blau zeigt den Übergabe-Code, Akte Rot scannt ihn. Das Handy von Akte Rot zeigt eure Punkte.",
                            "Pause! In Akt 3 „Die Wahrheit am Steg“ wird alles aufgedeckt."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 10); c.drawString(B.ML + 16, yy, f"{i}.")

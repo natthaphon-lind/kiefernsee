@@ -588,6 +588,7 @@ def r2():
         ("6", "Laptop", "Mietchalet 3, Reisetasche", "passwortgeschützt"),
         ("7", "Reisetasche mit Kleidung", "Mietchalet 3", "ordentlich gepackt"),
         ("8", "Kette mit Vorhängeschloss", "Bootssteg", "gehört zum Tretboot „Chantal“. Schloss geöffnet, NICHT aufgebrochen (Lichtbild 2)"),
+        ("9", "Zimmerschlüssel Chalet 3", "Mietchalet 3, steckt innen in der Tür", "Tür nur zugezogen, nicht abgeschlossen"),
     ]
     x = ML; tw = sum(w for _, w in cols)
     c.setFillGray(0.15); c.rect(x, y - 20, tw, 20, fill=1, stroke=0); c.setFillGray(1)
@@ -952,7 +953,7 @@ HINTS = [
     (36, "Frage 2 · Stufe 3", "Antwort 2: zwischen 23:30 und 0:30 Uhr. Um 23:41 lebte er noch, um 0:30 war das Boot weg."),
     (29, "Frage 3 · Stufe 1", "Vergleicht, was Brandner am Abend bei sich hatte, mit dem, was die Polizei gefunden hat."),
     (17, "Frage 3 · Stufe 2", "Das Versammlungsprotokoll nennt einen Gegenstand, der auf der Fundliste fehlt."),
-    (3,  "Frage 3 · Stufe 3", "Antwort 4: die rote Ledermappe mit dem Vorvertrag. Einen Zimmerschlüssel brauchte er nicht: Seine Tür stand offen (B-1, R-2)."),
+    (3,  "Frage 3 · Stufe 3", "Antwort 4: die rote Ledermappe mit dem Vorvertrag. Der Zimmerschlüssel steckt innen in der Chalet-Tür (R-2)."),
 ]
 
 
@@ -1001,13 +1002,13 @@ SOLUTION = [
      "noch die Sprachnachricht: „Ich geh gleich noch runter zum Steg“ (B-3). Um 0:30 fehlte die „Chantal“ (R-3). "
      "Das laute Platschen um 1:30 Uhr (R-4) war Novas Hund Pepper (B-4, Story 1:28 Uhr) – eine falsche Fährte."),
     ("Was fehlt?  Die rote Ledermappe.", "Brandner hatte die Mappe mit dem Vorvertrag am Abend unter dem Arm (B-1, B-2). "
-     "Auf der Fundliste taucht sie nicht auf (R-2). Brieftasche, Geld und Handy sind da. Einen Zimmerschlüssel brauchte er nicht: "
-     "Seine Tür stand offen (B-1, R-2). Kein Raub also. Ging es um die Mappe – oder ist sie aus einem anderen Grund verschwunden?"),
+     "Auf der Fundliste taucht sie nicht auf (R-2). Brieftasche, Geld und Handy sind da. Der Zimmerschlüssel "
+     "steckt innen in der Chalet-Tür (R-2). Kein Raub also. Ging es um die Mappe – oder ist sie aus einem anderen Grund verschwunden?"),
 ]
 
 
 def solution_page():
-    y = doc_head("AUFLÖSUNG AKT 1", "Was in dieser Nacht passiert ist", "Erst lesen, wenn die Web-App „Richtig!“ zeigt.")
+    y = doc_head("AUFLÖSUNG AKT 1", "Was in dieser Nacht passiert ist", "Erst lesen, wenn die Web-App „Richtig!“ zeigt und ihr versiegelt habt.")
     for h, t in SOLUTION:
         fc(ROT); c.setFont("SansB", 12.5); c.drawString(ML, y, h); c.setFillGray(0)
         y = text(ML, y - 18, W - ML - MR - 10, t, "Serif", 10.4, 14.6) - 10
@@ -1026,7 +1027,7 @@ def solution_page():
     c.setFillGray(1); c.setFont("SansB", 10.5); c.drawString(ML + 16, yy, "Bevor ihr weiterspielt")
     yy -= 18
     qtop = yy + 12
-    for i, t in enumerate(["Noch nicht versiegelt? Dann jetzt „Akt abschließen“ (Code rechts).",
+    for i, t in enumerate(["Versiegeln gehört vor diese Seite. Vergessen? Dann ehrlich den Verdacht von vorher versiegeln (Code rechts).",
                            "Akte Blau zeigt den Übergabe-Code, Akte Rot scannt ihn. Das Handy von Akte Rot zeigt eure Punkte nach Akt 1.",
                            "Pause! In Akt 2 „Wer lügt?“ nehmt ihr die Verdächtigen ins Verhör. Sterne und Beförderung gibt es nach dem Finale."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 10); c.drawString(ML + 16, yy, f"{i}.")

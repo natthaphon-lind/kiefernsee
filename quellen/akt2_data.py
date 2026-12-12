@@ -277,7 +277,7 @@ SCHUH_LISTE = [
     ("Rita Schäfer", "38", ""),
     ("Nova Sommer", "37", ""),
 ]
-SCHUH_NOTE = ("Ergebnis: Spur C passt zu keinem der Männer. In Frage kommen drei Frauen. "
+SCHUH_NOTE = ("Ergebnis: Spur C passt zu keinem der Männer. In Frage kommen drei Frauen: Angelika Wohlfahrt, Rita Schäfer und Nova Sommer. "
               "Gartenclogs mit IG-Logo haben laut Vereinsliste alle 31 Mitglieder, auch Rita Schäfer und Angelika Wohlfahrt. "
               "Durchsuchung nach den Schuhen ist beantragt.")
 
@@ -312,7 +312,7 @@ SOLUTION = [
      "Böttcher sagt, er saß bis halb eins mit dem Wirt in der Seeklause (R-7). Der Kassenbon zeigt: Tisch 4 hat um 23:14 Uhr "
      "bezahlt, und der Wirt hat um halb zwölf zugeschlossen (B-12). Damit haben zwei Männer kein Alibi für die Tatzeit, "
      "beide kennen den Code, und beide hatten ein Motiv: Lenz verliert seinen Job, Böttcher ohne Verkauf alles (B-8). "
-     "Sven Ruppert und Siggi Kowalski sagen die Wahrheit: Svens Abdrücke passen zu seinen Kontrollgängen (R-11), "
+     "Bei Sven Ruppert und Siggi Kowalski widerlegt kein Beleg ihre Aussagen: Svens Abdrücke passen zu seinen Kontrollgängen (R-11), "
      "Siggi hat nichts behauptet, was ein Beleg widerlegt."),
 ]
 WENDLAND_END = (

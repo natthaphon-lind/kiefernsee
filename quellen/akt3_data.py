@@ -28,10 +28,10 @@ LAGEBERICHT = (
 
 Q = [("Frage 1", "Wer war zwischen 23:50 und 0:10 Uhr am Steg?",
       ["Marco Lenz", "Angelika Wohlfahrt", "Mark Böttcher", "Rita Schäfer"]),
-     ("Frage 2", "Wo ist die rote Mappe jetzt?",
+     ("Frage 2", "Wo steckt die rote Mappe vermutlich?",
       ["im Altkleidercontainer an der Schranke", "im Büro von Mark Böttcher", "in Novas Van unter der Sitzbank", "im Gartenzwerg Hubert auf Herberts Grab"]),
      ("Frage 3", "Wo war Mark Böttcher um Mitternacht wirklich?",
-      ["im Büro der Rezeption", "am Steg bei Brandner", "noch in der Seeklause", "bei Marco Lenz im Van"])]
+      ["im Büro der Rezeption", "am Steg bei Brandner", "noch in der Seeklause", "bei Marco Lenz in Novas Van"])]
 RIGHT = (2, 4, 1)
 WRONG = ["Frage 1 passt noch nicht. Tragt jede Person in den Zeitstrahl ein. Wer hat zwischen 23:50 und 0:10 Uhr einen Beleg, "
          "dass er woanders war – und wer nicht?",
@@ -48,7 +48,7 @@ HINTS = [
      "Marco und Nova: Van-Kamera (B-13). Sven: Kontrollgerät (R-13). Böttcher: Sven um 23:58 und die Kasse (R-15). Rita: ihre Clogs (B-14) und ihr Armband (B-17, Nachtrag 2). Wer bleibt übrig?",
      "Antwort 2: Angelika Wohlfahrt. Sie ist um 23:48 Uhr Richtung Steg gelaufen und um 0:11 Uhr zurück. In ihren Clogs steckt graue Lasur vom Steg."),
     ("Frage 2 · Die Mappe",
-     "Die Van-Kamera zeigt um 0:11 Uhr (echte Zeit!) eine Person mit etwas Rotem unter dem Arm. Wohin geht sie?",
+     "Auf einem Kameraclip trägt jemand etwas Rotes unter dem Arm. Wohin läuft die Person – und wer hat zu Hause ein Versteck?",
      "Hubert war „verschwunden“ und stand am Samstag früh „wieder im Beet“. In Angelikas Vorzelt liegt ein Karton (B-14). Und ihr Handy (B-15) zeigt, wo Hubert jetzt ist.",
      "Antwort 4: im Gartenzwerg Hubert. Er hat ein Geheimfach, und Angelika hat ihn am Sonntag auf Herberts Grab gestellt."),
     ("Frage 3 · Böttcher",
@@ -59,7 +59,7 @@ HINTS = [
 
 # ---------------- AKTE ROT ----------------
 WAECHTER_INTRO = ("Sven Ruppert trägt bei jedem Rundgang ein Kontrollgerät. An festen Punkten auf dem Platz hält er es an einen "
-                  "Chip, das Gerät speichert Ort und Uhrzeit auf die Minute. Ausgelesen am Montag, 28.09., 7:50 Uhr.")
+                  "Chip, das Gerät speichert Ort und Uhrzeit auf die Minute. Ausgelesen am Montag, 28.09., 7:50 Uhr. (Im Rundgangsprotokoll R-3 hat Sven die Zeiten nur ungefähr notiert.)")
 WAECHTER = [
     ("22:00", "KP 1 · Schranke", ""),
     ("22:46", "KP 5 · Parzelle 14", ""),
@@ -209,7 +209,7 @@ PREISLISTE_NOTE = "Kasse immer mit Artikel-Nr. buchen!! Abends zahlt der Chef se
 NOVA2_HEAD = "Montag, 28.09., 10:40 Uhr, Stellplatz G2. Befragung durch KK Brüggemann. Nova Sommer, 26, 1,66 m, Schuhgröße 37"
 NOVA2 = [
     ("F", "Frau Sommer, war Marco Lenz die ganze Nacht bei Ihnen?"),
-    ("A", "Ja. Von kurz nach elf bis Viertel vor zwei. Er ist kein einziges Mal raus. Die Kamera hat das doch drauf."),
+    ("A", "Ja. Von kurz nach elf bis ungefähr Viertel vor zwei. Er ist kein einziges Mal raus. Die Kamera hat das doch drauf."),
     ("F", "Und Sie?"),
     ("A", "Ich war nur einmal draußen, mit Pepper. Das ist in meiner Story. Da war das Boot schon weg, glaub ich. Gesehen hab ich nichts, es war stockdunkel."),
 ]

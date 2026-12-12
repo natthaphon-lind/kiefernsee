@@ -67,6 +67,7 @@ R2 = [
     ("6", "Laptop", "Mietchalet 3, Reisetasche", "passwortgeschützt"),
     ("7", "Reisetasche mit Kleidung", "Mietchalet 3", "ordentlich gepackt"),
     ("8", "Kette mit Vorhängeschloss", "Bootssteg", "gehört zum Tretboot „Chantal“. Schloss geöffnet, NICHT aufgebrochen (Lichtbild 2)"),
+    ("9", "Zimmerschlüssel Chalet 3", "Mietchalet 3, steckt innen in der Tür", "Tür nur zugezogen, nicht abgeschlossen"),
 ]
 items = "".join(f'<li><b class="mono">Nr. {E(n)}</b> <b>{E(g)}</b><span>Fundort: {E(f)}</span><span>{E(b)}</span></li>' for n, g, f, b in R2)
 S["r2"] = card("r2", "R-2 · Sichergestellte Gegenstände, Samstag, 26.09.", "Asservatenverzeichnis",
@@ -119,7 +120,7 @@ S["b3"] = card("b3", "B-3 · Kriminaltechnik Seebrück · Gerät aus dem Tretboo
                '<audio controls preload="metadata" src="audio/sprachnachricht-b3.mp3">Euer Browser kann die Aufnahme nicht abspielen.</audio></div>'
                f'<details class="voice"><summary>Abschrift anzeigen</summary><p>{E(vtext)}</p></details>', "blau")
 
-S["b4"] = card("b4", "B-4 · Gesichert vom Profil @nova.on.wheels, Gast auf Stellplatz G2", "Novas Story, Freitag, 25. September",
+S["b4"] = card("b4", "B-4 · Gesichert vom Profil @nova.on.wheels, Gast auf Stellplatz G2", "Novas Story, Nacht von Freitag auf Samstag",
                '<p>Frau Sommer postet fast jeden Abend eine „Story“ – kurze Fotos, die nach 24 Stunden wieder verschwinden. Wir haben sie vorher gesichert.</p>'
                '<p class="msg">Aussage Nova Sommer, Samstag, 8:15 Uhr: „Ich mach jeden Abend ein paar Storys, das ist mein Job. Was drauf ist, sehen Sie ja selbst. '
                'Den Herrn Brandner fand ich ehrlich gesagt ganz okay. Er hat mir gesagt, für Vans gibt\'s im Resort eine Sonderspur.“</p>'
@@ -341,7 +342,7 @@ JS = r'''<script>
   var H=[
     ["Frage 1 · Der Ort","Schaut genau, was in der Kopfwunde gefunden wurde. Wo auf dem Platz gibt es genau dieses Material?","Das Tretboot ist aus Kunststoff. Akte Blau weiß, welches Holz in dieser Woche grau gestrichen wurde.","Antwort 3: der Bootssteg. Die grau lasierten Lärchensplitter stammen vom frisch gestrichenen Steg."],
     ["Frage 2 · Die Zeit","Wer hat den Steg in der Nacht gesehen? Und wann fehlte das Boot zum ersten Mal?","Brandner hat um 23:41 Uhr noch eine Sprachnachricht geschickt. Das Platschen um 1:30 Uhr hat eine harmlose Erklärung in Novas Story.","Antwort 2: zwischen 23:30 und 0:30 Uhr. Um 23:41 lebte er noch, um 0:30 war das Boot weg."],
-    ["Frage 3 · Der Gegenstand","Vergleicht, was Brandner am Abend bei sich hatte, mit dem, was die Polizei gefunden hat.","Das Versammlungsprotokoll nennt einen Gegenstand, der auf der Fundliste fehlt.","Antwort 4: die rote Ledermappe mit dem Vorvertrag. Einen Zimmerschlüssel brauchte er nicht: Seine Tür stand offen (B-1, R-2)."]];
+    ["Frage 3 · Der Gegenstand","Vergleicht, was Brandner am Abend bei sich hatte, mit dem, was die Polizei gefunden hat.","Das Versammlungsprotokoll nennt einen Gegenstand, der auf der Fundliste fehlt.","Antwort 4: die rote Ledermappe mit dem Vorvertrag. Der Zimmerschlüssel steckt innen in der Chalet-Tür (R-2)."]];
   var box=$("hintBox");
   H.forEach(function(h,qi){
     var d=document.createElement("div"); d.className="card"; d.style.padding="14px";

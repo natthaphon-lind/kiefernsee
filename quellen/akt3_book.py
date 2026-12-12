@@ -41,8 +41,8 @@ def opener():
 def task():
     y = B.doc_head("AKT 3  ·  FÜR BEIDE", A.TITLE, "Euer Auftrag für Akt 3")
     y = B.text(B.ML, y, B.W - B.ML - B.MR,
-               "Die Akten stehen auf Seite 56 bis 69: links Rot, rechts Blau. Vier davon öffnet ihr in der Web-App – zwei davon "
-               "mit der Kamera eures Handys. Tragt alles, was eine Uhrzeit hat, in den Zeitstrahl auf Seite 70 ein.",
+               "Die Akten stehen auf Seite 56 bis 69: links Rot, rechts Blau. Vier davon öffnet ihr in der Web-App, für eine davon "
+               "braucht ihr die Kamera eures Handys. Tragt alles, was eine Uhrzeit hat, in den Zeitstrahl auf Seite 70 ein.",
                "Serif", 10.6, 15) - 6
     for (k, qq, opts) in A.Q:
         bh = 40
@@ -379,7 +379,7 @@ def help_page():
     y -= 40
     c.setFont("SansB", 12); c.drawString(B.ML, y, "Und wenn ein Werkzeug klemmt?"); y -= 18
     tips = [("Spurenscanner (R-14)", "Viel Licht, kein Schatten vom Handy auf dem Blatt. Das Blatt soll den Rahmen füllen. Geht die Kamera "
-             "nicht, macht ein normales Foto und ladet es im Scanner hoch. Notfalls zeigt der Scanner die Schrift gegen 1 Punkt."),
+             "nicht, macht ein normales Foto und ladet es im Scanner hoch. Klappt beides nicht, zeigt die Web-App die Schrift ohne Punktabzug."),
             ("Van-Kamera (B-13)", "Sucht einen Clip, dessen echte Uhrzeit ihr aus einer anderen Akte kennt. Vergleicht beide Zeiten. "
              "Geht die Kamera vor oder nach? Um wie viel?"),
             ("Kassenjournal (R-15)", "Auf dem Bon steht, was verkauft wurde. Die Preisliste (B-16) sagt, welche Nummer dazu gehört."),
@@ -397,7 +397,7 @@ def help_page():
 
 
 def solution():
-    y = B.doc_head("AUFLÖSUNG AKT 3", "Die Nacht am Steg", "Erst lesen, wenn die Web-App „Richtig!“ zeigt.")
+    y = B.doc_head("AUFLÖSUNG AKT 3", "Die Nacht am Steg", "Erst lesen, wenn die Web-App „Richtig!“ zeigt und ihr versiegelt habt.")
     for h, t in A.SOLUTION:
         B.fc(B.ROT); c.setFont("SansB", 12); c.drawString(B.ML, y, h); c.setFillGray(0)
         y = B.text(B.ML, y - 17, B.W - B.ML - B.MR - 10, t, "Serif", 9.8, 13.4, gap=0) - 12
@@ -409,7 +409,7 @@ def solution():
     yy = B.text(B.ML + 16, y - 60, B.W - B.ML - B.MR - 32, A.WENDLAND_END, "SerifI", 9.8, 13.6, gray=1) - 4
     c.setFillGray(1); c.setFont("SansB", 10.5); c.drawString(B.ML + 16, yy, "Bevor ihr weiterspielt"); yy -= 17
     qtop = yy + 12
-    for i, t in enumerate(["Noch nicht versiegelt? Dann jetzt „Akt abschließen“ (Code rechts).",
+    for i, t in enumerate(["Versiegeln gehört vor diese Seite. Vergessen? Dann ehrlich den Verdacht von vorher versiegeln (Code rechts).",
                            "Akte Blau zeigt den Übergabe-Code, Akte Rot scannt ihn.",
                            "Pause! Im Finale „Die Anklage“ sitzt ihr Angelika gegenüber."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 10); c.drawString(B.ML + 16, yy, f"{i}.")

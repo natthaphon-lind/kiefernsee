@@ -92,7 +92,7 @@ CONT_AUSSAGE = [
     ("F", "Was haben Sie am Samstagmorgen gesehen?"),
     ("A", "Ich bring jeden Morgen um fünf die Brötchen für den Kiosk. Da stand die Rita am Altkleidercontainer an der "
           "Schranke und hat einen blauen Müllsack reingestopft. Oben guckte was Rotes raus. Und sie hat sich umgeguckt, "
-          "als ob sie keiner sehen soll."),
+          "als sollte sie keiner sehen."),
     ("F", "Sicher, dass es Frau Schäfer war?"),
     ("A", "Klar. Die nimmt mir doch jeden Morgen die Kisten ab. An dem Tag hat sie kaum guten Morgen gesagt."),
 ]
@@ -171,7 +171,7 @@ LOESUNG = [
         ("Wann?", [("R-3", "23:30 beide Boote angekettet, 0:30 „Chantal“ weg"), ("B-3", "23:41 Sprachnachricht: „gleich zum Steg“")],
          "zwischen 23:30 und 0:30 Uhr", "Das Platschen um 1:30 Uhr (R-4) war Novas Hund Pepper (B-4)."),
         ("Was fehlt?", [("B-1", "Brandner hat die rote Mappe bei der Versammlung"), ("R-2", "auf der Fundliste fehlt sie")],
-         "die rote Ledermappe", "Handy und Geld sind da, die Chalet-Tür stand offen (B-1). Ein Raub war es nicht."),
+         "die rote Ledermappe", "Handy und Geld sind da, der Zimmerschlüssel steckt innen (R-2). Ein Raub war es nicht."),
     ]),
     ("AKT 2", "Wer lügt?", [
         ("Der Schlüssel", [("R-8", "Fach 3 um 23:09 Uhr mit Code 1996 geöffnet"), ("B-10", "1996 hat Mark Böttcher übernommen"),
