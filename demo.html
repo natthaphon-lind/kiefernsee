@@ -157,8 +157,8 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
     await view(B,"ueb"); await sleep(1000); await type(B,"#uePw","SEEHUND"); await submit(B,"#ueLock"); await sleep(1200);
     expect("Übungsfall: Blog nicht entsperrt",!el(B,"#ueBlog",true).hidden); await scrollIn(B,"#v-ueb figure"); await sleep(5000);
     cap("beide","Seite 10: Erst einigen, dann prüfen. Erster Versuch: Ben Haller – er ist doch ein Kind?"); book(10);
-    await view(R,"uebcode"); await pick(R,"#ue1","4"); await pick(R,"#ue2","3"); await submit(R,"#ueForm"); await sleep(900); await scrollIn(R,"#ueMsg"); msgOk(R,"#ueMsg","bad"); await sleep(5000);
-    cap("beide","Frage 1 passt noch nicht: Ben hat keine Gummistiefel. Entenkopf (Rot) plus Entenstiefel im Blog (Blau) – das ist Mia. Im Übungsfall kostet der Fehlversuch nichts.");
+    await view(R,"uebcode"); await pick(R,"#ue1","4"); await pick(R,"#ue2","3"); await pick(R,"#ue3","2"); await submit(R,"#ueForm"); await sleep(900); await scrollIn(R,"#ueMsg"); msgOk(R,"#ueMsg","bad"); await sleep(5000);
+    cap("beide","Frage 1 passt noch nicht: Ben hat keine Gummistiefel. Entenkopf (Rot) plus Entenstiefel im Blog (Blau) – das ist Mia. Frage 3: das Motiv aus Claudias Foto – ein Entenkopf. Im Übungsfall kostet der Fehlversuch nichts.");
     await pick(R,"#ue1","3"); await submit(R,"#ueForm"); await sleep(900); await scrollIn(R,"#ueMsg"); msgOk(R,"#ueMsg","ok"); await sleep(5500);
     cap("beide","Seite 11: Bestanden! Keiner hatte alles – nur zusammen ging es. Vier Dinge für den echten Fall. Jetzt beginnt Akt 1."); await sleep(4500);
   }

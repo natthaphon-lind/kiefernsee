@@ -137,10 +137,10 @@ def ue_blau():
 
 
 def ue_code():
-    y = B.doc_head("ÜBUNGSFALL  ·  FÜR BEIDE", "Übungsfall lösen", "Zwei Fragen. Kein Punktabzug.")
+    y = B.doc_head("ÜBUNGSFALL  ·  FÜR BEIDE", "Übungsfall lösen", "Drei Fragen. Kein Punktabzug.")
     bw = B.W - B.ML - B.MR
     for k, q, opts in X.UE_Q:
-        bh = 30 + len(opts) * 22 + 10
+        bh = 30 + len(opts) * 19 + 6
         c.setStrokeGray(0); c.setLineWidth(1); c.rect(B.ML, y - bh, bw, bh, fill=0, stroke=1)
         c.setFont("SansB", 9); c.setFillGray(0.4); c.drawString(B.ML + 14, y - 18, k.upper()); c.setFillGray(0)
         c.setFont("SansB", 12.5); c.drawString(B.ML + 80, y - 18, q)
@@ -149,8 +149,8 @@ def ue_code():
             c.setLineWidth(0.8); c.rect(B.ML + 80, yy - 3, 11, 11, fill=0, stroke=1)
             c.setFont("SansB", 10.5); c.drawString(B.ML + 100, yy, f"{i}")
             c.setFont("Serif", 10.8); c.drawString(B.ML + 116, yy, o)
-            yy -= 22
-        y -= bh + 16
+            yy -= 19
+        y -= bh + 12
     y -= 6
     bh = 170
     B.fc(B.NIGHT); c.rect(B.ML, y - bh, bw, bh, fill=1, stroke=0)

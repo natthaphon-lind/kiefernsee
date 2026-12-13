@@ -42,7 +42,7 @@ def task():
     y = B.doc_head("AKT 3  ·  FÜR BEIDE", A.TITLE, "Euer Auftrag für Akt 3")
     y = B.text(B.ML, y, B.W - B.ML - B.MR,
                "Die Akten stehen auf Seite 56 bis 69: links Rot, rechts Blau. Vier davon öffnet ihr in der Web-App, für eine davon "
-               "braucht ihr die Kamera eures Handys. Tragt alles, was eine Uhrzeit hat, in den Zeitstrahl auf Seite 70 ein.",
+               "braucht ihr die Kamera eures Handys. Tragt alles zwischen 23 und 1 Uhr in den Zeitstrahl auf Seite 70 ein.",
                "Serif", 10.6, 15) - 6
     for (k, qq, opts) in A.Q:
         bh = 40

@@ -51,16 +51,15 @@ UE_BLAU_HEAD = "Mittwoch, 16.09., 10:00–11:30 Uhr. Befragungen durch Polizeian
 UE_BLAU = [
     ("Paul Krüger", [
         ("F", "Wer war heute Nacht bei Ihnen?"),
-        ("A", "Nur meine Enkelin Mia. Die hat Projektwoche in der Schule und schläft bei mir in der Laube. "
-              "Heute früh war sie schon um sieben weg. Ganz aufgeregt war die. Die schreibt jeden Tag in den Klassenblog "
-              "von der 5b. Das Passwort hat sie sich irgendwo in der Laube aufgeschrieben."),
+        ("A", "Nur meine Enkelin Mia. Die schläft diese Woche bei mir in der Laube. "
+              "Heute früh war sie schon um sieben weg. Ganz aufgeregt war die."),
     ]),
     ("Ernst Haller", [
         ("F", "Sie mögen Gustav nicht?"),
         ("A", "Den Kitsch fass ich nicht mal mit der Zange an. Dienstag war Skat im Vereinsheim, bis nach Mitternacht. "
               "Fragen Sie den Wirt."),
         ("F", "Und Ihr Enkel Ben?"),
-        ("A", "Der hat drüben bei mir geschlafen. Gummistiefel hat der gar nicht dabei, nur seine Turnschuhe."),
+        ("A", "Der hat drüben bei mir geschlafen, meine Frau war die ganze Nacht bei ihm. Gummistiefel hat der gar nicht dabei, nur seine Turnschuhe."),
     ]),
     ("Doris Pahl", [
         ("F", "Sie haben Herrn Krüger einen Brief geschrieben."),
@@ -73,17 +72,19 @@ UE_BLAU_QR = ("Die Kollegen haben den Klassenblog der 5b gefunden, neuer Beitrag
               "Fragt Akte Rot danach.")
 UE_BLOG_HEAD = "Klassenblog der Grundschule Seebrück · Klasse 5b · Mittwoch, 16.09., 7:40 Uhr"
 UE_BLOG = ("Projektwoche „Auf großer Reise“ – Tag 1: Unser Reisender ist am Bahnhof Seebrück angekommen! "
-           "Ganz schön schwer war er. Sein Besitzer weiß noch nichts. Überraschung! – Eure 5b")
+           "Heute früh vor der Schule kam er im Bollerwagen. Ganz schön schwer war er. Sein Besitzer weiß noch nichts. Überraschung! – Eure 5b")
 UE_BLOG_PW = "SEEHUND"
 UE_BLOG_FOTO = ("Foto zum Beitrag: Ein Gartenzwerg mit roter Mütze sitzt auf einer Bank am Bahnsteig. Daneben stehen zwei gelbe "
                 "Kinder-Gummistiefel. Auf der Spitze jedes Stiefels: ein Entenkopf.")
 UE_Q = [("Frage 1", "Wer hat Gustav mitgenommen?", ["Ernst Haller", "Doris Pahl", "Mia Krüger", "Ben Haller"]),
         ("Frage 2", "Warum?", ["aus Ärger über den Kitsch", "wegen der Vereinssatzung", "für ein Schulprojekt",
                                 "um ihn zu verkaufen"])]
-UE_RIGHT = (3, 3)
+UE_Q.append(("Frage 3", "Welches Motiv hat die Sohle von Spur A?", ["ein Stern", "ein Entenkopf", "ein Fußball", "eine Blume"]))
+UE_RIGHT = (3, 3, 2)
 UE_WRONG = ["Frage 1 passt noch nicht. Welches Motiv hat die Sohle auf dem Foto von Rot – und welche Stiefel stehen auf dem "
             "Blogfoto von Blau? Wer hat überhaupt Gummistiefel dabei?",
-            "Frage 1 stimmt. Frage 2 passt noch nicht. Lest den Blog-Beitrag in der Web-App noch einmal genau."]
+            "Frage 1 stimmt. Frage 2 passt noch nicht. Lest den Blog-Beitrag in der Web-App noch einmal genau.",
+            "Frage 1 und 2 stimmen. Frage 3 passt noch nicht. Akte Rot: Öffnet „Foto Spur A“ und vergrößert die Sohle mit zwei Fingern."]
 UE_RIGHT_MSG = ("Richtig! Mia hat Gustav nach dem Regen mit dem Bollerwagen zum Bahnhof gebracht. Rot hat auf dem Foto den "
                 "Entenkopf in der Sohle gefunden, Blau hat mit Rots Passwort den Blog geöffnet: Gustav am Bahnhof, daneben "
                 "gelbe Entenstiefel, Projektwoche der 5b. Ben hat nur Turnschuhe dabei, Ernst Haller trägt Größe 46 und war "
