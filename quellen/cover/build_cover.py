@@ -232,9 +232,9 @@ y -= sp_h + 30
 c.setFillColorRGB(*AMBER); c.setFont("PopB", 10.5); c.drawString(L, y, "SO ERMITTELT IHR")
 y -= 20
 USPS = [
-    (RED, "Für 2 Spieler", "oder zwei Teams – ihr sitzt euch gegenüber, jeder mit seiner eigenen Akte."),
-    (BLUE, "Buch + Handy", "Im Ermittlerportal hört ihr Zeugen, scannt Spuren und prüft eure Antworten."),
-    (AMBER, "Drei Akte und ein Finale", "mit Verhör – ihr legt die Beweise selbst vor."),
+    (RED, "Für 2 Spieler:", "Oder zwei Teams. Ihr sitzt euch gegenüber, jeder mit seiner eigenen Akte."),
+    (BLUE, "Buch + Handy:", "Im Ermittlerportal hört ihr Zeugen, scannt Spuren und prüft eure Antworten."),
+    (AMBER, "Drei Akte und ein Finale:", "Im Verhör legt ihr die Beweise selbst vor."),
     ((0.55, 0.80, 0.55), "Nichts wird ausgeschnitten:", "Das Buch bleibt heil und lässt sich weitergeben. "
                                             "Mit Übungsfall, Hinweisen in drei Stufen und Punkteduell."),
 ]

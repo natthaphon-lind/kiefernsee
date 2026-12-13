@@ -289,7 +289,25 @@ def asservatenkammer():
             ln = simpleSplit(t, "Form", 7.6, cw - 16)[:2]
             for k, s in enumerate(ln):
                 c.setFont("Form", 7.6); c.drawCentredString(x + cw / 2, yy - 82 - k * 9.5, s)
+        if lab == "AKTE BLAU":
+            _stopp_feld(y, cw, rh, len(items))
         B.new_page()
+
+
+def _stopp_feld(y, cw, rh, n):
+    """Rotes STOPP-Feld im freien Platz nach dem letzten Etikett (rechte Seite vor der Auflösung)."""
+    cols = 4
+    i = n if n % cols else n  # nächstes freies Feld
+    span = cols - (i % cols)
+    x = B.ML + (i % cols) * cw; yy = y - (i // cols) * rh
+    w = span * cw - 8; h = rh - 10
+    B.fc(B.ROT); c.roundRect(x + 4, yy - rh + 8, w, h, 6, fill=1, stroke=0)
+    c.setFillGray(1); c.setFont("SansB", 22); c.drawCentredString(x + 4 + w / 2, yy - 40, "STOPP!")
+    c.setFont("Serif", 8.4)
+    for k, t in enumerate(["Dahinter: die Auflösung.", "Erst umblättern, wenn", "die Web-App das",
+                           "Geständnis zeigt."]):
+        c.drawCentredString(x + 4 + w / 2, yy - 58 - k * 10.5, t)
+    c.setFillGray(0)
 
 
 # ======================= Epilog-Seiten =======================

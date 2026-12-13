@@ -193,7 +193,7 @@ def verhoer():
                            "Akte Rot tippt auf „Aktenetikett scannen“ und hält die Kamera auf das Etikett unten rechts auf der Akte "
                            "oder in der Asservatenkammer (Seite 84 | 85). Oder tippt das Aktenzeichen ein.",
                            "Richtig: Angelika gibt nach, die nächste Runde beginnt. Falsch: Sie blockt, −1 Punkt. Pro Runde gibt es einen Tipp für 1 Punkt.",
-                           "Nach fünf Runden kommt das Geständnis. Die Asservatenkammer (Seite 84 | 85) dürft ihr jederzeit nutzen, die Auflösung ab Seite 87 lest ihr erst danach."], 1):
+                           "Nach fünf Runden kommt das Geständnis. Die Asservatenkammer (Seite 84 | 85) dürft ihr jederzeit nutzen, die Auflösung ab Seite 86 lest ihr erst danach."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(B.ML + 18, yy, f"{i}.")
         yy = B.text(B.ML + 36, yy, bw - 36 - 160, t, "Serif", 10.4, 14.2, gray=1, gap=5)
     c.setFillGray(0)
@@ -224,6 +224,19 @@ def aufloesung1():
         B.fc(B.ROT); c.setFont("MonoB", 10); c.drawRightString(B.ML + 44, y, t); c.setFillGray(0)
         c.setStrokeGray(0.6); c.setLineWidth(1); c.circle(B.ML + 56, y + 3, 3, fill=0, stroke=1)
         y = B.text(B.ML + 68, y, B.W - B.ML - B.MR - 70, d, "Serif", 10.2, 13.6, gap=0) - 9
+    B.new_page()
+
+
+def morgenfoto():
+    """Ganzseitiges Stimmungsfoto: der Steg am Morgen danach (ChatGPT-Foto)."""
+    bw = B.W - B.ML - B.MR
+    y = B.H - B.MT - 30
+    ph = y - 140; pw = ph * 3 / 4
+    if pw > bw: pw = bw; ph = pw * 4 / 3
+    B.photo("steg_morgen.jpg", B.ML + (bw - pw) / 2, y - ph, pw, ph)
+    c.setFont("SerifI", 11); c.setFillGray(0.3)
+    c.drawCentredString(B.W / 2, y - ph - 26, "Samstag, 26. September, kurz nach Sonnenaufgang. Der Steg am Kiefernsee.")
+    c.setFillGray(0)
     B.new_page()
 
 
@@ -286,8 +299,8 @@ def build(mod):
     anklage(); verhoer()         # 82 | 83
     import extra_book as EB
     EB.asservatenkammer()        # 84 | 85
-    stopp()                      # 86
-    aufloesung1(); aufloesung2() # 87 | 88
+    aufloesung1(); morgenfoto()  # 86 | 87  (STOPP steht unten auf S. 85)
+    aufloesung2()                # 88
     wertung(); epilog()          # 89 | 90
     EB.zeitung(); EB.dienstbuch()  # 91 | 92
     EB.loesungswege()            # 93 … 96

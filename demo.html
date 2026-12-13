@@ -266,7 +266,7 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
       msgOk(R,"#vhResp","ok",rounds[i][0]); await scrollIn(R,"#vhResp"); await sleep(3500); if(i<rounds.length-1){ if(snd()) await new Promise(function(r){setTimeout(r,2900)}); await waitAudio(R,20000) } }
     expect("Geständnis nicht offen",await waitFor(function(){ return !el(R,"#vhEnd",true).hidden },5000)); await sleep(1000);
     cap("rot","Angelika gesteht. Hört ihr zu – sie wollte Brandner die Fässer zeigen, damit er vom Kauf zurücktritt."); await scrollIn(R,"#vhEnd"); await audio(R,"verhoer"); await sleep(1000);
-    cap("beide","Seite 86 warnt noch einmal mit STOPP. Dann Seite 87 und 88: was in der Nacht wirklich geschah – und die zwei Wendungen."); book(86); await sleep(5000);
+    cap("beide","Das STOPP-Feld unten auf Seite 85 hat gewartet. Jetzt Seite 86: was in der Nacht wirklich geschah. Auf Seite 88 folgen die zwei Wendungen."); book(86); await sleep(5000);
     cap("rot","Seite 89, Urteil und Beförderung: Claudia öffnet „Wertung“. Alle Siegel gehen auf, die Web-App zählt die Sterne."); book(88);
     await view(R,"wertung"); await sleep(1500); var wt=el(R,"#wtOut"); expect("Wertung leer",wt&&!wt.hidden&&wt.textContent.indexOf("Sterne")>=0); await scrollIn(R,"#wtOut"); await sleep(6000);
     var txt=wt?wt.textContent:"", m=txt.match(/Mike:\s*(★*)/), bs=m?m[1].length:0, mr=txt.match(/Claudia:\s*(★*)/), rs=mr?mr[1].length:0;

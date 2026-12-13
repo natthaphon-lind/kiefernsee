@@ -254,7 +254,7 @@ def sticker(front, center=(2100, 1290), D=650, angle=-7, tagline=("Das Krimi-Spi
 
 
 # ------------------------------------------------------------------ Leiste
-def info_bar(front, y0, labels=("2 SPIELER", "ca. 3 STUNDEN", "JAHRE", "BUCH + HANDY"), age="12+"):
+def info_bar(front, y0, labels=("2 SPIELER", "ca. 3 STUNDEN", "AB 12 JAHREN", "BUCH + HANDY"), age=None):
     W = front.width; H = front.height - y0; col = NAVY; WH = (255, 255, 255)
     L = Image.new("RGB", (W * SS, H * SS), col); d = ImageDraw.Draw(L)
     s = 92 * SS
@@ -282,12 +282,13 @@ def info_bar(front, y0, labels=("2 SPIELER", "ca. 3 STUNDEN", "JAHRE", "BUCH + H
         d.rounded_rectangle((x + s * 0.29, y + s * 0.1, x + s * 0.71, y + s * 0.82), s * 0.04, fill=col)
         d.ellipse((x + s * 0.45, y + s * 0.86, x + s * 0.55, y + s * 0.95), fill=col)
 
-    icons = [people, clock, agebox, phone]
+    icons = [people, clock, agebox if age else None, phone]
     gap = 26 * SS; sep = 70 * SS
-    widths = [s + gap + f.getlength(t) for t in labels]
+    widths = [(s + gap if ic else 0) + f.getlength(t) for ic, t in zip(icons, labels)]
     x = (W * SS - sum(widths) - sep * 3) / 2; cy = (24 + (H - 24) / 2) * SS
     for k, (ic, t) in enumerate(zip(icons, labels)):
-        ic(x, cy - s / 2); x += s + gap
+        if ic:
+            ic(x, cy - s / 2); x += s + gap
         d.text((x, cy), t, font=f, fill=WH, anchor="lm"); x += f.getlength(t)
         if k < 3:
             d.line((x + sep / 2, cy - s * 0.45, x + sep / 2, cy + s * 0.45), fill=WH, width=3 * SS); x += sep
