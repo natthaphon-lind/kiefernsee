@@ -29,15 +29,15 @@ LAGEBERICHT = (
 Q = [("Frage 1", "Wer war zwischen 23:50 und 0:10 Uhr am Steg?",
       ["Marco Lenz", "Angelika Wohlfahrt", "Mark Böttcher", "Rita Schäfer"]),
      ("Frage 2", "Wo steckt die rote Mappe vermutlich?",
-      ["im Altkleidercontainer an der Schranke", "im Büro von Mark Böttcher", "in Novas Van unter der Sitzbank", "im Gartenzwerg Hubert auf Herberts Grab"]),
+      ["im Altkleidercontainer an der Schranke", "im Gartenzwerg Hubert in Angelikas Beet", "in Novas Van unter der Sitzbank", "im Gartenzwerg Hubert auf Herberts Grab"]),
      ("Frage 3", "Wo war Mark Böttcher um Mitternacht wirklich?",
-      ["im Büro der Rezeption", "am Steg bei Brandner", "noch in der Seeklause", "bei Marco Lenz in Novas Van"])]
+      ["im Büro der Rezeption, durchgehend bis nach halb eins", "nur kurz im Büro (23:58), davor und danach am Steg", "noch in der Seeklause", "bei Marco Lenz in Novas Van"])]
 RIGHT = (2, 4, 1)
 WRONG = ["Frage 1 passt noch nicht. Tragt jede Person in den Zeitstrahl ein. Wer hat zwischen 23:50 und 0:10 Uhr einen Beleg, "
          "dass er woanders war – und wer nicht?",
          "Frage 1 stimmt. Frage 2 passt noch nicht. Was trägt die Person auf der Van-Kamera unter dem Arm, wohin läuft sie – "
-         "und was ist seitdem mit Hubert passiert?",
-         "Frage 1 und 2 stimmen. Frage 3 passt noch nicht. Was sah Sven Ruppert um 23:58 Uhr – und was sagt die Kiosk-Kasse?"]
+         "und wo steht Hubert heute? Das zeigt nur ihr Handy (B-15).",
+         "Frage 1 und 2 stimmen. Frage 3 passt noch nicht. Sven sah ihn um 23:58 Uhr. Aber war er vorher und nachher auch dort? Das verrät nur die Kiosk-Kasse."]
 RIGHT_MSG = ("Richtig! Angelika Wohlfahrt war am Steg. Alle anderen sind für 23:50 bis 0:10 Uhr entlastet – durch Kamera, Kontrollgerät, Kasse, Zeugen oder ihre Schuhe. "
              "Die Mappe hat sie in Hubert versteckt, und Hubert steht jetzt auf dem Grab ihres Mannes. "
              "Und Böttcher? Er saß im Büro und hat sich selbst Korn verkauft. Gelogen hat er aus Scham. "
@@ -54,7 +54,7 @@ HINTS = [
     ("Frage 3 · Böttcher",
      "Böttcher sagt nichts mehr. Aber andere haben ihn gesehen – oder eine Maschine hat ihn gebucht.",
      "Sven Ruppert war um 23:58 Uhr an der Rezeption (R-13). Die Kiosk-Kasse öffnet ihr mit der Artikelnummer vom Bon (R-15) und der Preisliste (B-16).",
-     "Antwort 1: im Büro der Rezeption. Sven hat ihn um 23:58 Uhr gesehen, die Kasse bucht um 23:47, 0:04 und 0:31 Uhr Korn auf „Chef“."),
+     "Antwort 1: im Büro der Rezeption, durchgehend. Sven hat ihn um 23:58 Uhr gesehen, und die Kasse bucht um 23:47, 0:04 und 0:31 Uhr Korn auf „Chef“. Für den Steg blieb keine Zeit."),
 ]
 
 # ---------------- AKTE ROT ----------------

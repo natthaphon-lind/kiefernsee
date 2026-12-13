@@ -184,10 +184,10 @@ LOESUNG = [
         ("Wo?", [("R-1", "graue Lärchensplitter in der Kopfwunde"), ("B-5", "Holzbank am Strand abgebaut, Boot aus Kunststoff"),
                  ("B-2", "Marco streicht am Donnerstag den Steg grau")],
          "am Bootssteg", "Das Tretboot im Schilf lässt an einen Sturz aus dem Boot denken."),
-        ("Wann?", [("R-3", "23:30 beide Boote angekettet, 0:30 „Chantal“ weg"), ("B-3", "23:41 Sprachnachricht: „gleich zum Steg“")],
-         "zwischen 23:30 und 0:30 Uhr", "Das Platschen um 1:30 Uhr (R-4) war Novas Hund Pepper (B-4)."),
+        ("Wann?", [("B-3", "23:41 Sprachnachricht: er lebt noch"), ("R-3", "0:30 „Chantal“ weg")],
+         "zwischen 23:41 und 0:30 Uhr", "Das Platschen um 1:30 Uhr (R-4) war Novas Hund Pepper (B-4)."),
         ("Was fehlt?", [("B-1", "Brandner hat die rote Mappe bei der Versammlung"), ("R-2", "auf der Fundliste fehlt sie")],
-         "die rote Ledermappe", "Handy und Geld sind da, der Zimmerschlüssel steckt innen (R-2). Ein Raub war es nicht."),
+         "die rote Ledermappe", "Auf der Fundliste fehlen zwei Antworten: Kamera und Mappe. Nur Blau weiß, was er wirklich dabeihatte."),
     ]),
     ("AKT 2", "Wer lügt?", [
         ("Der Schlüssel", [("R-8", "Fach 3 um 23:09 Uhr mit Code 1996 geöffnet"), ("B-10", "1996 hat Mark Böttcher übernommen"),
