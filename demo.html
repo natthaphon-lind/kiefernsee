@@ -147,16 +147,20 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
   }
   async function uebung(){
     CH="Übungsfall";
-    cap("beide","Seite 6 und 7: Bevor es ernst wird, ein Übungsfall von etwa 10 Minuten. Gartenzwerg Gustav ist aus Parzelle 12 verschwunden."); book(6); await sleep(5000);
-    cap("rot","Seite 8, Akte Rot: Spurensicherung. Kleine Gummistiefel, Größe 32, mit Entenkopf im Profil – daneben die Radspur eines Bollerwagens. Entstanden nach dem Regen."); book(8); await sleep(5500);
-    cap("blau","Seite 9, Akte Blau: Befragungen. Opa Paul erzählt von Enkelin Mia und ihrer Projektwoche. Ernst Haller war beim Skat, Doris Pahl bei ihrer Schwester in Hamburg."); await sleep(5500);
-    cap("blau","Den Fund aus dem Internet gibt es nur in der Web-App: Mike öffnet den Klassenblog der 5b. Gustav ist mit dem Bollerwagen am Bahnhof – Projektwoche!");
-    await view(B,"ueb"); await sleep(1500); await scrollIn(B,"#v-ueb figure"); await sleep(4500);
-    cap("beide","Seite 10: Erst einigen, dann prüfen. Erster Versuch: Mia Krüger – wegen der Vereinssatzung?"); book(10);
-    await view(R,"uebcode"); await pick(R,"#ue1","3"); await pick(R,"#ue2","2"); await submit(R,"#ueForm"); await sleep(900); await scrollIn(R,"#ueMsg"); msgOk(R,"#ueMsg","bad"); await sleep(4500);
-    cap("beide","Frage 2 passt noch nicht. Im Übungsfall kostet das nichts. Zweiter Versuch: für ein Schulprojekt.");
-    await pick(R,"#ue2","3"); await submit(R,"#ueForm"); await sleep(900); await scrollIn(R,"#ueMsg"); msgOk(R,"#ueMsg","ok"); await sleep(5500);
-    cap("beide","Seite 11: Bestanden! Vier Dinge, die die beiden für den echten Fall mitnehmen. Jetzt beginnt Akt 1."); await sleep(4500);
+    cap("beide","Seite 6 und 7: Bevor es ernst wird, ein Übungsfall von etwa 10 Minuten. Gartenzwerg Gustav ist aus Parzelle 12 verschwunden. Verdächtig: Nachbar Haller, Doris Pahl, Enkelin Mia und Hallers Enkel Ben."); book(6); await sleep(5500);
+    cap("rot","Seite 8, Akte Rot: Spurensicherung. Kleine Gummistiefel, Größe 32, daneben die Radspur eines Bollerwagens. Das Foto der Sohle gibt es nur in der Web-App."); book(8); await sleep(5000);
+    cap("rot","Handy-Gimmick Rot: Claudia scannt den QR-Code und öffnet „Foto Spur A“. Vergrößert sieht man es: ein Entenkopf im Profil.");
+    await view(R,"uebspur"); await sleep(1500); await scrollIn(R,"#v-uebspur figure"); await sleep(5000);
+    cap("blau","Seite 9, Akte Blau: Befragungen. Opa Paul erzählt von Mia und ihrer Projektwoche, Ben hat nur Turnschuhe dabei. Der Klassenblog der 5b ist gesperrt – das Passwort hat Rot."); await sleep(6000);
+    cap("rot","Claudia hat es in ihrer Akte: In der Laube hängt ein Zettel „Klassenblog · Passwort: SEEHUND“. Sie sagt es Mike."); await sleep(4500);
+    cap("blau","Handy-Gimmick Blau: Mike tippt das Passwort ein und öffnet den Blog. Gustav sitzt am Bahnhof – daneben gelbe Entenstiefel. Projektwoche!");
+    await view(B,"ueb"); await sleep(1000); await type(B,"#uePw","SEEHUND"); await submit(B,"#ueLock"); await sleep(1200);
+    expect("Übungsfall: Blog nicht entsperrt",!el(B,"#ueBlog",true).hidden); await scrollIn(B,"#v-ueb figure"); await sleep(5000);
+    cap("beide","Seite 10: Erst einigen, dann prüfen. Erster Versuch: Ben Haller – er ist doch ein Kind?"); book(10);
+    await view(R,"uebcode"); await pick(R,"#ue1","4"); await pick(R,"#ue2","3"); await submit(R,"#ueForm"); await sleep(900); await scrollIn(R,"#ueMsg"); msgOk(R,"#ueMsg","bad"); await sleep(5000);
+    cap("beide","Frage 1 passt noch nicht: Ben hat keine Gummistiefel. Entenkopf (Rot) plus Entenstiefel im Blog (Blau) – das ist Mia. Im Übungsfall kostet der Fehlversuch nichts.");
+    await pick(R,"#ue1","3"); await submit(R,"#ueForm"); await sleep(900); await scrollIn(R,"#ueMsg"); msgOk(R,"#ueMsg","ok"); await sleep(5500);
+    cap("beide","Seite 11: Bestanden! Keiner hatte alles – nur zusammen ging es. Vier Dinge für den echten Fall. Jetzt beginnt Akt 1."); await sleep(4500);
   }
   async function akt1(){
     CH="Akt 1";
@@ -172,12 +176,13 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
     cap("blau","Seite 23, Akte B-4: Novas Story um 1:28 Uhr – ihr Hund Pepper springt vom Steg ins Wasser. Das Platschen war eine falsche Fährte!"); await view(B,"b4"); await sleep(1500); await scrollIn(B,"#v-b4 .frame:nth-of-type(2)"); await sleep(5000);
     cap("rot","Seite 24, Akte R-5: Wetterdaten und der Notruf von Rita um 6:44 Uhr. Der Südwestwind trieb das Boot ins Schilf."); book(24); await view(R,"r5"); await sleep(1500); await audio(R,"r5"); await sleep(1000);
     cap("beide","Seite 27: Die beiden einigen sich und prüfen in der Web-App. Erster Versuch – bei Frage 3 tippen sie auf die Brieftasche."); book(26); await view(R,"code");
-    await pick(R,"#q1","2"); await pick(R,"#q2","2"); await pick(R,"#q3","2"); await submit(R,"#codeForm"); await sleep(1000); await scrollIn(R,"#codeMsg"); msgOk(R,"#codeMsg","bad"); await sleep(5000);
+    await pick(R,"#q1","3"); await pick(R,"#q2","2"); await pick(R,"#q3","2"); await submit(R,"#codeForm"); await sleep(1000); await scrollIn(R,"#codeMsg"); msgOk(R,"#codeMsg","bad"); await sleep(5000);
     cap("blau","Falsch, 2 Punkte weg. Blau holt sich auf Seite 28 einen kleinen Tipp zu Frage 3 – das kostet 1 Punkt. Nur einer öffnet ihn und liest vor."); book(28); await view(B,"hints"); await sleep(800);
     var hb=doc(B).querySelectorAll("#hintBox button"); if(hb[6]){ into(B,hb[6]); await sleep(600); flash(hb[6]); await sleep(400); hb[6].click() } else fail("Hinweis-Knopf Akt 1 fehlt"); await sleep(5000);
-    cap("beide","„Vergleicht, was Brandner dabeihatte, mit der Fundliste.“ Klar: die rote Mappe! Zweiter Versuch …"); await pick(R,"#q3","3"); await submit(R,"#codeForm"); await sleep(1000); await scrollIn(R,"#codeMsg"); msgOk(R,"#codeMsg","ok"); await sleep(4500);
-    cap("beide","Richtig! Seite 29 warnt mit STOPP – jetzt dürfen sie umblättern. Seite 30: die Auflösung von Akt 1."); book(30); await sleep(5500);
+    cap("beide","„Vergleicht, was Brandner dabeihatte, mit der Fundliste.“ Klar: die rote Mappe! Zweiter Versuch …"); await pick(R,"#q3","4"); await submit(R,"#codeForm"); await sleep(1000); await scrollIn(R,"#codeMsg"); msgOk(R,"#codeMsg","ok"); await sleep(4500);
+    cap("beide","Richtig! Bevor sie umblättern, versiegelt jeder geheim seinen Hauptverdacht."); await sleep(3500);
     await sealBoth(1,"2","3","Claudia","Mike");
+    cap("beide","Erst jetzt geht es auf Seite 30 weiter: die Auflösung von Akt 1."); book(30); await sleep(5500);
     expect("Akt 1: Punkte "+pts(R,1)+" statt 7",pts(R,1)===7);
     cap("rot","Akt 1 geschafft: 10 − 2 (Fehlversuch) − 1 (Tipp von Mike) = 7 von 10 Punkten. Die Verdachte bleiben bis zur großen Auflösung versiegelt. Auf beiden Handys sind jetzt die Akten von Akt 2 offen."); await sleep(6000);
   }
@@ -208,9 +213,9 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
     cap("rot","Nebenbei lösen sie das freiwillige Bonus-Rätsel: die Nummer vom Bootsschloss, 47319. Claudia bekommt den Strafpunkt von der Karte zurück.");
     await view(R,"umschlag"); await type(R,"#bnIn","47319"); await submit(R,"#bnForm"); await sleep(1200); msgOk(R,"#bnMsg","ok"); await scrollIn(R,"#bnMsg"); await sleep(5000);
     cap("beide","Seite 49: Akt 2 lösen. Bootsschlüssel aus dem Kasten, alte Ölfässer, Lenz und Böttcher haben gelogen. Diesmal sitzt es im ersten Versuch."); book(48);
-    await view(R,"code2"); await pick(R,"#q21","2"); await pick(R,"#q22","2"); await pick(R,"#q23","2"); await submit(R,"#codeForm2"); await sleep(1000); await scrollIn(R,"#codeMsg2"); msgOk(R,"#codeMsg2","ok"); await sleep(5000);
-    cap("beide","Seite 52: die Auflösung von Akt 2."); book(52); await sleep(5000);
+    await view(R,"code2"); await pick(R,"#q21","4"); await pick(R,"#q22","1"); await pick(R,"#q23","3"); await submit(R,"#codeForm2"); await sleep(1000); await scrollIn(R,"#codeMsg2"); msgOk(R,"#codeMsg2","ok"); await sleep(5000);
     await sealBoth(2,"0","1","Claudia","Mike");
+    cap("beide","Beide Verdachte sind versiegelt. Seite 52: die Auflösung von Akt 2."); book(52); await sleep(5000);
     expect("Akt 2: Punkte "+pts(R,2)+" statt 10",pts(R,2)===10);
     cap("rot","Akt 2: 10 von 10 Punkten – der Bonus hat den Fehltipp ausgeglichen. Weiter mit Akt 3."); await sleep(5000);
   }
@@ -235,9 +240,9 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
     cap("blau","Ein gelöschter Entwurf von 0:02 Uhr: „Herbert, er hat gelacht. Ich wollte doch nur …“ Und ein Foto: Gartenzwerg Hubert auf Herberts Grab."); await sleep(6000);
     cap("rot","Seite 64, R-17: die Rechtsmedizin. Ein Stoß mit beiden Händen, von einer Person um 1,60 m. Angelika ist 1,58 m groß."); book(64); await view(R,"r17"); await sleep(5500);
     cap("beide","Seite 70 und 71: Zeitstrahl und Prüfung. Angelika war am Steg, die Mappe steckt in Hubert, Böttcher saß allein im Büro."); book(70);
-    await view(R,"code3"); await pick(R,"#q31","3"); await pick(R,"#q32","3"); await pick(R,"#q33","2"); await submit(R,"#codeForm3"); await sleep(1000); await scrollIn(R,"#codeMsg3"); msgOk(R,"#codeMsg3","ok"); await sleep(5000);
-    cap("beide","Seite 74: die Auflösung von Akt 3."); book(74); await sleep(4500);
+    await view(R,"code3"); await pick(R,"#q31","2"); await pick(R,"#q32","4"); await pick(R,"#q33","1"); await submit(R,"#codeForm3"); await sleep(1000); await scrollIn(R,"#codeMsg3"); msgOk(R,"#codeMsg3","ok"); await sleep(5000);
     await sealBoth(3,"1","1","Claudia","Mike");
+    cap("beide","Beide Verdachte sind versiegelt. Seite 74: die Auflösung von Akt 3."); book(74); await sleep(4500);
     expect("Akt 3: Punkte "+pts(R,3)+" statt 9",pts(R,3)===9);
     cap("rot","Akt 3: 9 von 10 Punkten. Beide Siegel sind zu – jetzt öffnet sich auf beiden Handys das Finale."); await sleep(5000);
   }
@@ -265,7 +270,7 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
       msgOk(R,"#vhResp","ok",rounds[i][0]); await scrollIn(R,"#vhResp"); await sleep(3500); if(i<rounds.length-1){ if(snd()) await new Promise(function(r){setTimeout(r,2900)}); await waitAudio(R,20000) } }
     expect("Geständnis nicht offen",await waitFor(function(){ return !el(R,"#vhEnd",true).hidden },5000)); await sleep(1000);
     cap("rot","Angelika gesteht. Hört ihr zu – sie wollte Brandner die Fässer zeigen, damit er vom Kauf zurücktritt."); await scrollIn(R,"#vhEnd"); await audio(R,"verhoer"); await sleep(1000);
-    cap("beide","Seite 86 warnt noch einmal mit STOPP. Dann Seite 87 und 88: was in der Nacht wirklich geschah – und die zwei Wendungen."); book(86); await sleep(5000);
+    cap("beide","Das STOPP-Feld unten auf Seite 85 hat gewartet. Jetzt Seite 86: was in der Nacht wirklich geschah. Auf Seite 88 folgen die zwei Wendungen."); book(86); await sleep(5000);
     cap("rot","Seite 89, Urteil und Beförderung: Claudia öffnet „Wertung“. Alle Siegel gehen auf, die Web-App zählt die Sterne."); book(88);
     await view(R,"wertung"); await sleep(1500); var wt=el(R,"#wtOut"); expect("Wertung leer",wt&&!wt.hidden&&wt.textContent.indexOf("Sterne")>=0); await scrollIn(R,"#wtOut"); await sleep(6000);
     var txt=wt?wt.textContent:"", m=txt.match(/Mike:\s*(★*)/), bs=m?m[1].length:0, mr=txt.match(/Claudia:\s*(★*)/), rs=mr?mr[1].length:0;
@@ -276,12 +281,11 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
     msgOk(B,"#wtMsg","ok"); await scrollIn(B,"#wtMsg"); await sleep(4500);
     cap("beide","Beide sind befördert – der Dienstgrad steht auf dem Ausweis und zählt über alle Fälle der Reihe weiter. Fall gelöst!"); book(90);
     await view(R,"ausweis"); await view(B,"ausweis"); await sleep(6000);
-    cap("beide","Zum Schluss der Epilog in der Web-App: Wendlands Brief, ein Dankeschön an euch Ermittler – und ein erster Blick auf den nächsten Fall.");
-    await view(R,"epilog"); await view(B,"epilog"); await sleep(5000); await scrollIn(R,"#v-epilog .card"); await scrollIn(B,"#v-epilog .card"); await sleep(7000);
+    cap("beide","Zum Schluss im Buch: Seite 99, der Epilog an euch Ermittler, und Seite 100 mit eurer Dienstnummer und dem Rezensions-Code."); book(99); await sleep(8000);
   }
   var CHAPTERS=[uebung,akt1,akt2,akt3,finale];
 
-  function clearSlots(){ ["demorot","demoblau"].forEach(function(s){ try{ for(var i=localStorage.length-1;i>=0;i--){ var k=localStorage.key(i); if(k&&k.slice(-s.length-1)==="-"+s) localStorage.removeItem(k) } }catch(e){} }) }
+  function clearSlots(){ ["demorot","demoblau"].forEach(function(s){ try{ for(var i=localStorage.length-1;i>=0;i--){ var k=localStorage.key(i); if(k&&k.slice(-s.length-1)==="-"+s) localStorage.removeItem(k) } }catch(e){} }); try{ localStorage.removeItem("kiefernsee-ueblog") }catch(e){} }
   function reload(){ return Promise.all([R,B].map(function(f){return new Promise(function(res){f.onload=function(){f.onload=null;hook(f);res()};f.src=f.src.split("#")[0]})})) }
   R.addEventListener("load",function(){hook(R)}); B.addEventListener("load",function(){hook(B)});
 

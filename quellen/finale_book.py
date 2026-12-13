@@ -51,14 +51,14 @@ def opener():
 
 
 def ablauf():
-    y = B.doc_head("FINALE  ·  FÜR BEIDE", "So läuft das Finale", "Drei Schritte bis zum Urteil")
+    y = B.doc_head("FINALE  ·  FÜR BEIDE", "So läuft das Finale", "Vier Schritte bis zum Urteil")
     steps = [
         ("1", "Die letzten Akten", "Lest R-18 und R-19 (Rot) sowie B-18 und B-19 (Blau) und erzählt euch, was drinsteht. "
          "Danach gibt es keine neuen Spuren mehr."),
         ("2", "Die Anklage", "Füllt gemeinsam die Anklageschrift auf Seite 82 aus: Wer, wie, warum – und die Bonusfrage. "
          "Dann versiegelt Akte Rot die Anklage in der Web-App. Ab jetzt lässt sie sich nicht mehr ändern."),
         ("3", "Das Verhör", "Angelika Wohlfahrt lügt fünfmal. Jedes Mal legt ihr das passende Beweisstück vor: Akte Rot scannt in "
-         "der Web-App das Aktenetikett unten rechts auf der Akte. Hält das Beweisstück in Akte Blau, dreht Akte Blau das Buch "
+         "der Web-App das Aktenetikett unten rechts auf der Akte. Steckt das Beweisstück in Akte Blau, dreht Akte Blau das Buch "
          "einfach zu Akte Rot. Falsches Beweisstück: Sie blockt, und es kostet 1 Punkt."),
         ("4", "Urteil und Beförderung", "Nach dem Geständnis lest ihr die Auflösung. Die Web-App öffnet eure Siegel aus allen Akten, "
          "zählt die Sterne und befördert euch. Akte Blau holt sich die Sterne per QR-Code vom Handy der Spielleitung."),
@@ -72,7 +72,7 @@ def ablauf():
         B.text(B.ML + 64, y - 44, B.W - B.ML - B.MR - 90, d, "Serif", 10.3, 14.4, gap=0)
         y -= h + 12
     c.setFillColorRGB(0.99, 0.95, 0.85); c.roundRect(B.ML, y - 84, B.W - B.ML - B.MR, 84, 6, fill=1, stroke=0); c.setFillGray(0)
-    c.setFont("SansB", 11.5); c.drawString(B.ML + 14, y - 22, "Kein Netz für die Kamera?")
+    c.setFont("SansB", 11.5); c.drawString(B.ML + 14, y - 22, "Die Kamera klappt nicht?")
     B.text(B.ML + 14, y - 40, B.W - B.ML - B.MR - 28,
            "Ihr könnt das Aktenzeichen auch eintippen, zum Beispiel „R-14“. Die Liste aller Akten steht auf der nächsten Seite, alle Etiketten zum Scannen auf Seite 84 und 85.",
            "Serif", 10.3, 14.4)
@@ -180,7 +180,7 @@ def anklage():
 
 
 def verhoer():
-    y = B.doc_head("FINALE  ·  FÜR BEIDE", "Das Verhör", "Vernehmungsraum 2 · Dienstag, 10:00 Uhr")
+    y = B.doc_head("FINALE  ·  FÜR BEIDE", "Das Verhör", "Vernehmungsraum 2 · Dienstag, 14:00 Uhr")
     y = B.text(B.ML, y, B.W - B.ML - B.MR, F.VERHOER_INTRO, "SerifI", 10.8, 15.4) - 10
     bw = B.W - B.ML - B.MR
     bh = 260
@@ -193,7 +193,7 @@ def verhoer():
                            "Akte Rot tippt auf „Aktenetikett scannen“ und hält die Kamera auf das Etikett unten rechts auf der Akte "
                            "oder in der Asservatenkammer (Seite 84 | 85). Oder tippt das Aktenzeichen ein.",
                            "Richtig: Angelika gibt nach, die nächste Runde beginnt. Falsch: Sie blockt, −1 Punkt. Pro Runde gibt es einen Tipp für 1 Punkt.",
-                           "Nach fünf Runden kommt das Geständnis. Erst dann umblättern."], 1):
+                           "Nach fünf Runden kommt das Geständnis. Die Asservatenkammer (Seite 84 | 85) dürft ihr jederzeit nutzen, die Auflösung ab Seite 86 lest ihr erst danach."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(B.ML + 18, yy, f"{i}.")
         yy = B.text(B.ML + 36, yy, bw - 36 - 160, t, "Serif", 10.4, 14.2, gray=1, gap=5)
     c.setFillGray(0)
@@ -224,6 +224,19 @@ def aufloesung1():
         B.fc(B.ROT); c.setFont("MonoB", 10); c.drawRightString(B.ML + 44, y, t); c.setFillGray(0)
         c.setStrokeGray(0.6); c.setLineWidth(1); c.circle(B.ML + 56, y + 3, 3, fill=0, stroke=1)
         y = B.text(B.ML + 68, y, B.W - B.ML - B.MR - 70, d, "Serif", 10.2, 13.6, gap=0) - 9
+    B.new_page()
+
+
+def morgenfoto():
+    """Ganzseitiges Stimmungsfoto: der Steg am Morgen danach (ChatGPT-Foto)."""
+    bw = B.W - B.ML - B.MR
+    y = B.H - B.MT - 30
+    ph = y - 140; pw = ph * 3 / 4
+    if pw > bw: pw = bw; ph = pw * 4 / 3
+    B.photo("steg_morgen.jpg", B.ML + (bw - pw) / 2, y - ph, pw, ph)
+    c.setFont("SerifI", 11); c.setFillGray(0.3)
+    c.drawCentredString(B.W / 2, y - ph - 26, "Samstag, 26. September, kurz nach Sonnenaufgang. Der Steg am Kiefernsee.")
+    c.setFillGray(0)
     B.new_page()
 
 
@@ -286,8 +299,8 @@ def build(mod):
     anklage(); verhoer()         # 82 | 83
     import extra_book as EB
     EB.asservatenkammer()        # 84 | 85
-    stopp()                      # 86
-    aufloesung1(); aufloesung2() # 87 | 88
+    aufloesung1(); morgenfoto()  # 86 | 87  (STOPP steht unten auf S. 85)
+    aufloesung2()                # 88
     wertung(); epilog()          # 89 | 90
     EB.zeitung(); EB.dienstbuch()  # 91 | 92
     EB.loesungswege()            # 93 … 96
