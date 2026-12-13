@@ -151,10 +151,10 @@ WENDLAND_ANRUF = ("Guten Morgen, Sie beide. Wendland hier. Sie sind gleich am Ki
                   "Rot, Sie halten sich an das, was meine Spurensicherung gefunden hat. Blau, Sie hören sich auf dem Platz um. "
                   "Und bevor Sie mir irgendwas melden, gleichen Sie ab, was Sie beide haben. "
                   "Ich will keine Theorie hören, sondern eine Nacht, die lückenlos aufgeht. "
-                  "Und denken Sie dran: Bauch verdächtigt. Kopf beweist. Bis später. Wendland.")
+                  "Und denken Sie dran: Bauch verdächtigt. Kopf beweist. Bis später.")
 S["anruf"] = card("anruf", "Samstag, 26.09., morgens · auf dem Weg zum Kiefernsee", "Anruf von Hauptkommissarin Wendland",
                   '<p>Euer Handy klingelt. Hört gemeinsam zu, danach geht es im Buch mit eurem ersten Auftrag weiter.</p>'
-                  '<div class="voice"><span class="mono small">Eingehender Anruf · EKHK\'in J. Wendland · 0:40</span>'
+                  '<div class="voice"><span class="mono small">Eingehender Anruf · EKHK\'in J. Wendland · 0:48</span>'
                   '<audio controls preload="metadata" src="audio/wendland-akt1.mp3">Euer Browser kann die Aufnahme nicht abspielen.</audio></div>'
                   f'<details class="voice"><summary>Abschrift anzeigen</summary><p>{E(WENDLAND_ANRUF)}</p></details>', "alle")
 
