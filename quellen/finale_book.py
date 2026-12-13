@@ -183,7 +183,7 @@ def verhoer():
     y = B.doc_head("FINALE  ·  FÜR BEIDE", "Das Verhör", "Vernehmungsraum 2 · Dienstag, 14:00 Uhr")
     y = B.text(B.ML, y, B.W - B.ML - B.MR, F.VERHOER_INTRO, "SerifI", 10.8, 15.4) - 10
     bw = B.W - B.ML - B.MR
-    bh = 260
+    bh = 282
     B.fc(B.NIGHT); c.rect(B.ML, y - bh, bw, bh, fill=1, stroke=0)
     c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 9); c.drawString(B.ML + 18, y - 24, "SO GEHT'S")
     c.setFillGray(1); c.setFont("SansB", 14); c.drawString(B.ML + 18, y - 44, "Beweis vorlegen")
@@ -235,7 +235,7 @@ def morgenfoto():
     if pw > bw: pw = bw; ph = pw * 4 / 3
     B.photo("steg_morgen.jpg", B.ML + (bw - pw) / 2, y - ph, pw, ph)
     c.setFont("SerifI", 11); c.setFillGray(0.3)
-    c.drawCentredString(B.W / 2, y - ph - 26, "Samstag, 26. September, kurz nach Sonnenaufgang. Der Steg am Kiefernsee.")
+    c.drawCentredString(B.W / 2, y - ph - 26, "Eine Woche später, kurz nach Sonnenaufgang. Der Steg am Kiefernsee.")
     c.setFillGray(0)
     B.new_page()
 

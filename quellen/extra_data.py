@@ -25,7 +25,7 @@ UE_STEPS = [
 ]
 UE_LAGE = ("Kleingartenverein „Am Mühlbach“, Seebrück. Am Mittwochmorgen, 16. September, ruft Paul Krüger (72) von Parzelle 12 "
            "bei der Polizei an: Sein Gartenzwerg Gustav ist weg. 60 Zentimeter, 9 Kilo, rote Mütze, seit 1985 im Vorgarten. "
-           "Am Dienstagabend um 20 Uhr stand er noch auf seinem Sockel. In der Nacht hat es bis 21 Uhr geregnet.")
+           "Am Dienstagabend um 20 Uhr stand er noch auf seinem Sockel. Am Abend hat es bis 21 Uhr geregnet.")
 UE_CAST = [
     ("Paul Krüger", "72", "Besitzer von Gustav, Parzelle 12."),
     ("Ernst Haller", "69", "Nachbar auf Parzelle 11. Findet Gustav „Kitsch“ und sagt das laut."),
@@ -146,7 +146,7 @@ ARMBAND = [
     ("23:20 – 1:10", "überwiegend Tiefschlaf, keine Wachphase, Puls 52–56"),
     ("22:41 – 4:52", "0 Schritte"),
     ("4:52", "aufgewacht, Wecker"),
-    ("4:58 – 5:20", "312 Schritte"),
+    ("4:58 – 5:20", "786 Schritte"),
 ]
 ARMBAND_NOTE = ("Kriminaltechnik: Der Hautsensor war die ganze Nacht aktiv. Das Armband lag also nicht auf dem Nachttisch, "
                 "sondern war am Handgelenk.")
@@ -213,7 +213,7 @@ LOESUNG = [
          "im Büro der Rezeption", "Gelogen hat er aus Scham, nicht wegen der Tat."),
     ]),
     ("FINALE", "Die Anklage", [
-        ("Das Verhör", [("B-13 / B-14", "Runde 1: Sie war doch am Steg"), ("R-14", "Runde 2: der Zettel aus ihrem Block"),
+        ("Das Verhör", [("B-13 / B-14 / R-18", "Runde 1: Sie war doch am Steg"), ("R-14", "Runde 2: der Zettel aus ihrem Block"),
                         ("R-17 / R-18", "Runde 3: Stoß mit beiden Händen, Wollfasern"), ("B-15", "Runde 4: die gelöschte Nachricht"),
                         ("R-18 / B-15 / B-13", "Runde 5: Mappe in Hubert")],
          "fünf Lügen, fünf Beweise", "Wer zu früh das stärkste Beweisstück spielt, verliert Punkte."),

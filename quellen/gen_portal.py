@@ -372,8 +372,7 @@ page = f'''<!doctype html>
 <style>[hidden]{{display:none!important}} body{{margin:0}}</style>
 <title>Ermittlerportal Kiefernsee</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>{CSS}{PG.GAME_CSS}{PC.CSS}{PA2.CSS}{PA3.CSS}{PF.CSS}{PFB.CSS}</style>
 </head>
 <body>

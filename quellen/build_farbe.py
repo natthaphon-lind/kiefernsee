@@ -667,7 +667,7 @@ RITA = [
     ("F", "Sind Sie nachsehen gegangen?"),
     ("A", "Ich hatte schon die Lockenwickler drin. Da geh ich nicht mehr raus."),
     ("F", "Und vorher, so gegen Mitternacht?"),
-    ("A", "Da hab ich geschlafen. Ich schlaf ab zehn. Außer donnerstags, da kommt mein Krimi."),
+    ("A", "Da hab ich geschlafen. Ich schlaf ab halb elf. Außer donnerstags, da kommt mein Krimi."),
     ("F", "Hatte Herr Brandner bei Ihnen Brötchen bestellt?"),
     ("A", "Zwei Laugenbrezeln für Chalet 3. Die liegen jetzt noch in meinem Korb."),
 ]

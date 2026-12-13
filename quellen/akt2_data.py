@@ -21,8 +21,8 @@ DATE_LINE = "Sonntag, 27. September"
 
 LAGEBERICHT = (
     "Liebe Kollegin, lieber Kollege,\n"
-    "gute Arbeit gestern. Wir wissen jetzt: Holger Brandner wurde zwischen 23:41 und 0:30 Uhr am Bootssteg "
-    "mit dem Kopf auf die Stegkante aufgeschlagen und ist ertrunken. Seine rote Mappe mit dem Vorvertrag ist verschwunden, "
+    "gute Arbeit gestern. Wir wissen jetzt: Holger Brandner ist zwischen 23:41 und 0:30 Uhr am Bootssteg "
+    "mit dem Kopf auf die Stegkante aufgeschlagen und ertrunken. Seine rote Mappe mit dem Vorvertrag ist verschwunden, "
     "und jemand hat das Boot losgemacht. Ein einfacher Unfall war das nicht.\n"
     "Seit gestern Nachmittag haben wir vernommen, durchsucht und getaucht. Ich habe euch alles kopiert. "
     "Drei Dinge lassen mich nicht los: Wie ist das Kettenschloss aufgegangen, ohne aufgebrochen zu werden? "
@@ -58,7 +58,7 @@ HINTS = [
     ("Frage 2 · Der Preis",
      "Akte Blau hat ein altes Gutachten aus dem Archiv der Rezeption (B-6). Was steht darin über den Uferbereich?",
      "Die Karte von 1996 (B-7) zeigt, wo das Fasslager war. Akte Rot öffnet damit den Taucherbericht (R-10).",
-     "Antwort 1: alte Ölfässer im Schilf, und sie liegen heute noch dort. Das Gutachten (B-6) sagt, dass sie 1995 versenkt wurden, der Taucherbericht (R-10), dass sie nie geborgen wurden. Eine Sanierung hätte den Preis stark gedrückt."),
+     "Antwort 1: alte Ölfässer im Schilf, und sie liegen heute noch dort. Das Gutachten (B-6) sagt, dass sie 1994/95 versenkt wurden, der Taucherbericht (R-10), dass sie nie geborgen wurden. Eine Sanierung hätte den Preis stark gedrückt."),
     ("Frage 3 · Die Lüge",
      "Prüft jede Angabe zur Nacht: Wer sagt, wo er war? Gibt es in der anderen Akte einen Beleg dafür oder dagegen? Es kann mehr als einen Lügner geben.",
      "Akte Blau hat Novas Direktnachrichten (B-9) und den Kassenbon der Seeklause (B-12). Legt sie neben die Vernehmungen R-6 und R-7.",
@@ -176,8 +176,8 @@ SIGGI = [
 ]
 
 # ---------------- AKTE BLAU ----------------
-GUTACHTEN_HEAD = ("Gefunden am Samstag im Archiv der Rezeption, Karton „Vater, 1990–1999“, mit Klebeband verschlossen, "
-                  "dick verstaubt.")
+GUTACHTEN_HEAD = ("Gefunden am Samstag im Archiv der Rezeption, Karton „Vater, 1990–1999“, dick verstaubt, "
+                  "aber mit auffällig frischem Klebeband verschlossen.")
 GUTACHTEN = [
     ("Titel", "Bodengutachten Campingplatz am Kiefernsee"),
     ("Auftraggeber", "Werner Böttcher (Eigentümer)"),
