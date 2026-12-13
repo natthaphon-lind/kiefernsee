@@ -285,6 +285,7 @@ JS = r'''<script>
     VIEWS.forEach(function(n){ $("v-"+n).hidden=(n!==v) });
     document.querySelectorAll("[data-view]").forEach(function(b){ b.setAttribute("aria-current", b.getAttribute("data-view")===v ? "true":"false") });
     if(!quiet){ $("v-"+v).scrollIntoView({behavior:"smooth",block:"start"}) }
+    try{ window.dispatchEvent(new CustomEvent("kview",{detail:v})) }catch(e){}
   }
   function setRole(r){
     var nm=($("pname").value||"").trim().slice(0,20); if(nm) set(NKEY,nm);

@@ -179,5 +179,6 @@ def js(suspects, portal):
   window.addEventListener("hashchange",stImport);
   ankRender(); vhRender(); wtRender(); setTimeout(stImport,0);
   window.addEventListener("hashchange",function(){ ankRender(); vhRender(); wtRender() });
+  window.addEventListener("kview",function(){ ankRender(); vhRender(); wtRender() });
 })();
 </script>'''

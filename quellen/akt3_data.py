@@ -38,7 +38,7 @@ WRONG = ["Frage 1 passt noch nicht. Tragt jede Person in den Zeitstrahl ein. Wer
          "Frage 1 stimmt. Frage 2 passt noch nicht. Was trägt die Person auf der Van-Kamera unter dem Arm, wohin läuft sie – "
          "und was ist seitdem mit Hubert passiert?",
          "Frage 1 und 2 stimmen. Frage 3 passt noch nicht. Was sah Sven Ruppert um 23:58 Uhr – und was sagt die Kiosk-Kasse?"]
-RIGHT_MSG = ("Richtig! Angelika Wohlfahrt war am Steg. Alle anderen haben für 23:50 bis 0:10 Uhr ein Alibi. "
+RIGHT_MSG = ("Richtig! Angelika Wohlfahrt war am Steg. Alle anderen sind für 23:50 bis 0:10 Uhr entlastet – durch Kamera, Kontrollgerät, Kasse, Zeugen oder ihre Schuhe. "
              "Die Mappe hat sie in Hubert versteckt, und Hubert steht jetzt auf dem Grab ihres Mannes. "
              "Und Böttcher? Er saß im Büro und hat sich selbst Korn verkauft. Gelogen hat er aus Scham. "
              "Lest jetzt die Auflösung von Akt 3 im Buch.")
@@ -164,7 +164,7 @@ CAM_HOWTO = ("Öffnet B-13 in der Web-App und schaut euch die Clips der Nacht an
 CAM_CLIPS = [  # Kamerazeit, Kurztext, Bildtyp
     ("22:01", "Großer Mann mit Werkzeugtasche klopft an die Hintertür des Vans. Wird hereingelassen.", "man_in"),
     ("22:29", "Person mit Taschenlampe und Uniformjacke läuft Richtung Steg.", "guard"),
-    ("22:48", "Kleine Person mit Taschenlampe läuft Richtung Steg. Klappernde Schritte.", "small_to"),
+    ("22:48", "Kleine Person mit Taschenlampe läuft Richtung Steg.", "small_to"),
     ("23:11", "Kleine Person läuft schnell vom Steg zurück Richtung Parzellen. Unter dem Arm etwas Rotes.", "small_back"),
     ("23:28", "Person mit Taschenlampe und Uniformjacke läuft Richtung Steg.", "guard"),
     ("00:28", "Frau mit Hund läuft zum Steg. Der Hund springt vom Steg ins Wasser.", "dog"),

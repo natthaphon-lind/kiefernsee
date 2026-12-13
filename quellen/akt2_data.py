@@ -122,12 +122,12 @@ KASTEN_FUND = [
 KASTEN_CODE = "1996"
 KASTEN_LOG = [
     ("Fr 25.09.", "07:12", "Code Platzleitung/Hausmeister", "Fach 1 geöffnet"),
-    ("Fr 25.09.", "18:41", "Code Platzleitung/Hausmeister", "Fach 3 geöffnet"),
-    ("Fr 25.09.", "18:49", "Code Platzleitung/Hausmeister", "Fach 3 geöffnet"),
+    ("Fr 25.09.", "18:38", "Code Platzleitung/Hausmeister", "Fach 3 geöffnet"),
+    ("Fr 25.09.", "18:52", "Code Platzleitung/Hausmeister", "Fach 3 geöffnet"),
     ("Fr 25.09.", "23:09", "Code Platzleitung/Hausmeister", "Fach 3 geöffnet"),
     ("Sa 26.09.", "08:47", "Code Platzleitung/Hausmeister", "Fach 3 geöffnet (Polizei, Kontrolle: leer)"),
 ]
-KASTEN_LOG_NOTE = ("18:41/18:49: Hausmeister Lenz holt den Schlüssel und hängt ihn nach dem Abschließen zurück (bestätigt). "
+KASTEN_LOG_NOTE = ("18:38/18:52: Hausmeister Lenz holt den Schlüssel und hängt ihn nach dem Abschließen zurück (bestätigt). "
                    "23:09: unbekannt. Es gibt nur einen Code für Platzleitung und Hausmeister.")
 
 ZETTEL_INTRO = ("Gefunden am Samstag, 26.09., im Papierkorb von Mietchalet 3, zerknüllt. Kariertes Papier, "

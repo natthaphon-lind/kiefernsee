@@ -52,7 +52,7 @@ HUBERT_FUND = [
                     "Notizbuch von Holger Brandner (B-18), ausgedruckte E-Mail (B-19)."),
     ("Asservat 32", "Schlüsselring mit zwei Bootsschlüsseln, Anhänger „Kevin“ und „Chantal“. Passt in das Kettenschloss am Steg."),
     ("Fingerspuren", "Auf dem Reißverschluss der Mappe und am Schlüsselring: Angelika Wohlfahrt. Auf der Mappe außerdem: Holger Brandner."),
-    ("Am Boden", "Graue Lasur, gleicher Farbton wie am Steg – abgestreift, als sie noch frisch war, also in der Tatnacht."),
+    ("Am Boden", "Graue Lasur, gleicher Farbton wie am Steg, verschmiert wie von Fingern. Wer die Mappe hineingesteckt hat, hatte noch frische Lasur an den Händen – also kam die Person direkt vom Steg."),
     ("Faservergleich", "Asservat 22, Angelikas rote Strickjacke (B-14): Schurwolle, dunkelrot, handgestrickt. Trotz Wäsche "
                        "gleiche Faser wie unter Brandners Fingernägeln (R-17). Ergebnis vom Dienstag, 8:15 Uhr."),
 ]
@@ -140,7 +140,7 @@ GESTAENDNIS = [
 # ---------------- Auflösung ----------------
 ZEITLEISTE = [
     ("ca. 22:30", "Angelika schiebt den Zettel unter Brandners Tür (Chalet 3)."),
-    ("22:41", "Marco schreibt Nova. Um 23:02 ist er im Van, bis 1:40 Uhr (Kamera)."),
+    ("22:41", "Marco schreibt Nova. Um 23:01 kommt er am Van an (Kamera), um 23:02 schreibt er „Bin da“. Er bleibt bis 1:40 Uhr."),
     ("23:09", "Angelika holt mit dem Code 1996 den Bootsschlüssel. 23:12 Novas Foto vor der Rezeption."),
     ("23:14", "Böttcher zahlt in der Seeklause und setzt sich ins Büro. Korn um 23:47, 0:04, 0:31 Uhr."),
     ("23:29", "Sven am Steg: Boote angekettet."),

@@ -46,10 +46,9 @@ JS = r'''<script>
     if(v===PWU){ try{ localStorage.setItem("kiefernsee-ueblog","1") }catch(e){} ueOpen() }
     else { var m=$("ueLockMsg"); m.hidden=false; m.textContent="Falsches Passwort. Akte Rot hat es – fragt nach!" } });
   $("ueForm").addEventListener("submit",function(e){ e.preventDefault(); var m=$("ueMsg"); m.hidden=false;
-    var a=[+$("ue1").value,+$("ue2").value];
-    if(!a[0]||!a[1]){ m.className="msg bad"; m.textContent="Bitte beide Fragen beantworten."; return }
-    if(a[0]!==R[0]){ m.className="msg bad"; m.textContent=W[0]; return }
-    if(a[1]!==R[1]){ m.className="msg bad"; m.textContent=W[1]; return }
+    var a=R.map(function(_,i){ return +$("ue"+(i+1)).value });
+    if(a.some(function(x){return !x})){ m.className="msg bad"; m.textContent="Bitte alle Fragen beantworten."; return }
+    for(var i=0;i<R.length;i++){ if(a[i]!==R[i]){ m.className="msg bad"; m.textContent=W[i]; return } }
     m.className="msg ok"; m.textContent=OK });
 })();
 </script>'''
