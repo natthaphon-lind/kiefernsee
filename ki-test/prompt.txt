@@ -1,0 +1,27 @@
+Du bist ein erfahrener Spieleredakteur und Lektor für Krimi-Rätselspiele (Escape-Room- und Exit-Spiele, Detektivspiele). Prüfe das angehängte Krimi-Spielbuch (eingefügte Textdatei: Teil 1 = alle 100 Buchseiten, Teil 2 = alle Ansichten und Hinweise der Web-App; dazu ein Bild des Covers) „Ermittlungsfall Campingplatz – Das Krimispiel zu zweit“ (Fall „Ausverkauf am Kiefernsee“) gründlich auf Spielbarkeit und Fehler, bevor es gedruckt wird.
+
+SO FUNKTIONIERT DAS SPIEL
+- 2 Spieler sitzen sich gegenüber, das Buch liegt aufgeschlagen dazwischen. Akte Rot (Spieler 1) liest die roten Seiten, Akte Blau (Spieler 2) die blauen Seiten. Die blauen Seiten sind absichtlich auf dem Kopf gedruckt, damit Blau sie von der anderen Tischseite lesen kann. Das ist KEIN Fehler.
+- Jeder Spieler darf nur die eigenen Akten lesen. Informationen der anderen Akte bekommt man nur, indem der Partner erzählt. Gelöst wird der Fall nur, wenn beide ihr Wissen kombinieren.
+- Jeder Spieler hat eine Web-App auf dem eigenen Handy (Inhalte in Teil 2 der Textdatei). Per QR-Code im Buch öffnet man Akten, Audio-Zeugenaussagen, Hinweise und die Prüfung der Antworten. Antworten werden in der App geprüft, Fehlversuche kosten Punkte.
+- Aufbau: Übungsfall, Akt 1, Akt 2, Akt 3, Finale (Anklage und Verhör), dazu Bonus-Rätsel „Der Umschlag“. Die Lösungswege stehen hinten im Buch (Seiten „Lösungswege“).
+
+DEINE AUFGABE
+Spiele den Fall gedanklich Schritt für Schritt durch, so wie zwei echte Spieler es tun würden, Akt für Akt, und prüfe dabei:
+
+1. Lösbarkeit: Ist jede Frage und jedes Rätsel nur mit den Informationen lösbar, die die Spieler zu diesem Zeitpunkt haben? Gibt es genau eine eindeutige Lösung, oder wären auch andere Antworten logisch? Stimmen die Lösungen mit den „Lösungswegen“ hinten im Buch überein?
+2. Rot/Blau-Trennung: Braucht jeder Akt wirklich beide Akten? Kann ein Spieler einen Akt allein lösen? Verrät eine Akte versehentlich Wissen, das nur die andere haben sollte?
+3. Logik und Zeitlinie: Stimmen Uhrzeiten, Wochentage, Daten, Orte, Namen, Alter, Beziehungen und Beweise über alle Seiten, die App und die Audio-Texte hinweg überein? Gibt es Widersprüche oder Logiklöcher? Ist die Auflösung (Täter, Motiv, Ablauf) schlüssig und fair angedeutet?
+4. Verweise: Stimmen alle Seitenverweise, Aktennummern (R-1, B-1 …), Lichtbild-Nummern, Codes und Kennwörter zwischen Buch und App?
+5. Schwierigkeit: Ist die Steigerung von Akt 1 bis Finale gut? Wo werden Spieler wahrscheinlich hängen bleiben? Reichen die Hinweise?
+6. Sprache: Rechtschreibung, Grammatik, Zeichensetzung, unklare Formulierungen, Stilbrüche.
+7. Cover: Ist das Cover klar und ohne Fehler? (Die Fotos im Buch fehlen in der Textfassung, beurteile sie nur über ihre Bildunterschriften.)
+8. Spielspaß: Was ist stark, was ist langweilig oder frustrierend, was würdest du verbessern?
+
+AUSGABE
+A) Kurzurteil in 3 Sätzen: Ist das Spiel spielbar und fair?
+B) Fehlerliste als Tabelle mit den Spalten: Nr. | Seite oder App-Ansicht | Akt | Art (Lösbarkeit, Rot/Blau, Logik, Verweis, Sprache, Bild, Sonstiges) | Was genau ist falsch (mit Zitat) | Schwere (kritisch = Spiel nicht lösbar / mittel = verwirrend oder unfair / gering = Schönheitsfehler) | Vorschlag zur Behebung
+C) Liste der Stellen, an denen Spieler voraussichtlich festhängen, mit Begründung.
+D) Die 5 wichtigsten Verbesserungsvorschläge.
+
+Wichtig: Nenne nur Fehler, die du mit einem Zitat oder einer Seitenangabe belegen kannst. Wenn du etwas nicht sicher weißt, kennzeichne es als „unsicher“. Erfinde nichts. Wenn dir eine Datei fehlt oder nicht lesbar ist, sag es zuerst.
