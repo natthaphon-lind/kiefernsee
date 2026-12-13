@@ -23,7 +23,7 @@ LAGEBERICHT = (
     "Heute früh haben wir zwei Parzellen durchsucht, die Rechtsmedizin hat geliefert, Frau Sommer hat uns ihre Van-Kamera "
     "gegeben, und die Kasse im Kiosk hat ein Gedächtnis. Diesmal reicht es nicht, einzelne Spuren zu finden. "
     "Ihr müsst die Nacht Minute für Minute zusammensetzen. Nutzt dafür den Zeitstrahl hinten in diesem Akt.\n"
-    "Wer zwischen 23:50 und 0:10 Uhr nirgendwo anders gewesen sein kann, war am Steg.\n"
+    "Prüft für jede Person: Wo war sie zwischen 23:50 und 0:10 Uhr – und welche Spuren führen von ihr zum Steg?\n"
     "Ich verlasse mich auf euch.")
 
 Q = [("Frage 1", "Wer war zwischen 23:50 und 0:10 Uhr am Steg?",
@@ -149,7 +149,7 @@ OBDUKTION = [
               "(1,86 m), geschätzt 1,55 bis 1,65 m."),
     ("Hände", "Unter den Fingernägeln rechts: dunkelrote Wollfasern. Bugleine zweimal um das rechte Handgelenk geschlungen "
               "(lose Schlinge ohne Knoten, vermutlich selbst umgewickelt)."),
-    ("Todeszeit", "Zwischen 23:45 und 0:15 Uhr."),
+    ("Todeszeit", "Zwischen 23:50 und 0:10 Uhr (Abgleich mit Wassertemperatur und Mageninhalt)."),
     ("Alkohol", "0,4 Promille."),
     ("Bewertung", "Keine Abwehrverletzungen, keine Würgemale. Spricht eher gegen einen geplanten Angriff, eher für einen "
                   "Streit mit einem Stoß. Ob die Person Hilfe hätte holen können, ist rechtlich zu prüfen."),

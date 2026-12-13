@@ -82,7 +82,7 @@ S["r8"] = card("r8", "R-8 · Flur der Rezeption · Spurensicherung, Samstag, 26.
 zettel = "<br>".join(E(z) for z in A.ZETTEL)
 S["r9"] = card("r9", "R-9 · Asservat Nr. 9, Spurensicherung, Samstag, 26.09.", "Fundstück aus Mietchalet 3",
                f"<p>{E(A.ZETTEL_INTRO)}</p>"
-               + photo("zettel.jpg", "Zerknitterter karierter Zettel mit krakeliger Blockschrift in blauem Kugelschreiber", "Lichtbild 6: Zettel aus dem Papierkorb, Asservat 9")
+               + photo("zettel.jpg", "Zerknitterter karierter Zettel mit krakeliger Blockschrift in blauem Kugelschreiber", "Lichtbild 5: Zettel aus dem Papierkorb, Asservat 9")
                + f'<details><summary>Abschrift anzeigen</summary><p class="mono">{zettel}</p></details>'
                f'<p class="small mono">{E(A.ZETTEL_KT)}</p>', "rot")
 
@@ -106,7 +106,7 @@ spuren = "".join(f'<li><b class="mono">{E(a)}</b> <span>{E(b)}</span></li>' for 
 S["r11"] = card("r11", "R-11 · Spurensicherung Samstag 7:40 Uhr · Befragung Siggi Kowalski", "Spuren auf dem Steg",
                 f"<p>{E(A.STEG_INTRO)}</p>"
                 + photo("steg_spuren.jpg", "Grau lasierter Steg mit Fußabdrücken und Pfoten, gelbe Marker A bis D",
-                        "Lichtbild 5: Abdrücke in der Lasur, Stegende")
+                        "Lichtbild 6: Abdrücke in der Lasur, Stegende")
                 + f'<ol class="assv">{spuren}</ol><h3>Befragung Siggi Kowalski</h3><p class="small mono">{E(A.SIGGI_HEAD)}</p>' + qa(A.SIGGI), "rot")
 
 # ---------------- BLAU ----------------

@@ -54,7 +54,7 @@ S["b13"] = card("b13", "B-13 · Clips der Nacht 25./26.09.", "Novas Van-Kamera",
                 '<form id="camForm" class="pinrow"><label for="camT">Uhrzeit (z. B. 23:45)</label>'
                 '<input id="camT" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="_ _ : _ _">'
                 '<button type="submit">Prüfen</button></form><div id="camMsg" class="msg" hidden></div>'
-                f'<div id="camOpen" hidden class="msg ok"><b>Kriminaltechnik:</b> {E(A.CAM_ENHANCED)}</div>', "blau")
+                f'<div id="camOpen" hidden class="msg ok">{E(A.CAM_ENHANCED)}</div>', "blau")
 
 dl = "".join(f'<li><b>{E(h)}</b><ul>' + "".join(f"<li>{E(i)}</li>" for i in items) + "</ul></li>" for h, items in A.DURCHSUCHUNG)
 S["b14"] = card("b14", "B-14 · Spurensicherung Seebrück", "Durchsuchung zweier Parzellen",

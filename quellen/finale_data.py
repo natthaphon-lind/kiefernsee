@@ -28,7 +28,7 @@ ANKLAGE = [
      ["Marco Lenz", "Mark Böttcher", "Angelika Wohlfahrt", "Rita Schäfer", "Nova Sommer"], 3),
     ("hergang", "Wie ist es passiert?",
      ["Geplanter Mord: Brandner wurde in eine Falle gelockt, um ihn zu töten.",
-      "Ein Stoß im Streit. Töten sollte er nicht – aber er wurde im Wasser liegen gelassen, danach wurde alles vertuscht.",
+      "Ein Stoß im Streit. Der Stoß sollte ihn nicht töten – aber Brandner wurde im Wasser liegen gelassen, danach wurde alles vertuscht.",
       "Ein Unfall: Er ist auf der nassen Lasur ausgerutscht. Niemand war bei ihm am Steg.",
       "Notwehr: Brandner hat zuerst angegriffen."], 2),
     ("motiv", "Warum wurde Brandner an den Steg gelockt?",
@@ -52,7 +52,7 @@ HUBERT_FUND = [
                     "Notizbuch von Holger Brandner (B-18), ausgedruckte E-Mail (B-19)."),
     ("Asservat 32", "Schlüsselring mit zwei Bootsschlüsseln, Anhänger „Kevin“ und „Chantal“. Passt in das Kettenschloss am Steg."),
     ("Fingerspuren", "Auf dem Reißverschluss der Mappe und am Schlüsselring: Angelika Wohlfahrt. Auf der Mappe außerdem: Holger Brandner."),
-    ("Am Boden", "Graue Lasur, gleicher Farbton wie am Steg."),
+    ("Am Boden", "Graue Lasur, gleicher Farbton wie am Steg – abgestreift, als sie noch frisch war, also in der Tatnacht."),
     ("Faservergleich", "Asservat 22, Angelikas rote Strickjacke (B-14): Schurwolle, dunkelrot, handgestrickt. Trotz Wäsche "
                        "gleiche Faser wie unter Brandners Fingernägeln (R-17). Ergebnis vom Dienstag, 8:15 Uhr."),
 ]
@@ -96,7 +96,7 @@ VERHOER_INTRO = ("Vernehmungsraum 2, Kriminalpolizei Seebrück. Dienstag, 14:00 
 VERHOER = [
     ("I war de ganze Nacht ned am Steg. Nur ums Vorzelt umadum, maximal bis zu de Mülltonna. I hob doch an Hubert gsuacht. Mehr ned.",
      ["B-13", "B-14"],
-     "(Sie schaut auf das Bild. Ihre Hände rutschen von der Handtasche.) Des … des konn a jeder sei, do auf dem Film.",
+     "(Sie schaut auf das Beweisstück. Ihre Hände rutschen von der Handtasche.) Des … des konn a jeder sei.",
      "Zeigt ihr, dass sie um Mitternacht unterwegs zum Steg war – oder dass der Steg an ihr klebt."),
     ("Und an Zettl? Den konn a jeder gschriem hom. De Blöck san doch bei der Versammlung auf alle Tisch gleng.",
      ["R-14"],
@@ -180,7 +180,7 @@ STERNE = [
     ("Euer Verdacht stimmt schon nach Akt 1", "3 Sterne"),
     ("… erst nach Akt 2", "2 Sterne"),
     ("… erst nach Akt 3", "1 Stern"),
-    ("Richtige Täterin in der Anklage (Fall gelöst)", "+1 Stern"),
+    ("Richtige Person angeklagt (Fall gelöst)", "+1 Stern"),
     ("Richtiger Tathergang", "+1 Stern"),
     ("Bonus: Böttchers Betrug erkannt", "+1 Stern"),
     ("Im Schnitt mindestens 7 von 10 Punkten pro Akt (mit Verhör)", "+1 Stern"),

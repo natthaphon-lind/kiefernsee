@@ -131,7 +131,7 @@ def howto():
     c.setFillColorRGB(0.99, 0.95, 0.85); c.roundRect(B.ML, y - 112, B.W - B.ML - B.MR, 112, 6, fill=1, stroke=0); c.setFillGray(0)
     c.setFont("SansB", 11.5); c.drawString(B.ML + 14, y - 22, "Was ihr aus Akt 1 schon wisst")
     B.text(B.ML + 14, y - 40, B.W - B.ML - B.MR - 28,
-           "Brandner wurde zwischen 23:30 und 0:30 Uhr am Bootssteg mit dem Kopf auf die Stegkante geschlagen und ertrank. Gestoßen oder gestürzt, ist noch offen. Die rote Mappe mit dem "
+           "Brandner wurde zwischen 23:30 und 0:30 Uhr am Bootssteg mit dem Kopf auf die Stegkante aufgeschlagen und ertrank. Gestoßen oder gestürzt, ist noch offen. Die rote Mappe mit dem "
            "Vorvertrag fehlt. Das Kettenschloss war offen, aber nicht aufgebrochen. Um 23:12 Uhr stand jemand mit einer "
            "Taschenlampe vor der Rezeption. Das Platschen um 1:30 Uhr war Novas Hund.", "Serif", 10.2, 14.2)
     B.new_page()
@@ -195,7 +195,7 @@ def r9():
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.ZETTEL_INTRO, "Serif", 10.4, 14.6) - 14
     zh = 400; zw = zh * 0.75
     x0 = B.ML + (B.W - B.ML - B.MR - 40 - zw) / 2; y0 = y - zh - 4
-    B.photo("zettel.jpg", x0, y0, zw, zh, caption="Lichtbild 6: Zettel aus dem Papierkorb, Asservat 9")
+    B.photo("zettel.jpg", x0, y0, zw, zh, caption="Lichtbild 5: Zettel aus dem Papierkorb, Asservat 9")
     y0 -= 14
     yk = y0 - 30
     c.setFont("FormB", 9.5); c.drawString(B.ML, yk, "Kriminaltechnik:")
@@ -218,7 +218,7 @@ def r11():
     y = B.doc_head("R-11  ·  AKTE ROT", "Spuren auf dem Steg", "Spurensicherung Samstag 7:40 Uhr · Befragung Siggi Kowalski")
     y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.STEG_INTRO, "Serif", 10.2, 14) - 6
     ph = 170; pw = ph * 1.5
-    B.photo("steg_spuren.jpg", B.ML + 5, y - ph, pw, ph, caption="Lichtbild 5: Abdrücke in der Lasur, Stegende")
+    B.photo("steg_spuren.jpg", B.ML + 5, y - ph, pw, ph, caption="Lichtbild 6: Abdrücke in der Lasur, Stegende")
     tx = B.ML + pw + 26; tw = B.W - B.MR - 40 - tx
     yy = y - 6
     for lab, s in A.STEG_SPUREN:

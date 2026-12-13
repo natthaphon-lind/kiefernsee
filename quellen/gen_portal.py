@@ -67,7 +67,7 @@ R2 = [
     ("6", "Laptop", "Mietchalet 3, Reisetasche", "passwortgeschützt"),
     ("7", "Reisetasche mit Kleidung", "Mietchalet 3", "ordentlich gepackt"),
     ("8", "Kette mit Vorhängeschloss", "Bootssteg", "gehört zum Tretboot „Chantal“. Schloss geöffnet, NICHT aufgebrochen (Lichtbild 2)"),
-    ("9", "Zimmerschlüssel Chalet 3", "Mietchalet 3, steckt innen in der Tür", "Tür nur zugezogen, nicht abgeschlossen"),
+    ("10", "Zimmerschlüssel Chalet 3", "Mietchalet 3, steckt innen in der Tür", "Tür nur zugezogen, nicht abgeschlossen"),
 ]
 items = "".join(f'<li><b class="mono">Nr. {E(n)}</b> <b>{E(g)}</b><span>Fundort: {E(f)}</span><span>{E(b)}</span></li>' for n, g, f, b in R2)
 S["r2"] = card("r2", "R-2 · Sichergestellte Gegenstände, Samstag, 26.09.", "Asservatenverzeichnis",
@@ -337,7 +337,7 @@ JS = r'''<script>
     var code=(a[0]-1)*16+(a[1]-1)*4+a[2];
     for(var i=0;i<3;i++){ if(a[i]!==RIGHT[i]){ if(window.__kgame) window.__kgame.wrong(); m.className="msg bad"; m.textContent="Hauptkommissarin Wendland schüttelt den Kopf. "+WRONG[i]+" (−2 Punkte)"; return } }
     if(window.__kgame) window.__kgame.right();
-    m.className="msg ok"; m.textContent="Richtig! Brandner ist zwischen 23:30 und 0:30 Uhr am Bootssteg mit dem Kopf auf die Stegkante geschlagen und ertrunken. Die rote Mappe ist verschwunden. Bevor ihr die Auflösung lest: Jeder versiegelt jetzt unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Dann geht es im Buch auf Seite 30 weiter.";
+    m.className="msg ok"; m.textContent="Richtig! Brandner ist zwischen 23:30 und 0:30 Uhr am Bootssteg mit dem Kopf auf die Stegkante aufgeschlagen und ertrunken. Die rote Mappe ist verschwunden. Bevor ihr die Auflösung lest: Jeder versiegelt jetzt unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Dann geht es im Buch auf Seite 30 weiter.";
   });
   var H=[
     ["Frage 1 · Der Ort","Schaut genau, was in der Kopfwunde gefunden wurde. Wo auf dem Platz gibt es genau dieses Material?","Das Tretboot ist aus Kunststoff. Akte Blau weiß, welches Holz in dieser Woche grau gestrichen wurde.","Antwort 3: der Bootssteg. Die grau lasierten Lärchensplitter stammen vom frisch gestrichenen Steg."],

@@ -195,7 +195,7 @@ def game_js(suspects, portal):
   // ---------- Neues Spiel ----------
   $("resetBtn").addEventListener("click",function(){ $("resetAsk").hidden=false });
   $("resetNo").addEventListener("click",function(){ $("resetAsk").hidden=true });
-  $("resetYes").addEventListener("click",function(){ try{localStorage.removeItem(GKEY);localStorage.removeItem(RKEY);localStorage.removeItem(NKEY);localStorage.removeItem("kiefernsee-raetsel"+SFX);localStorage.removeItem("kiefernsee-finale"+SFX)}catch(e){} location.hash=""; location.reload() });
+  $("resetYes").addEventListener("click",function(){ try{localStorage.removeItem(GKEY);localStorage.removeItem(RKEY);localStorage.removeItem(NKEY);localStorage.removeItem("kiefernsee-raetsel"+SFX);localStorage.removeItem("kiefernsee-finale"+SFX);localStorage.removeItem("kiefernsee-ueblog")}catch(e){} location.hash=""; location.reload() });
 
   // Link aus Blaus QR-Code mit der normalen Kamera geöffnet
   function hashImport(){ var m=(location.hash||"").match(/^#k=([A-Z0-9]{6})(?:&n=([^&#]*))?$/i); if(!m) return;

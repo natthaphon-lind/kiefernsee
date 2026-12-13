@@ -40,7 +40,7 @@ def ue_intro():
     y -= bh + 30
     c.setFont("SansB", 13); c.drawString(B.ML, y, "So geht der Übungsfall"); y -= 26
     for i, t in enumerate(X.UE_STEPS, 1):
-        y = B.num_step(i, B.ML, y, t, bw, size=10.8, lead=15) - 16
+        y = min(B.num_step(i, B.ML, y, t, bw, size=10.8, lead=15) - 16, y - 32)
     y -= 4
     c.setFillColorRGB(0.99, 0.95, 0.85); c.roundRect(B.ML, y - 64, bw, 64, 6, fill=1, stroke=0); c.setFillGray(0)
     c.setFont("SansB", 11); c.drawString(B.ML + 14, y - 22, "Ihr kennt das schon?")
@@ -95,16 +95,24 @@ def ue_rot():
     y = A2.head_line(y, X.UE_ROT_HEAD)
     y -= 6
     y = _rows(y, X.UE_ROT)
-    # Lichtbilder Spur A/B + Parzelle 11
-    y -= 14
     bw = B.W - B.ML - B.MR - 40
-    pw = (bw - 30) / 2; ph = pw / 1.5
-    B.photo("ue_sohle.jpg", B.ML + 5, y - ph, pw, ph)
-    B.photo("ue_schuhe.jpg", B.ML + bw - 5 - pw, y - ph, pw, ph)
+    # Foto Haller-Schuhe + QR-Kasten „Foto Spur A“ (nur in der Web-App)
+    y -= 10
+    pw = (bw - 24) / 2; ph = pw / 1.5
+    B.photo("ue_schuhe.jpg", B.ML + 5, y - ph, pw, ph)
     c.setFont("Sans", 7.5); c.setFillGray(0.35)
-    c.drawString(B.ML, y - ph - 18, "Lichtbild Ü-2: Spur A (Sohle, Gr. 32) und Spur B (Radspur)")
-    c.drawString(B.ML + bw - pw - 10, y - ph - 18, "Lichtbild Ü-3: Gartenschuhe vor Laube 11, Gr. 46")
+    c.drawString(B.ML, y - ph - 18, "Lichtbild Ü-3: Gartenschuhe vor Laube 11, Gr. 46")
     c.setFillGray(0)
+    bx = B.ML + pw + 24; bwid = B.ML + bw - bx; bh = ph + 10
+    B.fc(B.NIGHT); c.rect(bx, y - bh + 5, bwid, bh, fill=1, stroke=0)
+    c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 8.5); c.drawString(bx + 12, y - 14, "NUR IN DER WEB-APP")
+    c.setFillGray(1); c.setFont("SansB", 12); c.drawString(bx + 12, y - 32, "Foto Spur A")
+    q = 74
+    B.text(bx + 12, y - 48, bwid - 24 - q - 8, X.UE_ROT_QR, "Serif", 8.8, 12, gray=1)
+    c.setFillGray(0)
+    qx, qy = bx + bwid - 12 - q, y - 20 - q
+    c.setFillGray(1); c.roundRect(qx - 5, qy - 20, q + 10, q + 26, 4, fill=1, stroke=0); c.setFillGray(0)
+    B.qr(qx, qy, q, B.PORTAL + "#uebspur", "portal")
     B.new_page()
 
 
@@ -119,8 +127,8 @@ def ue_blau():
     bw = B.W - B.ML - B.MR - 40
     B.fc(B.NIGHT); c.rect(B.ML, y - 150, bw, 150, fill=1, stroke=0)
     c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 9); c.drawString(B.ML + 16, y - 22, "NUR IN DER WEB-APP")
-    c.setFillGray(1); c.setFont("SansB", 13); c.drawString(B.ML + 16, y - 42, "Ein Fund aus dem Internet")
-    B.text(B.ML + 16, y - 62, bw - 32 - 130, X.UE_BLAU_QR, "Serif", 10.4, 14.4, gray=1)
+    c.setFillGray(1); c.setFont("SansB", 13); c.drawString(B.ML + 16, y - 42, "Klassenblog der 5b · gesperrt")
+    B.text(B.ML + 16, y - 62, bw - 32 - 130, X.UE_BLAU_QR, "Serif", 9.8, 13.4, gray=1)
     c.setFillGray(0)
     qx, qy = B.ML + bw - 16 - 100, y - 16 - 100
     c.setFillGray(1); c.roundRect(qx - 6, qy - 24, 112, 130, 4, fill=1, stroke=0); c.setFillGray(0)

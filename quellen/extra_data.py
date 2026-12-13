@@ -18,7 +18,9 @@ UE_WENDLAND = ("„Bevor ich euch an den Kiefernsee schicke, will ich sehen, wie
 UE_STEPS = [
     "Lest zusammen Seite 7: den Fall und die Personen.",
     "Dann blättert ihr um. Akte Rot liest nur Seite 8, Akte Blau nur Seite 9 – die steht für Rot auf dem Kopf.",
-    "Erzählt euch, was ihr gefunden habt. Akte Blau scannt den QR-Code auf ihrer Seite: Ein Beweis liegt nur in der Web-App.",
+    "Jeder scannt den QR-Code auf seiner Seite. Rot öffnet ein Foto und vergrößert es mit zwei Fingern. "
+    "Blau öffnet einen Blog, der mit einem Passwort gesperrt ist – das Passwort steht in der Akte von Rot.",
+    "Erzählt euch, was ihr gefunden habt. Erst zusammen ergibt es ein Bild.",
     "Auf Seite 10 kreuzt ihr gemeinsam an. Dann prüft ihr in der Web-App unter „Übungsfall“.",
 ]
 UE_LAGE = ("Kleingartenverein „Am Mühlbach“, Seebrück. Am Mittwochmorgen, 16. September, ruft Paul Krüger (72) von Parzelle 12 "
@@ -28,30 +30,37 @@ UE_CAST = [
     ("Paul Krüger", "72", "Besitzer von Gustav, Parzelle 12."),
     ("Ernst Haller", "69", "Nachbar auf Parzelle 11. Findet Gustav „Kitsch“ und sagt das laut."),
     ("Doris Pahl", "58", "Vorsitzende des Vereins. Achtet streng auf die Satzung."),
-    ("Mia Krüger", "11", "Pauls Enkelin, Klasse 5b. Wohnt diese Woche bei Opa in der Laube."),
+    ("Mia Krüger", "11", "Pauls Enkelin. Wohnt diese Woche bei Opa in der Laube."),
+    ("Ben Haller", "10", "Ernsts Enkel. Ist diese Woche bei Opa zu Besuch, Parzelle 11."),
 ]
 UE_ROT_HEAD = "Mittwoch, 16.09., 9:30 Uhr, Parzelle 12. Spurensicherung durch Polizeianwärterin Kühn"
 UE_ROT = [
     ("Sockel", "Leer, frische Erde am Rand. Keine Werkzeugspuren. Gustav wurde nicht abgebrochen, sondern hochgehoben."),
-    ("Spur A", "Kleine Gummistiefel-Abdrücke im nassen Beet, Größe 32. Im Profil ein Entenkopf. Sie führen vom Sockel zum "
-               "Gartentor und weiter Richtung Bahnhofsweg."),
+    ("Spur A", "Abdrücke von Kinder-Gummistiefeln im nassen Beet, Größe 32. Im Profil ist ein Motiv zu sehen. Sie führen "
+               "vom Sockel zum Gartentor und weiter Richtung Bahnhofsweg. Das Foto der Sohle (Lichtbild Ü-2) liegt in der Web-App."),
     ("Spur B", "Zwei schmale Radspuren, 40 cm auseinander, neben den Abdrücken. Typisch für einen Bollerwagen."),
     ("Zeitpunkt", "Die Abdrücke sind scharf und nicht verwaschen. Sie sind nach dem Regen entstanden, also nach 21 Uhr."),
     ("Parzelle 11", "Vor der Laube von Ernst Haller stehen seine Gartenschuhe, Größe 46. Trocken, Spinnweben am Schaft."),
     ("Briefkasten", "Brief von Doris Pahl an Paul Krüger, Montag: „Zwerge über 50 cm sind laut Satzung verboten. "
                     "Gustav muss bis Samstag weg!“"),
+    ("Laube 12", "An der Pinnwand ein Zettel in Kinderschrift: „Klassenblog · Passwort: SEEHUND“."),
 ]
+UE_ROT_QR = ("Scannt den Code oder öffnet in der Web-App „Übungsfall“ und tippt auf „Foto Spur A“. Tippt auf das Foto und "
+             "vergrößert es mit zwei Fingern. Was ist im Profil?")
 UE_BLAU_HEAD = "Mittwoch, 16.09., 10:00–11:30 Uhr. Befragungen durch Polizeianwärter Brandt"
 UE_BLAU = [
     ("Paul Krüger", [
         ("F", "Wer war heute Nacht bei Ihnen?"),
         ("A", "Nur meine Enkelin Mia. Die hat Projektwoche in der Schule und schläft bei mir in der Laube. "
-              "Heute früh war sie schon um sieben weg. Ganz aufgeregt war die."),
+              "Heute früh war sie schon um sieben weg. Ganz aufgeregt war die. Die schreibt jeden Tag in den Klassenblog "
+              "von der 5b. Das Passwort hat sie sich irgendwo in der Laube aufgeschrieben."),
     ]),
     ("Ernst Haller", [
         ("F", "Sie mögen Gustav nicht?"),
         ("A", "Den Kitsch fass ich nicht mal mit der Zange an. Dienstag war Skat im Vereinsheim, bis nach Mitternacht. "
               "Fragen Sie den Wirt."),
+        ("F", "Und Ihr Enkel Ben?"),
+        ("A", "Der hat drüben bei mir geschlafen. Gummistiefel hat der gar nicht dabei, nur seine Turnschuhe."),
     ]),
     ("Doris Pahl", [
         ("F", "Sie haben Herrn Krüger einen Brief geschrieben."),
@@ -59,27 +68,33 @@ UE_BLAU = [
               "Ich bin erst heute früh mit dem ersten Zug zurückgekommen."),
     ]),
 ]
-UE_BLAU_QR = ("Die Kollegen haben im Internet etwas gefunden, gepostet heute um 7:40 Uhr. Scannt den Code oder öffnet "
-              "in der Web-App „Übungsfall“.")
+UE_BLAU_QR = ("Die Kollegen haben den Klassenblog der 5b gefunden, neuer Beitrag heute um 7:40 Uhr. Er ist mit einem Passwort "
+              "gesperrt. Scannt den Code oder öffnet in der Web-App „Übungsfall“ › „Klassenblog“ und gebt das Passwort ein. "
+              "Fragt Akte Rot danach.")
 UE_BLOG_HEAD = "Klassenblog der Grundschule Seebrück · Klasse 5b · Mittwoch, 16.09., 7:40 Uhr"
-UE_BLOG = ("Projektwoche „Unser Gartenzwerg auf Weltreise“ – Tag 1: Unser Zwerg ist am Bahnhof Seebrück angekommen! "
-           "Mit dem Bollerwagen war das ganz schön schwer. Der Besitzer weiß noch nichts. Überraschung! – M., 5b")
+UE_BLOG = ("Projektwoche „Auf großer Reise“ – Tag 1: Unser Reisender ist am Bahnhof Seebrück angekommen! "
+           "Ganz schön schwer war er. Sein Besitzer weiß noch nichts. Überraschung! – Eure 5b")
+UE_BLOG_PW = "SEEHUND"
 UE_BLOG_FOTO = ("Foto zum Beitrag: Ein Gartenzwerg mit roter Mütze sitzt auf einer Bank am Bahnsteig. Daneben stehen zwei gelbe "
                 "Kinder-Gummistiefel. Auf der Spitze jedes Stiefels: ein Entenkopf.")
-UE_Q = [("Frage 1", "Wer hat Gustav mitgenommen?", ["Ernst Haller", "Doris Pahl", "Mia Krüger", "Paul Krüger selbst"]),
+UE_Q = [("Frage 1", "Wer hat Gustav mitgenommen?", ["Ernst Haller", "Doris Pahl", "Mia Krüger", "Ben Haller"]),
         ("Frage 2", "Warum?", ["aus Ärger über den Kitsch", "wegen der Vereinssatzung", "für ein Schulprojekt",
                                 "um ihn zu verkaufen"])]
 UE_RIGHT = (3, 3)
-UE_WRONG = ["Frage 1 passt noch nicht. Wer trägt Gummistiefel in Größe 32 – und wessen Stiefel sind auf dem Foto zu sehen?",
+UE_WRONG = ["Frage 1 passt noch nicht. Welches Motiv hat die Sohle auf dem Foto von Rot – und welche Stiefel stehen auf dem "
+            "Blogfoto von Blau? Wer hat überhaupt Gummistiefel dabei?",
             "Frage 1 stimmt. Frage 2 passt noch nicht. Lest den Blog-Beitrag in der Web-App noch einmal genau."]
-UE_RIGHT_MSG = ("Richtig! Mia hat Gustav nach dem Regen mit dem Bollerwagen zum Bahnhof gebracht. Ihre Entenstiefel (Spur A, "
-                "Akte Rot) stehen auf dem Blogfoto (Web-App), und Opa erzählt von ihrer Projektwoche (Akte Blau). Ernst Haller "
-                "hat Größe 46 und war beim Skat, Doris Pahl war in Hamburg. Keiner von euch hatte alles – genau so läuft der "
-                "echte Fall. Weiter im Buch auf Seite 11.")
+UE_RIGHT_MSG = ("Richtig! Mia hat Gustav nach dem Regen mit dem Bollerwagen zum Bahnhof gebracht. Rot hat auf dem Foto den "
+                "Entenkopf in der Sohle gefunden, Blau hat mit Rots Passwort den Blog geöffnet: Gustav am Bahnhof, daneben "
+                "gelbe Entenstiefel, Projektwoche der 5b. Ben hat nur Turnschuhe dabei, Ernst Haller trägt Größe 46 und war "
+                "beim Skat, Doris Pahl war in Hamburg. Keiner von euch hatte alles – genau so läuft der echte Fall. "
+                "Weiter im Buch auf Seite 11.")
 UE_LEARN = [
-    ("Redet über alles", "Rot hatte die Stiefelspur, Blau die Enkelin und den Blog. Allein hätte keiner den Fall gelöst."),
-    ("Die Web-App gehört dazu", "Manche Beweise gibt es nur auf dem Handy: Fotos, Tonaufnahmen, Videos, ein Scanner. "
-                                "Der QR-Code auf einer Akte führt direkt dorthin."),
+    ("Redet über alles", "Rot hatte die Stiefelspur und das Passwort, Blau den Blog und die Aussagen. Allein hätte keiner "
+                         "den Fall gelöst."),
+    ("Die Web-App gehört dazu", "Rot hat ein Foto vergrößert, Blau hat ein Passwort eingegeben. Genauso öffnet ihr im echten "
+                                "Fall Fotos, Tonaufnahmen, Videos, Codes und einen Spurenscanner. Der QR-Code auf einer Akte "
+                                "führt direkt dorthin."),
     ("Achtet auf Fallen", "Haller hatte ein Motiv, Pahl einen Grund. Ein Motiv ist noch kein Beweis. Prüft, wer wann wo war."),
     ("Im echten Fall zählt jeder Versuch", "Ab Akt 1 kosten Fehlversuche und Hinweise Punkte – und eure Sterne hängen davon ab, "
                                            "wie früh ihr richtig liegt."),
@@ -117,7 +132,7 @@ RITA3_CHAT = [("Siggi", "19:12", "Na, Feuerwehrfrau? 😂 Schon wieder alles hei
 FASER_HEAD = "Kriminaltechnik Seebrück · Faservergleich · Montag, 28.09., 18:30 Uhr"
 FASER = [
     ("Spur", "Fasern unter Brandners Fingernägeln, rechte Hand (aus R-17)."),
-    ("Befund Spur", "Schurwolle, dunkelrot, handgestrickt (ungleichmäßige Maschen). Ungewaschen."),
+    ("Befund Spur", "Schurwolle, dunkelrot, Naturfaser mit Schuppen. Kein Waschmittel nachweisbar."),
     ("Asservat 23", "Jacke aus dem Altkleidercontainer (Rita Schäfer): 100 % Acryl, maschinengestrickt, hellrot. "
                     "Ärmel mit Brandspuren, passend zu einem Backofen."),
     ("Ergebnis", "Keine Übereinstimmung. Die Fasern unter den Fingernägeln stammen NICHT von Asservat 23."),

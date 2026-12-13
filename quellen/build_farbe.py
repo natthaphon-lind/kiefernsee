@@ -344,11 +344,11 @@ RULES = [
      "zurückhalten ist nicht erlaubt. Eure eigene Theorie dürft ihr aber für euch behalten. Die Lösung entsteht erst, "
      "wenn ihr redet."),
     ("Buch und Ermittlerportal",
-     "Das Buch ist eure Hauptakte: Hier stehen alle Spuren, euer Ermittlerbogen und die Auflösung. Das "
-     "Ermittlerportal ergänzt es mit Tonaufnahmen, Fotos und der Prüfung eurer Antworten. Zum Start scannt ihr "
+     "Das Buch ist eure Hauptakte: Hier stehen die meisten Spuren, euer Ermittlerbogen und die Auflösung. Das "
+     "Ermittlerportal ergänzt es mit Tonaufnahmen, Fotos, Videos und der Prüfung eurer Antworten. Zum Start scannt ihr "
      "den QR-Code im Brief der Kommissarin, dort steht auch das Kennwort. Danach findet ihr alles im Menü der Web-App – die QR-Codes im Buch sind nur Abkürzungen. Jeder braucht dafür sein eigenes Handy."),
     ("Vier Teile: drei Akte und das Finale",
-     "Jeder Akt endet mit drei Fragen. Einigt euch auf die Antworten und prüft sie im Portal (Seite 27). "
+     "Jeder Akt endet mit drei Fragen. Einigt euch auf die Antworten und prüft sie im Portal (Seiten 27, 49 und 71). Kreuzt nur mit Bleistift an, dann könnt ihr später radieren und neu spielen. "
      "Hängt ihr fest, helfen Hinweise in drei Stufen: kleiner Tipp, großer Tipp, Lösung. Im Finale schreibt ihr "
      "die Anklage und sitzt mit im Verhör: Bei jeder Lüge legt ihr das passende Beweisstück vor – per Aktenetikett "
      "unten rechts auf jeder Akte."),
@@ -369,9 +369,9 @@ def rules_page():
         fc(NIGHT); c.circle(ML + 11, y + 4, 11, fill=1, stroke=0)
         c.setFillGray(1); c.setFont("SansB", 11); c.drawCentredString(ML + 11, y, str(i)); c.setFillGray(0)
         c.setFont("SansB", 12); c.drawString(ML + 32, y, h)
-        y = text(ML + 32, y - 17, W - MR - ML - 32, t, "Serif", 10, 13.3) - 4
+        y = text(ML + 32, y - 17, W - MR - ML - 32, t, "Serif", 10, 13.3) - 1
     y -= 4
-    c.setFillColorRGB(1, 0.95, 0.80); c.setStrokeColorRGB(0.85, 0.7, 0.4); c.roundRect(ML, y - 78, W - ML - MR, 78, 4, fill=1, stroke=1)
+    c.setFillColorRGB(1, 0.95, 0.80); c.setStrokeColorRGB(0.85, 0.7, 0.4); c.roundRect(ML, y - 70, W - ML - MR, 70, 4, fill=1, stroke=1)
     c.setFillGray(0); c.setFont("SansB", 10); c.drawString(ML + 12, y - 18, "Ihr braucht")
     text(ML + 12, y - 34, W - ML - MR - 24,
          "Zwei Handys mit Kamera und Internet, einen Stift, etwas Zeit – und gern ein Getränk. Jede Akte gibt es "
@@ -588,7 +588,7 @@ def r2():
         ("6", "Laptop", "Mietchalet 3, Reisetasche", "passwortgeschützt"),
         ("7", "Reisetasche mit Kleidung", "Mietchalet 3", "ordentlich gepackt"),
         ("8", "Kette mit Vorhängeschloss", "Bootssteg", "gehört zum Tretboot „Chantal“. Schloss geöffnet, NICHT aufgebrochen (Lichtbild 2)"),
-        ("9", "Zimmerschlüssel Chalet 3", "Mietchalet 3, steckt innen in der Tür", "Tür nur zugezogen, nicht abgeschlossen"),
+        ("10", "Zimmerschlüssel Chalet 3", "Mietchalet 3, steckt innen in der Tür", "Tür nur zugezogen, nicht abgeschlossen"),
     ]
     x = ML; tw = sum(w for _, w in cols)
     c.setFillGray(0.15); c.rect(x, y - 20, tw, 20, fill=1, stroke=0); c.setFillGray(1)
@@ -815,7 +815,7 @@ def b3():
              "Tod ist eine Sprachnachricht an seinen Anwalt. Die Technik hat sie abgeschrieben. "
              "Die Aufnahme selbst liegt im Ermittlerportal.", "Serif", 10.6, 15) - 10
     ph = 360; pw = ph * 1086 / 1448; px = ML + 5
-    photo("handy_opfer.jpg", px, y - ph, pw, ph, caption="Lichtbild: Handy des Opfers aus dem Tretboot")
+    photo("handy_opfer.jpg", px, y - ph, pw, ph, caption="Lichtbild 3: Handy des Opfers aus dem Tretboot")
     qx = px + pw + 30
     qw = W - MR - 20 - qx
     c.setFont("SansB", 12); c.drawString(qx, y - 30, "Abschrift der Technik")
@@ -1022,7 +1022,7 @@ def solution_page():
               "an den Steg gelockt, das Boot losgemacht – und ist mit der roten Mappe verschwunden. Drei Dinge lassen mich nicht los: "
               "Wer hatte einen Schlüssel für das Kettenschloss? Wer lief um 23:12 Uhr mit der Taschenlampe vor der "
               "Rezeption herum? Und was wollte jemand Brandner zeigen, das den Preis ‚ordentlich drückt‘? "
-              "Ab morgen früh spreche ich mit jedem Einzelnen auf diesem Platz. Einer von ihnen wird lügen.“",
+              "Ab morgen früh spreche ich mit jedem Einzelnen auf diesem Platz. Mindestens einer von ihnen wird lügen.“",
               "SerifI", 10.4, 14.6, gray=1) - 6
     c.setFillGray(1); c.setFont("SansB", 10.5); c.drawString(ML + 16, yy, "Bevor ihr weiterspielt")
     yy -= 18

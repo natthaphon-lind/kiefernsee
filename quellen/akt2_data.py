@@ -22,7 +22,7 @@ DATE_LINE = "Sonntag, 27. September"
 LAGEBERICHT = (
     "Liebe Kollegin, lieber Kollege,\n"
     "gute Arbeit gestern. Wir wissen jetzt: Holger Brandner wurde zwischen 23:30 und 0:30 Uhr am Bootssteg "
-    "mit dem Kopf auf die Stegkante geschlagen und ist ertrunken. Seine rote Mappe mit dem Vorvertrag ist verschwunden, "
+    "mit dem Kopf auf die Stegkante aufgeschlagen und ist ertrunken. Seine rote Mappe mit dem Vorvertrag ist verschwunden, "
     "und jemand hat das Boot losgemacht. Ein einfacher Unfall war das nicht.\n"
     "Seit gestern Nachmittag haben wir vernommen, durchsucht und getaucht. Ich habe euch alles kopiert. "
     "Drei Dinge lassen mich nicht los: Wie ist das Kettenschloss aufgegangen, ohne aufgebrochen zu werden? "
@@ -252,6 +252,7 @@ CHAT2 = [
     ("Mark (Platzbetreiber)", "07:03", "Bitte alle auf euren Parzellen bleiben. Die Polizei will mit jedem sprechen."),
     ("Angelika P7", "08:40", "Ich sag ja nichts. Aber Marco war gestern schon so komisch. Und nachts ist der doch immer unterwegs."),
     ("Siggi P14", "08:44", "Lass mal die Polizei machen, Angelika."),
+    ("Siggi P14", "08:51", "Und du hockst doch selber jeden Abend im Vereinsraum, wenn Marco im Flur am Kasten tippt. Der braucht für vier Zahlen ne Minute."),
     ("Angelika P7", "09:12", "Gute Nachricht wenigstens: Hubert ist wieder da!! Stand heute früh einfach in meinem Beet 😊"),
     ("Rita P3", "09:15", "Na Gott sei Dank."),
 ]

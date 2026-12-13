@@ -147,16 +147,20 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
   }
   async function uebung(){
     CH="Übungsfall";
-    cap("beide","Seite 6 und 7: Bevor es ernst wird, ein Übungsfall von etwa 10 Minuten. Gartenzwerg Gustav ist aus Parzelle 12 verschwunden."); book(6); await sleep(5000);
-    cap("rot","Seite 8, Akte Rot: Spurensicherung. Kleine Gummistiefel, Größe 32, mit Entenkopf im Profil – daneben die Radspur eines Bollerwagens. Entstanden nach dem Regen."); book(8); await sleep(5500);
-    cap("blau","Seite 9, Akte Blau: Befragungen. Opa Paul erzählt von Enkelin Mia und ihrer Projektwoche. Ernst Haller war beim Skat, Doris Pahl bei ihrer Schwester in Hamburg."); await sleep(5500);
-    cap("blau","Den Fund aus dem Internet gibt es nur in der Web-App: Mike öffnet den Klassenblog der 5b. Gustav ist mit dem Bollerwagen am Bahnhof – Projektwoche!");
-    await view(B,"ueb"); await sleep(1500); await scrollIn(B,"#v-ueb figure"); await sleep(4500);
-    cap("beide","Seite 10: Erst einigen, dann prüfen. Erster Versuch: Mia Krüger – wegen der Vereinssatzung?"); book(10);
-    await view(R,"uebcode"); await pick(R,"#ue1","3"); await pick(R,"#ue2","2"); await submit(R,"#ueForm"); await sleep(900); await scrollIn(R,"#ueMsg"); msgOk(R,"#ueMsg","bad"); await sleep(4500);
-    cap("beide","Frage 2 passt noch nicht. Im Übungsfall kostet das nichts. Zweiter Versuch: für ein Schulprojekt.");
-    await pick(R,"#ue2","3"); await submit(R,"#ueForm"); await sleep(900); await scrollIn(R,"#ueMsg"); msgOk(R,"#ueMsg","ok"); await sleep(5500);
-    cap("beide","Seite 11: Bestanden! Vier Dinge, die die beiden für den echten Fall mitnehmen. Jetzt beginnt Akt 1."); await sleep(4500);
+    cap("beide","Seite 6 und 7: Bevor es ernst wird, ein Übungsfall von etwa 10 Minuten. Gartenzwerg Gustav ist aus Parzelle 12 verschwunden. Verdächtig: Nachbar Haller, Doris Pahl, Enkelin Mia und Hallers Enkel Ben."); book(6); await sleep(5500);
+    cap("rot","Seite 8, Akte Rot: Spurensicherung. Kleine Gummistiefel, Größe 32, daneben die Radspur eines Bollerwagens. Das Foto der Sohle gibt es nur in der Web-App."); book(8); await sleep(5000);
+    cap("rot","Handy-Gimmick Rot: Claudia scannt den QR-Code und öffnet „Foto Spur A“. Vergrößert sieht man es: ein Entenkopf im Profil.");
+    await view(R,"uebspur"); await sleep(1500); await scrollIn(R,"#v-uebspur figure"); await sleep(5000);
+    cap("blau","Seite 9, Akte Blau: Befragungen. Opa Paul erzählt von Mia und ihrer Projektwoche, Ben hat nur Turnschuhe dabei. Der Klassenblog der 5b ist gesperrt – das Passwort hat Rot."); await sleep(6000);
+    cap("rot","Claudia hat es in ihrer Akte: In der Laube hängt ein Zettel „Klassenblog · Passwort: SEEHUND“. Sie sagt es Mike."); await sleep(4500);
+    cap("blau","Handy-Gimmick Blau: Mike tippt das Passwort ein und öffnet den Blog. Gustav sitzt am Bahnhof – daneben gelbe Entenstiefel. Projektwoche!");
+    await view(B,"ueb"); await sleep(1000); await type(B,"#uePw","SEEHUND"); await submit(B,"#ueLock"); await sleep(1200);
+    expect("Übungsfall: Blog nicht entsperrt",!el(B,"#ueBlog",true).hidden); await scrollIn(B,"#v-ueb figure"); await sleep(5000);
+    cap("beide","Seite 10: Erst einigen, dann prüfen. Erster Versuch: Ben Haller – er ist doch ein Kind?"); book(10);
+    await view(R,"uebcode"); await pick(R,"#ue1","4"); await pick(R,"#ue2","3"); await submit(R,"#ueForm"); await sleep(900); await scrollIn(R,"#ueMsg"); msgOk(R,"#ueMsg","bad"); await sleep(5000);
+    cap("beide","Frage 1 passt noch nicht: Ben hat keine Gummistiefel. Entenkopf (Rot) plus Entenstiefel im Blog (Blau) – das ist Mia. Im Übungsfall kostet der Fehlversuch nichts.");
+    await pick(R,"#ue1","3"); await submit(R,"#ueForm"); await sleep(900); await scrollIn(R,"#ueMsg"); msgOk(R,"#ueMsg","ok"); await sleep(5500);
+    cap("beide","Seite 11: Bestanden! Keiner hatte alles – nur zusammen ging es. Vier Dinge für den echten Fall. Jetzt beginnt Akt 1."); await sleep(4500);
   }
   async function akt1(){
     CH="Akt 1";
@@ -281,7 +285,7 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
   }
   var CHAPTERS=[uebung,akt1,akt2,akt3,finale];
 
-  function clearSlots(){ ["demorot","demoblau"].forEach(function(s){ try{ for(var i=localStorage.length-1;i>=0;i--){ var k=localStorage.key(i); if(k&&k.slice(-s.length-1)==="-"+s) localStorage.removeItem(k) } }catch(e){} }) }
+  function clearSlots(){ ["demorot","demoblau"].forEach(function(s){ try{ for(var i=localStorage.length-1;i>=0;i--){ var k=localStorage.key(i); if(k&&k.slice(-s.length-1)==="-"+s) localStorage.removeItem(k) } }catch(e){} }); try{ localStorage.removeItem("kiefernsee-ueblog") }catch(e){} }
   function reload(){ return Promise.all([R,B].map(function(f){return new Promise(function(res){f.onload=function(){f.onload=null;hook(f);res()};f.src=f.src.split("#")[0]})})) }
   R.addEventListener("load",function(){hook(R)}); B.addEventListener("load",function(){hook(B)});
 
