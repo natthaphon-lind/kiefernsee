@@ -269,5 +269,5 @@ BAND2_TEXT = (
     "Dazu gibt es zwei Akten. Eine stammt aus dem Westen, die andere aus dem Archiv der Stasi. Jede erzählt nur die halbe "
     "Geschichte – und jede lügt an einer anderen Stelle.\n"
     "„Ihr kennt das Prinzip“, sagt Wendland. „Rot und Blau. Diesmal ist die Spur nur ein bisschen kälter.“")
-KONTAKT_MAIL = "E-MAIL-ADRESSE FOLGT"   # Platzhalter: Adresse unter dem Pseudonym, kein Klarname
+KONTAKT_MAIL = "ermittlungsfall@icloud.com"
 REZENSION_PFAD = "rezension.html"       # Weiterleitung auf GitHub Pages, Ziel nach Veröffentlichung eintragen
