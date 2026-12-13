@@ -421,13 +421,13 @@ def letter_page():
 
 # ================= SEITE 4: Auftrag Akt 1 =================
 Q = [("Frage 1", "Wo ist Holger Brandner ins Wasser gekommen?",
-      ["am Badestrand", "mitten auf dem See, aus dem Tretboot", "am Bootssteg"]),
-     ("Frage 2", "In welchem Zeitraum ist es passiert?",
-      ["zwischen 21:30 und 23:00 Uhr", "zwischen 23:30 und 0:30 Uhr",
-       "zwischen 0:30 und 2:00 Uhr", "nach 2:00 Uhr"]),
+      ["am Badestrand, an der alten Holzbank", "mitten auf dem See, aus dem Tretboot", "am Bootssteg"]),
+     ("Frage 2", "Was ist das engste Zeitfenster, das ihr belegen könnt?",
+      ["zwischen 21:30 und 23:30 Uhr", "zwischen 23:30 und 0:30 Uhr",
+       "zwischen 23:41 und 0:30 Uhr", "zwischen 0:30 und 2:00 Uhr"]),
      ("Frage 3", "Welcher Gegenstand des Opfers fehlt?",
-      ["sein Zimmerschlüssel (Chalet 3)", "seine Brieftasche", "sein Handy", "seine rote Ledermappe"])]
-RIGHT = (3, 2, 4)
+      ["seine Kamera", "seine Brieftasche", "sein Laptop", "seine rote Ledermappe"])]
+RIGHT = (3, 3, 4)
 
 
 def task_page():
@@ -623,7 +623,7 @@ def r2():
 SVEN = [
     ("22:00", "Schranke geschlossen. Nachtruhe beginnt."),
     ("22:47", "Parzelle 14 (Kowalski): Schlagermusik deutlich zu laut. Ermahnt. Zweite Ermahnung diesen Monat!!"),
-    ("23:30", "Bootssteg: beide Tretboote („Kevin“ + „Chantal“) angekettet. Alles in Ordnung. Steg noch leicht klebrig."),
+    ("23:30", "Bootssteg: beide Tretboote („Kevin“ + „Chantal“) angekettet. Alles in Ordnung."),
     ("23:34", "Igel bei Sanitär 1. Kein Handlungsbedarf."),
     ("0:30", "Bootssteg: Boot „Chantal“ FEHLT!! Kette liegt auf dem Steg, Schloss offen, nicht beschädigt. "
      "Vermutlich vom Hausmeister nicht richtig abgeschlossen. → Meldung an Rezeption morgen früh."),
@@ -667,7 +667,7 @@ RITA = [
     ("F", "Sind Sie nachsehen gegangen?"),
     ("A", "Ich hatte schon die Lockenwickler drin. Da geh ich nicht mehr raus."),
     ("F", "Und vorher, so gegen Mitternacht?"),
-    ("A", "Da hab ich geschlafen. Ich schlaf ab zehn. Außer donnerstags, da kommt mein Krimi."),
+    ("A", "Da hab ich geschlafen. Ich schlaf ab halb elf. Außer donnerstags, da kommt mein Krimi."),
     ("F", "Hatte Herr Brandner bei Ihnen Brötchen bestellt?"),
     ("A", "Zwei Laugenbrezeln für Chalet 3. Die liegen jetzt noch in meinem Korb."),
 ]
@@ -904,10 +904,10 @@ VALUES = [("Frage 1 · Wo?", [("am Badestrand", 0), ("am Bootssteg", 16), ("im T
           ("Frage 3 · Was fehlt?", [("Handy", 1), ("Brieftasche", 2), ("rote Ledermappe", 3), ("Autoschlüssel", 4)])]
 
 
-CHECK_Q = [("Frage 1 · Wo ist Brandner ins Wasser gekommen?", ["am Badestrand", "mitten auf dem See, aus dem Tretboot", "am Bootssteg"]),
-           ("Frage 2 · Wann ist es passiert?", ["zwischen 21:30 und 23:00 Uhr", "zwischen 23:30 und 0:30 Uhr",
-                                                "zwischen 0:30 und 2:00 Uhr", "nach 2:00 Uhr"]),
-           ("Frage 3 · Was fehlt?", ["sein Zimmerschlüssel (Chalet 3)", "seine Brieftasche", "sein Handy", "seine rote Ledermappe"])]
+CHECK_Q = [("Frage 1 · Wo ist Brandner ins Wasser gekommen?", ["am Badestrand, an der alten Holzbank", "mitten auf dem See, aus dem Tretboot", "am Bootssteg"]),
+           ("Frage 2 · Engstes Zeitfenster?", ["zwischen 21:30 und 23:30 Uhr", "zwischen 23:30 und 0:30 Uhr",
+                                                "zwischen 23:41 und 0:30 Uhr", "zwischen 0:30 und 2:00 Uhr"]),
+           ("Frage 3 · Was fehlt?", ["seine Kamera", "seine Brieftasche", "sein Laptop", "seine rote Ledermappe"])]
 
 
 def num_step(n, x, y, t, w, gray=0, size=11, lead=15):
@@ -950,10 +950,10 @@ HINTS = [
     (8,  "Frage 1 · Stufe 3", "Antwort 3: der Bootssteg. Die grau lasierten Lärchensplitter stammen vom frisch gestrichenen Steg."),
     (22, "Frage 2 · Stufe 1", "Wer hat den Steg in der Nacht gesehen? Und wann fehlte das Boot zum ersten Mal?"),
     (5,  "Frage 2 · Stufe 2", "Brandner hat um 23:41 Uhr noch eine Sprachnachricht geschickt. Das Platschen um 1:30 Uhr hat eine harmlose Erklärung in Novas Story."),
-    (36, "Frage 2 · Stufe 3", "Antwort 2: zwischen 23:30 und 0:30 Uhr. Um 23:41 lebte er noch, um 0:30 war das Boot weg."),
+    (36, "Frage 2 · Stufe 3", "Antwort 3: zwischen 23:41 und 0:30 Uhr. Um 23:41 lebte er noch (B-3), um 0:30 war das Boot weg (R-3)."),
     (29, "Frage 3 · Stufe 1", "Vergleicht, was Brandner am Abend bei sich hatte, mit dem, was die Polizei gefunden hat."),
     (17, "Frage 3 · Stufe 2", "Das Versammlungsprotokoll nennt einen Gegenstand, der auf der Fundliste fehlt."),
-    (3,  "Frage 3 · Stufe 3", "Antwort 4: die rote Ledermappe mit dem Vorvertrag. Der Zimmerschlüssel steckt innen in der Chalet-Tür (R-2)."),
+    (3,  "Frage 3 · Stufe 3", "Antwort 4: die rote Ledermappe mit dem Vorvertrag. Er hatte sie bei der Versammlung unter dem Arm (B-1). Von einer Kamera ist nirgends die Rede."),
 ]
 
 
@@ -998,7 +998,7 @@ SOLUTION = [
      "einer Stelle: am Steg, den Marco am Donnerstag gestrichen hat (B-2). Brandner schlug am Steg mit dem Hinterkopf auf "
      "die Stegkante, fiel bewusstlos ins Wasser und ertrank. Gestoßen oder gestürzt? Das ist noch offen. Die Bootsleine "
      "hing um sein Handgelenk (R-1): Der Südwestwind (R-5) trieb das losgemachte Boot ins Schilf und zog ihn mit."),
-    ("Wann?  Zwischen 23:30 und 0:30 Uhr.", "Um 23:30 waren beide Boote angekettet (R-3). Um 23:41 schickte Brandner "
+    ("Wann?  Zwischen 23:41 und 0:30 Uhr.", "Um 23:30 waren beide Boote angekettet (R-3). Um 23:41 schickte Brandner "
      "noch die Sprachnachricht: „Ich geh gleich noch runter zum Steg“ (B-3). Um 0:30 fehlte die „Chantal“ (R-3). "
      "Das laute Platschen um 1:30 Uhr (R-4) war Novas Hund Pepper (B-4, Story 1:28 Uhr) – eine falsche Fährte."),
     ("Was fehlt?  Die rote Ledermappe.", "Brandner hatte die Mappe mit dem Vorvertrag am Abend unter dem Arm (B-1, B-2). "

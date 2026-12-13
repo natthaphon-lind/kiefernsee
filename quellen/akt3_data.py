@@ -20,7 +20,7 @@ LAGEBERICHT = (
     "Liebe Kollegin, lieber Kollege,\n"
     "zwei Männer haben uns angelogen, und beide haben gestern Abend nachgegeben – ein bisschen. Marco Lenz gibt zu, "
     "dass er bei Frau Sommer im Van war. Beweisen kann er es nicht. Mark Böttcher sagt nur noch: „Ohne Anwalt sag ich nichts.“\n"
-    "Heute früh haben wir zwei Parzellen durchsucht, die Rechtsmedizin hat geliefert, Frau Sommer hat uns ihre Van-Kamera "
+    "Heute früh haben wir zwei Parzellen durchsucht, am Vormittag hat die Rechtsmedizin geliefert, Frau Sommer hat uns ihre Van-Kamera "
     "gegeben, und die Kasse im Kiosk hat ein Gedächtnis. Diesmal reicht es nicht, einzelne Spuren zu finden. "
     "Ihr müsst die Nacht Minute für Minute zusammensetzen. Nutzt dafür den Zeitstrahl hinten in diesem Akt.\n"
     "Prüft für jede Person: Wo war sie zwischen 23:50 und 0:10 Uhr – und welche Spuren führen von ihr zum Steg?\n"
@@ -29,15 +29,15 @@ LAGEBERICHT = (
 Q = [("Frage 1", "Wer war zwischen 23:50 und 0:10 Uhr am Steg?",
       ["Marco Lenz", "Angelika Wohlfahrt", "Mark Böttcher", "Rita Schäfer"]),
      ("Frage 2", "Wo steckt die rote Mappe vermutlich?",
-      ["im Altkleidercontainer an der Schranke", "im Büro von Mark Böttcher", "in Novas Van unter der Sitzbank", "im Gartenzwerg Hubert auf Herberts Grab"]),
+      ["im Altkleidercontainer an der Schranke", "im Gartenzwerg Hubert in Angelikas Beet", "in Novas Van unter der Sitzbank", "im Gartenzwerg Hubert auf Herberts Grab"]),
      ("Frage 3", "Wo war Mark Böttcher um Mitternacht wirklich?",
-      ["im Büro der Rezeption", "am Steg bei Brandner", "noch in der Seeklause", "bei Marco Lenz in Novas Van"])]
+      ["im Büro der Rezeption, durchgehend bis nach halb eins", "nur kurz im Büro (23:58), davor und danach am Steg", "noch in der Seeklause", "bei Marco Lenz in Novas Van"])]
 RIGHT = (2, 4, 1)
 WRONG = ["Frage 1 passt noch nicht. Tragt jede Person in den Zeitstrahl ein. Wer hat zwischen 23:50 und 0:10 Uhr einen Beleg, "
          "dass er woanders war – und wer nicht?",
          "Frage 1 stimmt. Frage 2 passt noch nicht. Was trägt die Person auf der Van-Kamera unter dem Arm, wohin läuft sie – "
-         "und was ist seitdem mit Hubert passiert?",
-         "Frage 1 und 2 stimmen. Frage 3 passt noch nicht. Was sah Sven Ruppert um 23:58 Uhr – und was sagt die Kiosk-Kasse?"]
+         "und wo steht Hubert heute? Das zeigt nur ihr Handy (B-15).",
+         "Frage 1 und 2 stimmen. Frage 3 passt noch nicht. Sven sah ihn um 23:58 Uhr. Aber war er vorher und nachher auch dort? Das verrät nur die Kiosk-Kasse."]
 RIGHT_MSG = ("Richtig! Angelika Wohlfahrt war am Steg. Alle anderen sind für 23:50 bis 0:10 Uhr entlastet – durch Kamera, Kontrollgerät, Kasse, Zeugen oder ihre Schuhe. "
              "Die Mappe hat sie in Hubert versteckt, und Hubert steht jetzt auf dem Grab ihres Mannes. "
              "Und Böttcher? Er saß im Büro und hat sich selbst Korn verkauft. Gelogen hat er aus Scham. "
@@ -54,7 +54,7 @@ HINTS = [
     ("Frage 3 · Böttcher",
      "Böttcher sagt nichts mehr. Aber andere haben ihn gesehen – oder eine Maschine hat ihn gebucht.",
      "Sven Ruppert war um 23:58 Uhr an der Rezeption (R-13). Die Kiosk-Kasse öffnet ihr mit der Artikelnummer vom Bon (R-15) und der Preisliste (B-16).",
-     "Antwort 1: im Büro der Rezeption. Sven hat ihn um 23:58 Uhr gesehen, die Kasse bucht um 23:47, 0:04 und 0:31 Uhr Korn auf „Chef“."),
+     "Antwort 1: im Büro der Rezeption, durchgehend. Sven hat ihn um 23:58 Uhr gesehen, und die Kasse bucht um 23:47, 0:04 und 0:31 Uhr Korn auf „Chef“. Für den Steg blieb keine Zeit."),
 ]
 
 # ---------------- AKTE ROT ----------------
@@ -81,13 +81,13 @@ SVEN = [
     ("F", "Warum haben Sie nicht früher gesagt, dass Herr Böttcher im Büro saß?"),
     ("A", "Hat ja keiner gefragt. Und der Chef ist mein Auftraggeber. Ich red nicht über seine Flaschen."),
     ("F", "Haben Sie zwischen 23:30 und 0:30 Uhr jemanden auf dem Weg zum Steg gesehen?"),
-    ("A", "Nee. Ich war ja an der Schranke und auf der Zeltwiese. Vom Steg aus sieht man die Rezeption nicht."),
+    ("A", "Nee. Ich war ja an der Schranke und auf der Zeltwiese. Von dort sieht man den Weg zum Steg nicht."),
 ]
 
-BLOCK_INTRO = ("Asservat 14: Notizblock der Interessengemeinschaft, gefunden am Montag im Vorzelt von Parzelle 7. Kariert, "
+BLOCK_INTRO = ("Asservat 14: Notizblock der Interessengemeinschaft, sichergestellt bei den Durchsuchungen am Montag (wo genau, steht im Protokoll von Akte Blau). Kariert, "
                "grüner Kopf. Die oberen Blätter sind abgerissen, das oberste übrige Blatt ist leer.")
 BLOCK_KT = ("Kriminaltechnik: Wer fest schreibt, drückt die Schrift ins Blatt darunter. Wir haben das Blatt mit rotem Kontrastpulver "
-            "bestäubt. Mit bloßem Auge seht ihr nur Flecken. Der Spurenscanner in der Web-App filtert das Rot heraus.")
+            "bestäubt. Mit bloßem Auge erkennt ihr kaum mehr als Flecken. Der Spurenscanner in der Web-App filtert das Rot heraus.")
 BLOCK_HIDDEN = ["HERR BRANDNER,", "HEUTE 23:45 AM STEG.", "ICH ZEIGE IHNEN, WAS", "IHR GUTACHTER NICHT WEISS.", "KOMMEN SIE ALLEIN."]
 BLOCK_HOWTO = ("So geht's: Öffnet R-14 in der Web-App und tippt auf „Scanner starten“. Haltet das Handy ruhig etwa 20 cm über "
                "das Blatt unten, bis es den Bildschirm füllt. Gutes Licht hilft. Klappt die Kamera nicht, macht ein Foto und "
@@ -114,7 +114,7 @@ JOURNAL = {  # Buchungen 25./26.09. je Artikelnummer: (Tag, Zeit, Menge, Bediene
     "3105": [("Fr 25.09.", "16:10", "1", "RITA")],
     "3108": [("Fr 25.09.", "17:02", "3", "RITA")],
     "3201": [("Fr 25.09.", "17:55", "4", "RITA"), ("Fr 25.09.", "18:31", "2", "RITA")],
-    "1001": [("Fr 25.09.", "07:00", "86", "RITA"), ("Sa 26.09.", "07:00", "91", "RITA")],
+    "1001": [("Fr 25.09.", "07:00", "86", "RITA"), ("Sa 26.09.", "06:20", "91", "RITA")],
     "4001": [("Fr 25.09.", "15:40", "6", "RITA")],
 }
 JOURNAL_NOTE = "Bediener CHEF = Anmeldung mit der Karte der Platzleitung. Die Kasse steht im Büro neben dem Schreibtisch."
@@ -157,7 +157,7 @@ OBDUKTION = [
 
 # ---------------- AKTE BLAU ----------------
 CAM_INTRO = ("Nova Sommer hat am Van eine kleine Kamera mit Bewegungsmelder und Nachtsicht. Sie filmt vom Stellplatz G2 aus "
-             "den Weg am Badestrand. Wer von den Parzellen 1–9 zum Steg will, kommt hier vorbei. Bei jeder Bewegung speichert sie einen kurzen Clip mit Uhrzeit.")
+             "den beleuchteten Weg hinauf zum Badestrand und zum Steg. Bei jeder Bewegung speichert sie einen kurzen Clip mit Uhrzeit.")
 CAM_NOVA = "„Die Kamera hab ich gebraucht gekauft. Die Uhr hab ich nie eingestellt. Keine Ahnung, ob die stimmt.“ – Nova Sommer"
 CAM_HOWTO = ("Öffnet B-13 in der Web-App und schaut euch die Clips der Nacht an. Findet heraus, ob die Uhr der Kamera stimmt. "
              "Dann tragt ein, wann die Person mit dem roten Gegenstand wirklich vorbeigelaufen ist.")
@@ -171,7 +171,7 @@ CAM_CLIPS = [  # Kamerazeit, Kurztext, Bildtyp
     ("00:40", "Großer Mann verlässt den Van durch die Hintertür.", "man_out"),
 ]
 CAM_ANSWER = "0:11"
-CAM_ENHANCED = ("Kriminaltechnik, Standbild vergrößert: Person ca. 1,55–1,65 m groß, dunkle Strickjacke, Clogs. "
+CAM_ENHANCED = ("Kriminaltechnik, Standbild vergrößert: Person ca. 1,55–1,65 m groß, dunkle Strickjacke (bei Restlicht wirkt dunkelrote Wolle grau, glänzendes Leder dagegen rot), Clogs. "
                 "Unter dem linken Arm eine rote Ledermappe mit Reißverschluss. Laufrichtung: Parzellen 1–9.")
 
 DURCHSUCHUNG_HEAD = "Durchsuchungsprotokolle, Montag, 28.09., 7:30–9:15 Uhr. Beschluss des Amtsgerichts Seebrück."

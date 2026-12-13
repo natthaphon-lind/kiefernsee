@@ -25,7 +25,7 @@ UE_STEPS = [
 ]
 UE_LAGE = ("Kleingartenverein „Am Mühlbach“, Seebrück. Am Mittwochmorgen, 16. September, ruft Paul Krüger (72) von Parzelle 12 "
            "bei der Polizei an: Sein Gartenzwerg Gustav ist weg. 60 Zentimeter, 9 Kilo, rote Mütze, seit 1985 im Vorgarten. "
-           "Am Dienstagabend um 20 Uhr stand er noch auf seinem Sockel. In der Nacht hat es bis 21 Uhr geregnet.")
+           "Am Dienstagabend um 20 Uhr stand er noch auf seinem Sockel. Am Abend hat es bis 21 Uhr geregnet.")
 UE_CAST = [
     ("Paul Krüger", "72", "Besitzer von Gustav, Parzelle 12."),
     ("Ernst Haller", "69", "Nachbar auf Parzelle 11. Findet Gustav „Kitsch“ und sagt das laut."),
@@ -146,7 +146,7 @@ ARMBAND = [
     ("23:20 – 1:10", "überwiegend Tiefschlaf, keine Wachphase, Puls 52–56"),
     ("22:41 – 4:52", "0 Schritte"),
     ("4:52", "aufgewacht, Wecker"),
-    ("4:58 – 5:20", "312 Schritte"),
+    ("4:58 – 5:20", "786 Schritte"),
 ]
 ARMBAND_NOTE = ("Kriminaltechnik: Der Hautsensor war die ganze Nacht aktiv. Das Armband lag also nicht auf dem Nachttisch, "
                 "sondern war am Handgelenk.")
@@ -184,10 +184,10 @@ LOESUNG = [
         ("Wo?", [("R-1", "graue Lärchensplitter in der Kopfwunde"), ("B-5", "Holzbank am Strand abgebaut, Boot aus Kunststoff"),
                  ("B-2", "Marco streicht am Donnerstag den Steg grau")],
          "am Bootssteg", "Das Tretboot im Schilf lässt an einen Sturz aus dem Boot denken."),
-        ("Wann?", [("R-3", "23:30 beide Boote angekettet, 0:30 „Chantal“ weg"), ("B-3", "23:41 Sprachnachricht: „gleich zum Steg“")],
-         "zwischen 23:30 und 0:30 Uhr", "Das Platschen um 1:30 Uhr (R-4) war Novas Hund Pepper (B-4)."),
+        ("Wann?", [("B-3", "23:41 Sprachnachricht: er lebt noch"), ("R-3", "0:30 „Chantal“ weg")],
+         "zwischen 23:41 und 0:30 Uhr", "Das Platschen um 1:30 Uhr (R-4) war Novas Hund Pepper (B-4)."),
         ("Was fehlt?", [("B-1", "Brandner hat die rote Mappe bei der Versammlung"), ("R-2", "auf der Fundliste fehlt sie")],
-         "die rote Ledermappe", "Handy und Geld sind da, der Zimmerschlüssel steckt innen (R-2). Ein Raub war es nicht."),
+         "die rote Ledermappe", "Auf der Fundliste fehlen zwei Antworten: Kamera und Mappe. Nur Blau weiß, was er wirklich dabeihatte."),
     ]),
     ("AKT 2", "Wer lügt?", [
         ("Der Schlüssel", [("R-8", "Fach 3 um 23:09 Uhr mit Code 1996 geöffnet"), ("B-10", "1996 hat Mark Böttcher übernommen"),
@@ -213,7 +213,7 @@ LOESUNG = [
          "im Büro der Rezeption", "Gelogen hat er aus Scham, nicht wegen der Tat."),
     ]),
     ("FINALE", "Die Anklage", [
-        ("Das Verhör", [("B-13 / B-14", "Runde 1: Sie war doch am Steg"), ("R-14", "Runde 2: der Zettel aus ihrem Block"),
+        ("Das Verhör", [("B-13 / B-14 / R-18", "Runde 1: Sie war doch am Steg"), ("R-14", "Runde 2: der Zettel aus ihrem Block"),
                         ("R-17 / R-18", "Runde 3: Stoß mit beiden Händen, Wollfasern"), ("B-15", "Runde 4: die gelöschte Nachricht"),
                         ("R-18 / B-15 / B-13", "Runde 5: Mappe in Hubert")],
          "fünf Lügen, fünf Beweise", "Wer zu früh das stärkste Beweisstück spielt, verliert Punkte."),
@@ -269,5 +269,5 @@ BAND2_TEXT = (
     "Dazu gibt es zwei Akten. Eine stammt aus dem Westen, die andere aus dem Archiv der Stasi. Jede erzählt nur die halbe "
     "Geschichte – und jede lügt an einer anderen Stelle.\n"
     "„Ihr kennt das Prinzip“, sagt Wendland. „Rot und Blau. Diesmal ist die Spur nur ein bisschen kälter.“")
-KONTAKT_MAIL = "E-MAIL-ADRESSE FOLGT"   # Platzhalter: Adresse unter dem Pseudonym, kein Klarname
+KONTAKT_MAIL = "ermittlungsfall@icloud.com"
 REZENSION_PFAD = "rezension.html"       # Weiterleitung auf GitHub Pages, Ziel nach Veröffentlichung eintragen

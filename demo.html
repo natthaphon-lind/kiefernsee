@@ -169,17 +169,17 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
     cap("rot","Seite 16, Akte R-1. Rot liest vor: „In der Kopfwunde stecken Holzsplitter – Lärche, mit grauer Lasur.“"); book(16); await view(R,"r1"); await sleep(2000); await scrollIn(R,"#v-r1 dd:nth-of-type(7)"); await sleep(4000);
     cap("blau","Seite 17, Akte B-1. Blau erzählt: Bei der Versammlung hatte Brandner eine rote Ledermappe mit dem Vorvertrag dabei."); await view(B,"b1"); await sleep(5000);
     cap("blau","Seite 19, Akte B-2, der Chat der Dauercamper: Marco hat am Donnerstag den Steg grau lasiert. Frage 1 klärt sich – die Splitter stammen vom Bootssteg!"); book(18); await view(B,"b2"); await sleep(6000);
-    cap("rot","Seite 18, Akte R-2: Auf der Fundliste fehlt die rote Mappe. Brieftasche mit 240 € und Handy sind noch da. Das ist Frage 3."); await view(R,"r2"); await sleep(5500);
+    cap("rot","Seite 18, Akte R-2: Auf der Fundliste fehlt die rote Mappe. Brieftasche, Handy und Laptop sind noch da. Was davon fehlt, hilft bei Frage 3 – aber was hatte er dabei? Das weiß nur Blau."); await view(R,"r2"); await sleep(5500);
     cap("rot","Seite 20, Akte R-3, Rundgangsprotokoll: Um 23:30 waren beide Tretboote angekettet, um 0:30 fehlte die „Chantal“."); book(20); await view(R,"r3"); await sleep(5500);
     cap("blau","Seite 21, Akte B-3: Blau spielt die Sprachnachricht vom Handy des Opfers ab. 23:41 Uhr – da lebte Brandner also noch."); await view(B,"b3"); await sleep(1200); await audio(B,"b3"); await sleep(1000);
     cap("rot","Seite 22, Akte R-4: Rita hat um 1:30 Uhr ein lautes Platschen gehört. War das die Tat?"); book(22); await view(R,"r4"); await sleep(5000);
     cap("blau","Seite 23, Akte B-4: Novas Story um 1:28 Uhr – ihr Hund Pepper springt vom Steg ins Wasser. Das Platschen war eine falsche Fährte!"); await view(B,"b4"); await sleep(1500); await scrollIn(B,"#v-b4 .frame:nth-of-type(2)"); await sleep(5000);
     cap("rot","Seite 24, Akte R-5: Wetterdaten und der Notruf von Rita um 6:44 Uhr. Der Südwestwind trieb das Boot ins Schilf."); book(24); await view(R,"r5"); await sleep(1500); await audio(R,"r5"); await sleep(1000);
-    cap("beide","Seite 27: Die beiden einigen sich und prüfen in der Web-App. Erster Versuch – bei Frage 3 tippen sie auf die Brieftasche."); book(26); await view(R,"code");
-    await pick(R,"#q1","3"); await pick(R,"#q2","2"); await pick(R,"#q3","2"); await submit(R,"#codeForm"); await sleep(1000); await scrollIn(R,"#codeMsg"); msgOk(R,"#codeMsg","bad"); await sleep(5000);
+    cap("beide","Seite 27: Die beiden einigen sich und prüfen in der Web-App. Frage 2 fragt nach dem engsten Zeitfenster: 23:41 (Blau) bis 0:30 (Rot). Bei Frage 3 tippen sie auf die Kamera – die steht ja auch nicht auf der Fundliste."); book(26); await view(R,"code");
+    await pick(R,"#q1","3"); await pick(R,"#q2","3"); await pick(R,"#q3","1"); await submit(R,"#codeForm"); await sleep(1000); await scrollIn(R,"#codeMsg"); msgOk(R,"#codeMsg","bad"); await sleep(5000);
     cap("blau","Falsch, 2 Punkte weg. Blau holt sich auf Seite 28 einen kleinen Tipp zu Frage 3 – das kostet 1 Punkt. Nur einer öffnet ihn und liest vor."); book(28); await view(B,"hints"); await sleep(800);
     var hb=doc(B).querySelectorAll("#hintBox button"); if(hb[6]){ into(B,hb[6]); await sleep(600); flash(hb[6]); await sleep(400); hb[6].click() } else fail("Hinweis-Knopf Akt 1 fehlt"); await sleep(5000);
-    cap("beide","„Vergleicht, was Brandner dabeihatte, mit der Fundliste.“ Klar: die rote Mappe! Zweiter Versuch …"); await pick(R,"#q3","4"); await submit(R,"#codeForm"); await sleep(1000); await scrollIn(R,"#codeMsg"); msgOk(R,"#codeMsg","ok"); await sleep(4500);
+    cap("beide","„Vergleicht, was Brandner dabeihatte, mit der Fundliste.“ Mike weiß aus B-1: Er hatte die rote Mappe unter dem Arm, von einer Kamera keine Spur. Zweiter Versuch …"); await pick(R,"#q3","4"); await submit(R,"#codeForm"); await sleep(1000); await scrollIn(R,"#codeMsg"); msgOk(R,"#codeMsg","ok"); await sleep(4500);
     cap("beide","Richtig! Bevor sie umblättern, versiegelt jeder geheim seinen Hauptverdacht."); await sleep(3500);
     await sealBoth(1,"2","3","Claudia","Mike");
     cap("beide","Erst jetzt geht es auf Seite 30 weiter: die Auflösung von Akt 1."); book(30); await sleep(5500);
@@ -258,8 +258,8 @@ main{gap:8px;padding:0 10px 10px;height:74vh}.phone .lab{font-size:11px;letter-s
     expect("Anklage nicht versiegelt",!el(R,"#ankDone").hidden);
     cap("rot","Seite 83: das Verhör. Angelika lügt fünfmal. Für jede Lüge legen die beiden das passende Beweisstück vor – per Aktenetikett oder Aktenzeichen.");
     await view(R,"verhoer"); await sleep(1000); await click(R,"#vhPlay"); await waitAudio(R,20000);
-    cap("rot","„I war de ganze Nacht ned am Steg.“ Claudia legt zu früh das stärkste Beweisstück vor: R-18. Angelika blockt – 1 Punkt weg.");
-    await type(R,"#vhIn","R-18"); await submit(R,"#vhForm"); await sleep(800); msgOk(R,"#vhResp","bad"); await scrollIn(R,"#vhResp"); await waitAudio(R,15000);
+    cap("rot","„I war de ganze Nacht ned am Steg.“ Claudia legt vorschnell R-17 vor, die Rechtsmedizin. Die beweist nicht, dass sie am Steg war – Angelika blockt, 1 Punkt weg.");
+    await type(R,"#vhIn","R-17"); await submit(R,"#vhForm"); await sleep(800); msgOk(R,"#vhResp","bad"); await scrollIn(R,"#vhResp"); await waitAudio(R,15000);
     var rounds=[["B-13","Mike dreht das Buch zu Claudia: B-13, das Standbild der Van-Kamera. Sie war doch am Steg."],
                 ["R-14","Runde 2: „Den Zettel konn a jeder gschriem hom.“ – R-14, der Abdruck aus ihrem eigenen Block."],
                 ["R-17","Runde 3: „Der is ausgrutscht.“ – R-17, die Rechtsmedizin: ein Stoß mit beiden Händen."],

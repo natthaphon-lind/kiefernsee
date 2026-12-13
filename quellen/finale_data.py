@@ -95,7 +95,7 @@ VERHOER_INTRO = ("Vernehmungsraum 2, Kriminalpolizei Seebrück. Dienstag, 14:00 
 # Runde: Aussage Angelika, akzeptierte Aktenzeichen, Reaktion bei richtigem Beweis, Tipp
 VERHOER = [
     ("I war de ganze Nacht ned am Steg. Nur ums Vorzelt umadum, maximal bis zu de Mülltonna. I hob doch an Hubert gsuacht. Mehr ned.",
-     ["B-13", "B-14"],
+     ["B-13", "B-14", "R-18"],
      "(Sie schaut auf das Beweisstück. Ihre Hände rutschen von der Handtasche.) Des … des konn a jeder sei.",
      "Zeigt ihr, dass sie um Mitternacht unterwegs zum Steg war – oder dass der Steg an ihr klebt."),
     ("Und an Zettl? Den konn a jeder gschriem hom. De Blöck san doch bei der Versammlung auf alle Tisch gleng.",

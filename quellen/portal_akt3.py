@@ -62,7 +62,7 @@ S["b14"] = card("b14", "B-14 · Spurensicherung Seebrück", "Durchsuchung zweier
 
 S["b15"] = card("b15", "B-15 · Kriminaltechnik Seebrück, Montag, 28.09.", "Das Handy von Angelika Wohlfahrt",
                 f"<p>{E(A.HANDY_INTRO)}</p>"
-                '<div class="phone lock"><div class="lockclock">00:41</div><div class="small" style="color:#cde">PIN eingeben</div>'
+                '<div class="phone lock"><div class="lockclock">10:41</div><div class="small" style="color:#cde">PIN eingeben</div>'
                 '<div id="pinDots" class="pindots"></div><div class="keys" id="pinKeys"></div>'
                 '<div class="hrow" style="justify-content:center"><button type="button" id="pinDel" class="ghost">⌫</button></div></div>'
                 '<div id="pinMsg" class="msg" hidden></div>'
@@ -186,12 +186,12 @@ JS = r'''<script>
   if(getP().kasse){ unlockTile("r15") }
 
   // ---------- Van-Kamera (B-13): echte Nachtsicht-Clips (video/b13-clipN.mp4, Uhrzeit eingebrannt) ----------
-  var CL='''+json.dumps([list(x) for x in A.CAM_CLIPS], ensure_ascii=False)+r''', cv=$("camVid");
+  var CL='''+json.dumps([list(x) for x in A.CAM_CLIPS], ensure_ascii=False)+r''', camV=$("camVid");
   function play(i){
     document.querySelectorAll(".clip").forEach(function(b){ b.setAttribute("aria-pressed", +b.getAttribute("data-clip")===i?"true":"false") });
     $("camCap").textContent="CAM1 "+CL[i][0]+" · "+CL[i][1];
-    cv.src="video/b13-clip"+(i+1)+".mp4"; cv.currentTime=0; var pr=cv.play(); if(pr&&pr.catch) pr.catch(function(){}) }
-  cv.addEventListener("click",function(){ if(cv.src){ if(cv.paused){ if(cv.ended) cv.currentTime=0; cv.play() } else cv.pause() } });
+    camV.src="video/b13-clip"+(i+1)+".mp4"; camV.currentTime=0; var pr=camV.play(); if(pr&&pr.catch) pr.catch(function(){}) }
+  camV.addEventListener("click",function(){ if(camV.src){ if(camV.paused){ if(camV.ended) camV.currentTime=0; camV.play() } else camV.pause() } });
   document.querySelectorAll(".clip").forEach(function(b){ b.addEventListener("click",function(){ play(+b.getAttribute("data-clip")) }) });
   var camBad=0;
   function camOpen(){ unlockTile("b13"); $("camOpen").hidden=false; $("camForm").hidden=true; $("camMsg").hidden=true }

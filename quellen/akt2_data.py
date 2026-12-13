@@ -21,8 +21,8 @@ DATE_LINE = "Sonntag, 27. September"
 
 LAGEBERICHT = (
     "Liebe Kollegin, lieber Kollege,\n"
-    "gute Arbeit gestern. Wir wissen jetzt: Holger Brandner wurde zwischen 23:30 und 0:30 Uhr am Bootssteg "
-    "mit dem Kopf auf die Stegkante aufgeschlagen und ist ertrunken. Seine rote Mappe mit dem Vorvertrag ist verschwunden, "
+    "gute Arbeit gestern. Wir wissen jetzt: Holger Brandner ist zwischen 23:41 und 0:30 Uhr am Bootssteg "
+    "mit dem Kopf auf die Stegkante aufgeschlagen und ertrunken. Seine rote Mappe mit dem Vorvertrag ist verschwunden, "
     "und jemand hat das Boot losgemacht. Ein einfacher Unfall war das nicht.\n"
     "Seit gestern Nachmittag haben wir vernommen, durchsucht und getaucht. Ich habe euch alles kopiert. "
     "Drei Dinge lassen mich nicht los: Wie ist das Kettenschloss aufgegangen, ohne aufgebrochen zu werden? "
@@ -36,14 +36,14 @@ Q = [("Frage 1", "Womit wurde das Kettenschloss am Steg geöffnet?",
       ["mit einem Bolzenschneider aufgebrochen", "gar nicht – es war nie abgeschlossen",
        "mit einem Schlüssel, den Brandner bei sich trug", "mit dem Bootsschlüssel aus dem Schlüsselkasten"]),
      ("Frage 2", "Was wollte jemand Brandner zeigen, das „den Preis drückt“?",
-      ["alte Ölfässer, die im Schilf versenkt wurden", "Baumängel an den Mietchalets",
-       "ein höheres Kaufangebot einer anderen Firma", "seltene Vögel, die im Schilf brüten"]),
+      ["alte Ölfässer im Schilf – sie liegen heute noch dort", "alte Ölfässer im Schilf – sie wurden längst geborgen",
+       "Baumängel an den Mietchalets", "ein höheres Kaufangebot einer anderen Firma"]),
      ("Frage 3", "Wer hat bei der Vernehmung gelogen? (Es können mehrere sein.)",
       ["nur Marco Lenz", "Marco Lenz und Sven Ruppert", "Marco Lenz und Mark Böttcher", "Mark Böttcher und Siggi Kowalski"])]
 RIGHT = (4, 1, 3)
 WRONG = ["Frage 1 passt noch nicht. Das Schloss war nicht beschädigt, und um 23:30 Uhr war es noch zu. "
          "Wer kam an einen Schlüssel – und wann?",
-         "Frage 1 stimmt. Frage 2 passt noch nicht. Was steht im alten Gutachten aus dem Archiv – und was haben die Taucher gefunden?",
+         "Frage 1 stimmt. Frage 2 passt noch nicht. Das Gutachten ist von 1996. Liegen die Fässer heute noch dort? Das weiß nur der Taucherbericht (R-10).",
          "Frage 1 und 2 stimmen. Frage 3 passt noch nicht. Prüft jede Angabe zur Nacht gegen einen Beleg aus der anderen Akte. "
          "Wer sagt, wo er war – und was beweist das Gegenteil?"]
 RIGHT_MSG = ("Richtig! Jemand hat um 23:09 Uhr mit dem Code den Bootsschlüssel aus dem Schlüsselkasten geholt. "
@@ -58,7 +58,7 @@ HINTS = [
     ("Frage 2 · Der Preis",
      "Akte Blau hat ein altes Gutachten aus dem Archiv der Rezeption (B-6). Was steht darin über den Uferbereich?",
      "Die Karte von 1996 (B-7) zeigt, wo das Fasslager war. Akte Rot öffnet damit den Taucherbericht (R-10).",
-     "Antwort 1: alte Ölfässer im Schilf. Die Taucher haben sie gefunden – eine Sanierung hätte den Preis stark gedrückt."),
+     "Antwort 1: alte Ölfässer im Schilf, und sie liegen heute noch dort. Das Gutachten (B-6) sagt, dass sie 1994/95 versenkt wurden, der Taucherbericht (R-10), dass sie nie geborgen wurden. Eine Sanierung hätte den Preis stark gedrückt."),
     ("Frage 3 · Die Lüge",
      "Prüft jede Angabe zur Nacht: Wer sagt, wo er war? Gibt es in der anderen Akte einen Beleg dafür oder dagegen? Es kann mehr als einen Lügner geben.",
      "Akte Blau hat Novas Direktnachrichten (B-9) und den Kassenbon der Seeklause (B-12). Legt sie neben die Vernehmungen R-6 und R-7.",
@@ -176,8 +176,8 @@ SIGGI = [
 ]
 
 # ---------------- AKTE BLAU ----------------
-GUTACHTEN_HEAD = ("Gefunden am Samstag im Archiv der Rezeption, Karton „Vater, 1990–1999“, mit Klebeband verschlossen, "
-                  "dick verstaubt.")
+GUTACHTEN_HEAD = ("Gefunden am Samstag im Archiv der Rezeption, Karton „Vater, 1990–1999“, dick verstaubt, "
+                  "aber mit auffällig frischem Klebeband verschlossen.")
 GUTACHTEN = [
     ("Titel", "Bodengutachten Campingplatz am Kiefernsee"),
     ("Auftraggeber", "Werner Böttcher (Eigentümer)"),

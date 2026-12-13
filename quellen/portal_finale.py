@@ -105,9 +105,11 @@ def js(suspects, portal):
   $("ankYes").addEventListener("click",function(){ S.ank={}; ANK.forEach(function(a){ S.ank[a[0]]=+$("an_"+a[0]).value }); save(); $("ankAsk").hidden=true; ankRender(); vhRender() });
 
   // ---------- Verhör ----------
+  var VHW0=null;
   function vhRender(){
+    if(VHW0===null) VHW0=$("vhWait").innerHTML;
     var ok=!!S.ank&&role()==="rot"; $("vhWait").hidden=ok||S.done; $("vhRun").hidden=!ok||S.done; $("vhEnd").hidden=!S.done;
-    if(role()!=="rot"&&!S.done){ $("vhWait").hidden=false; $("vhWait").textContent="Das Verhör führt Akte Rot auf dem eigenen Handy. Haltet eure Akten bereit – Akte Rot scannt das Aktenetikett." }
+    if(role()!=="rot"&&!S.done){ $("vhWait").hidden=false; $("vhWait").textContent="Das Verhör führt Akte Rot auf dem eigenen Handy. Haltet eure Akten bereit – Akte Rot scannt das Aktenetikett." } else { $("vhWait").innerHTML=VHW0 }
     if(ok&&!S.done){ var r=VH[S.round]; $("vhRound").textContent="Runde "+(S.round+1)+" von "+VH.length+" · Fehler bisher: "+S.bad; $("vhSay").textContent="„"+r[0]+"“"; $("vhTip").disabled=!!S.tips[S.round] }
   }
   var AU=new Audio(); AU.preload="none";
