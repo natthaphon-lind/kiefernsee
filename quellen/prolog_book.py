@@ -21,7 +21,11 @@ Am nächsten Morgen um 6:42 Uhr radelt Rita Schäfer mit ihren Brötchen am Ufer
 
 FOTO = "prolog_camping.jpg"   # ChatGPT, 13.12., ohne Steg/Schrift/Zwerge
 IMG_W, IMG_H = 1536, 1024
-SCHLUSS = "Ab jetzt seid ihr dran. Blättert um: Hauptkommissarin Wendland hat euren ersten Auftrag."
+SCHLUSS = "Ab jetzt seid ihr dran."
+ANRUF_TITEL = "Euer Handy klingelt."
+ANRUF_TEXT = ("Ihr seid auf dem Weg zum Kiefernsee, da ruft Hauptkommissarin Wendland an. "
+              "Scannt den Code und hört gemeinsam zu. Danach blättert ihr um: Dort liegt euer erster Auftrag.")
+ANRUF_KLEIN = "Web-App: Anruf Wendland  ·  ca. 40 Sekunden"
 
 
 def build(B):
@@ -38,8 +42,20 @@ def build(B):
     # rechte Seite: Fortsetzung
     y = B.H - B.MT - 10
     y = B.text(B.ML, y, bw, TEXT_RECHTS, "Serif", 11, 15.8, gap=7.5)
-    bh = 40
+    # Schlusskasten mit QR: Anruf von Wendland (Audio in der Web-App, #anruf)
+    qs = 100
+    bh = 150
+    top = y - 4
     c.setFillColorRGB(0.99, 0.95, 0.85); c.setStrokeColorRGB(0.85, 0.65, 0.2); c.setLineWidth(0.8)
-    c.roundRect(B.ML, y - bh - 4, bw, bh, 5, fill=1, stroke=1); c.setFillGray(0)
-    c.setFont("SansB", 10.5); c.drawCentredString(B.W / 2, y - 4 - bh / 2 - 4, SCHLUSS)
+    c.roundRect(B.ML, top - bh, bw, bh, 5, fill=1, stroke=1); c.setFillGray(0)
+    qx = B.ML + bw - qs - 22
+    B.qr(qx, top - 18 - qs, qs, B.PORTAL + "#anruf", "portal")
+    tx = B.ML + 18; tw = qx - tx - 26
+    ty = top - 28
+    c.setFont("SansB", 10.5); c.drawString(tx, ty, SCHLUSS)
+    ty -= 24
+    c.setFont("SansB", 14); c.drawString(tx, ty, ANRUF_TITEL)
+    ty -= 22
+    ty = B.text(tx, ty, tw, ANRUF_TEXT, "Serif", 10.5, 15, gap=0)
+    c.setFont("Sans", 8); c.setFillGray(0.35); c.drawString(tx, top - bh + 14, ANRUF_KLEIN); c.setFillGray(0)
     B.new_page()

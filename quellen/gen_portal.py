@@ -145,12 +145,24 @@ S["plan"] = card("plan", "Luftbild der Polizeidrohne, Samstag, 26.09., nach der 
                    'Die Wetterstation hängt an der Gaststätte Seeklause. Die „Chantal“ liegt auf dem Bild schon wieder am Steg.</p>', "alle")
 cast = "".join(f'<li><b>{E(n)}</b> <span class="small">{a} Jahre</span><p>{E(d)}</p></li>' for n, a, d in B.CAST)
 S["cast"] = card("cast", "Personenregister zum Fall", "Wer ist wer am Kiefernsee?", f'<ul class="cast">{cast}</ul>', "alle")
+WENDLAND_ANRUF = ("Guten Morgen, Sie beide. Wendland hier. Sie sind gleich am Kiefernsee. Meinen Brief haben Sie gelesen, "
+                  "also nur das Wichtigste fürs Ankommen. Der Fundort ist abgesperrt, die Dauercamper sollen auf ihren Parzellen bleiben. "
+                  "Die Leute sind aufgewühlt. Manche reden zu viel, manche gar nicht. Glauben Sie keinem auf Anhieb – auch nicht den Netten. "
+                  "Rot, Sie halten sich an das, was meine Spurensicherung gefunden hat. Blau, Sie hören sich auf dem Platz um. "
+                  "Und bevor Sie mir irgendwas melden, gleichen Sie ab, was Sie beide haben. "
+                  "Ich will keine Theorie hören, sondern eine Nacht, die lückenlos aufgeht. "
+                  "Und denken Sie dran: Bauch verdächtigt. Kopf beweist. Bis später. Wendland.")
+S["anruf"] = card("anruf", "Samstag, 26.09., morgens · auf dem Weg zum Kiefernsee", "Anruf von Hauptkommissarin Wendland",
+                  '<p>Euer Handy klingelt. Hört gemeinsam zu, danach geht es im Buch mit eurem ersten Auftrag weiter.</p>'
+                  '<div class="voice"><span class="mono small">Eingehender Anruf · EKHK\'in J. Wendland · 0:40</span>'
+                  '<audio controls preload="metadata" src="audio/wendland-akt1.mp3">Euer Browser kann die Aufnahme nicht abspielen.</audio></div>'
+                  f'<details class="voice"><summary>Abschrift anzeigen</summary><p>{E(WENDLAND_ANRUF)}</p></details>', "alle")
 
 ROT_NAV = [("r1", "R-1", "Bericht zum Leichenfund"), ("r2", "R-2", "Asservatenverzeichnis"), ("r3", "R-3", "Rundgangsprotokoll"),
            ("r4", "R-4", "Vernehmung Rita Schäfer"), ("r5", "R-5", "Wetterdaten und Notruf")]
 BLAU_NAV = [("b1", "B-1", "Protokoll der Versammlung"), ("b2", "B-2", "Chat der Dauercamper"), ("b3", "B-3", "Sprachnachricht"),
             ("b4", "B-4", "Novas Story"), ("b5", "B-5", "Schwarzes Brett")]
-ALL_NAV = [("uebcode", "Übungsfall", "Der Fall Gartenzwerg"), ("plan", "Lageplan", "Luftbild"), ("cast", "Personen", "Wer ist wer"), ("code", "Akt 1 lösen", "Antworten prüfen"),
+ALL_NAV = [("uebcode", "Übungsfall", "Der Fall Gartenzwerg"), ("anruf", "Anruf Wendland", "Start Akt 1"), ("plan", "Lageplan", "Luftbild"), ("cast", "Personen", "Wer ist wer"), ("code", "Akt 1 lösen", "Antworten prüfen"),
            ("hints", "Hinweise Akt 1", "Hilfe in drei Stufen"), ("akt", "Akt abschließen", "Verdacht versiegeln"),
            *PB.NAV, *PFB.NAV,
            ("ausweis", "Mein Ausweis", "Dienstgrad und Dienstnummer"), ("neu", "Neues Spiel", "Spielstand löschen")]
@@ -417,7 +429,7 @@ page = f'''<!doctype html>
 <div data-akt2 hidden><div class="navlab">Für beide · Akt 2</div><nav class="menu" aria-label="Gemeinsam, Akt 2">{nav(PA2.ALL_NAV2, "alle")}</nav></div>
 <div data-akt3 hidden><div class="navlab">Für beide · Akt 3</div><nav class="menu" aria-label="Gemeinsam, Akt 3">{nav(PA3.ALL_NAV3, "alle")}</nav></div>
 <div data-akt4 hidden><div class="navlab">Finale · Für beide</div><nav class="menu" aria-label="Gemeinsam, Finale">{nav(PF.ALL_NAV4, "alle")}</nav></div></div>
-{"".join(S[k] for k in ["r1","r2","r3","r4","r5","b1","b2","b3","b4","b5","plan","cast"])}
+{"".join(S[k] for k in ["r1","r2","r3","r4","r5","b1","b2","b3","b4","b5","anruf","plan","cast"])}
 {CODE}
 {"".join(PA2.S.values())}
 {PA2.CODE2}
