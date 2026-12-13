@@ -338,7 +338,7 @@ JS = r'''<script>
     var code=(a[0]-1)*16+(a[1]-1)*4+a[2];
     for(var i=0;i<3;i++){ if(a[i]!==RIGHT[i]){ if(window.__kgame) window.__kgame.wrong(); m.className="msg bad"; m.textContent="Hauptkommissarin Wendland schüttelt den Kopf. "+WRONG[i]+" (−2 Punkte)"; return } }
     if(window.__kgame) window.__kgame.right();
-    m.className="msg ok"; m.textContent="Richtig! Brandner ist zwischen 23:41 und 0:30 Uhr am Bootssteg mit dem Kopf auf die Stegkante aufgeschlagen und ertrunken. Die rote Mappe ist verschwunden. Bevor ihr die Auflösung lest: Jeder versiegelt jetzt unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Dann geht es im Buch auf Seite 30 weiter.";
+    m.className="msg ok"; m.textContent="Richtig! Brandner ist zwischen 23:41 und 0:30 Uhr am Bootssteg mit dem Kopf auf die Stegkante aufgeschlagen und ertrunken. Die rote Mappe ist verschwunden. Bevor ihr die Auflösung lest: Jeder versiegelt jetzt unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Dann geht es im Buch auf Seite 32 weiter.";
   });
   var H=[
     ["Frage 1 · Der Ort","Schaut genau, was in der Kopfwunde gefunden wurde. Wo auf dem Platz gibt es genau dieses Material?","Das Tretboot ist aus Kunststoff. Akte Blau weiß, welches Holz in dieser Woche grau gestrichen wurde.","Antwort 3: der Bootssteg. Die grau lasierten Lärchensplitter stammen vom frisch gestrichenen Steg."],

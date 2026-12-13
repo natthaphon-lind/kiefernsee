@@ -147,7 +147,7 @@ def game_js(suspects, portal):
     if(r==="rot"){
       for(var a=1;a<=MAXACT;a++){ var b=G.blue[a]; if(!b) continue; var p=pts(a,b.d); run+=p;
         lines.push("🔒 Akt "+a+": Verdacht von "+esc(who("Blau",b.n))+" gespeichert. Abzüge: "+esc(myName()||"Rot")+" "+ded(a)+", "+esc(b.n||"Blau")+" "+b.d+" · <b>"+p+" von "+START+" Punkten</b>") }
-      if(G.blue[ACT]) lines.push(s?(ACT<MAXACT?"Beide Verdachte für Akt "+ACT+" sind versiegelt. Weiter geht es mit Akt "+(ACT+1)+" – die neuen Akten sind jetzt offen.":"Beide Verdachte sind versiegelt. Die Siegel öffnen sich nach dem Verhör. Weiter geht es im Buch mit dem Finale ab Seite 75 – „Die Anklage“ ist jetzt offen."):"Jetzt noch deinen eigenen Verdacht oben versiegeln.");
+      if(G.blue[ACT]) lines.push(s?(ACT<MAXACT?"Beide Verdachte für Akt "+ACT+" sind versiegelt. Weiter geht es mit Akt "+(ACT+1)+" – die neuen Akten sind jetzt offen.":"Beide Verdachte sind versiegelt. Die Siegel öffnen sich nach dem Verhör. Weiter geht es im Buch mit dem Finale ab Seite 77 – „Die Anklage“ ist jetzt offen."):"Jetzt noch deinen eigenen Verdacht oben versiegeln.");
       else if(s) lines.push("Jetzt den QR-Code von Akte Blau für Akt "+ACT+" scannen.");
       else if(ACT>1&&G.blue[ACT-1]) lines.push("Akt "+(ACT-1)+" ist abgeschlossen. Weiter geht es mit Akt "+ACT+" – die neuen Akten sind offen.");
     }

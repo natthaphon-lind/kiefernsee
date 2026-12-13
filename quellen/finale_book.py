@@ -1,4 +1,4 @@
-"""Buchseiten für das Finale „Die Anklage“ (Seite 75–100)."""
+"""Buchseiten für das Finale „Die Anklage“ (Seite 77–102)."""
 import re
 from reportlab.lib.utils import simpleSplit
 import finale_data as F
@@ -55,7 +55,7 @@ def ablauf():
     steps = [
         ("1", "Die letzten Akten", "Lest R-18 und R-19 (Rot) sowie B-18 und B-19 (Blau) und erzählt euch, was drinsteht. "
          "Danach gibt es keine neuen Spuren mehr."),
-        ("2", "Die Anklage", "Füllt gemeinsam die Anklageschrift auf Seite 82 aus: Wer, wie, warum – und die Bonusfrage. "
+        ("2", "Die Anklage", "Füllt gemeinsam die Anklageschrift auf Seite 84 aus: Wer, wie, warum – und die Bonusfrage. "
          "Dann versiegelt Akte Rot die Anklage in der Web-App. Ab jetzt lässt sie sich nicht mehr ändern."),
         ("3", "Das Verhör", "Angelika Wohlfahrt lügt fünfmal. Jedes Mal legt ihr das passende Beweisstück vor: Akte Rot scannt in "
          "der Web-App das Aktenetikett unten rechts auf der Akte. Steckt das Beweisstück in Akte Blau, dreht Akte Blau das Buch "
@@ -74,7 +74,7 @@ def ablauf():
     c.setFillColorRGB(0.99, 0.95, 0.85); c.roundRect(B.ML, y - 84, B.W - B.ML - B.MR, 84, 6, fill=1, stroke=0); c.setFillGray(0)
     c.setFont("SansB", 11.5); c.drawString(B.ML + 14, y - 22, "Die Kamera klappt nicht?")
     B.text(B.ML + 14, y - 40, B.W - B.ML - B.MR - 28,
-           "Ihr könnt das Aktenzeichen auch eintippen, zum Beispiel „R-14“. Die Liste aller Akten steht auf der nächsten Seite, alle Etiketten zum Scannen auf Seite 84 und 85.",
+           "Ihr könnt das Aktenzeichen auch eintippen, zum Beispiel „R-14“. Die Liste aller Akten steht auf der nächsten Seite, alle Etiketten zum Scannen auf Seite 86 und 87.",
            "Serif", 10.3, 14.4)
     B.new_page()
 
@@ -191,9 +191,9 @@ def verhoer():
     for i, t in enumerate(["Akte Rot öffnet in der Web-App „Verhör“ (oder scannt den Code). Lest Angelikas Aussage laut vor.",
                            "Überlegt gemeinsam: Welche Akte widerlegt genau diese Aussage?",
                            "Akte Rot tippt auf „Aktenetikett scannen“ und hält die Kamera auf das Etikett unten rechts auf der Akte "
-                           "oder in der Asservatenkammer (Seite 84 | 85). Oder tippt das Aktenzeichen ein.",
+                           "oder in der Asservatenkammer (Seite 86 | 87). Oder tippt das Aktenzeichen ein.",
                            "Richtig: Angelika gibt nach, die nächste Runde beginnt. Falsch: Sie blockt, −1 Punkt. Pro Runde gibt es einen Tipp für 1 Punkt.",
-                           "Nach fünf Runden kommt das Geständnis. Die Asservatenkammer (Seite 84 | 85) dürft ihr jederzeit nutzen, die Auflösung ab Seite 86 lest ihr erst danach."], 1):
+                           "Nach fünf Runden kommt das Geständnis. Die Asservatenkammer (Seite 86 | 87) dürft ihr jederzeit nutzen, die Auflösung ab Seite 88 lest ihr erst danach."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(B.ML + 18, yy, f"{i}.")
         yy = B.text(B.ML + 36, yy, bw - 36 - 160, t, "Serif", 10.4, 14.2, gray=1, gap=5)
     c.setFillGray(0)
@@ -299,7 +299,7 @@ def build(mod):
     anklage(); verhoer()         # 82 | 83
     import extra_book as EB
     EB.asservatenkammer()        # 84 | 85
-    aufloesung1(); morgenfoto()  # 86 | 87  (STOPP steht unten auf S. 85)
+    aufloesung1(); morgenfoto()  # 86 | 87  (STOPP steht unten auf S. 87)
     aufloesung2()                # 88
     wertung(); epilog()          # 89 | 90
     EB.zeitung(); EB.dienstbuch()  # 91 | 92

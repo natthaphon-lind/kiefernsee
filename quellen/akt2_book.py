@@ -1,4 +1,4 @@
-"""Buchseiten für Akt 2 „Wer lügt?“ (Seite 31–52). Nutzt die Helfer aus build_farbe."""
+"""Buchseiten für Akt 2 „Wer lügt?“ (Seite 33–54). Nutzt die Helfer aus build_farbe."""
 import random
 from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics
@@ -92,7 +92,7 @@ def opener():
 def task():
     y = B.doc_head("AKT 2  ·  FÜR BEIDE", "Wer lügt?", "Euer Auftrag für Akt 2")
     y = B.text(B.ML, y, B.W - B.ML - B.MR,
-               "Blättert wie in Akt 1 durch die Akten (Seite 34 bis 47): links Rot, rechts Blau. Neu sind die versiegelten "
+               "Blättert wie in Akt 1 durch die Akten (Seite 36 bis 49): links Rot, rechts Blau. Neu sind die versiegelten "
                "Akten – ihr öffnet sie in der Web-App mit einem Rätsel. Dafür braucht ihr fast immer eine Spur vom anderen.",
                "Serif", 10.6, 15) - 6
     for (k, qq, opts) in A.Q:
@@ -104,7 +104,7 @@ def task():
         c.setFont("SansB", fs); c.drawString(B.ML + 80, y - 24, qq)
         y -= bh + 12
     B.text(B.ML, y - 4, B.W - B.ML - B.MR,
-           "Ermittelt erst, dann entscheidet: Die Antwortmöglichkeiten stehen auf Seite 49. Schlagt sie erst auf, wenn ihr eine "
+           "Ermittelt erst, dann entscheidet: Die Antwortmöglichkeiten stehen auf Seite 51. Schlagt sie erst auf, wenn ihr eine "
            "eigene Theorie habt. Dort prüft ihr in der Web-App und versiegelt euren Verdacht. Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
     B.new_page()
 
@@ -419,7 +419,7 @@ def solve():
     yy = y - 70
     for i, t in enumerate(["Einigt euch auf je eine Antwort.",
                            "Einer von euch öffnet in der Web-App „Akt 2 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht. Jeder Fehlversuch kostet 2 Punkte.",
-                           "Bei „Richtig!“ versiegelt jeder unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Erst dann geht es auf Seite 52 weiter."], 1):
+                           "Bei „Richtig!“ versiegelt jeder unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Erst dann geht es auf Seite 54 weiter."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(B.ML + 18, yy, f"{i}.")
         yy = B.text(B.ML + 36, yy, bw - 36 - 160, t, "Serif", 10.6, 14.6, gray=1, gap=5)
     c.setFillGray(0)

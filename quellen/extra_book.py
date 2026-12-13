@@ -402,12 +402,12 @@ def nochmal():
 
 def vorschau():
     bw = B.W - B.ML - B.MR
-    # Seite 99: Epilog an die Leser (Vorschau Band 2 vorerst raus, Harry 12.12.)
+    # Seite 101: Epilog an die Leser (Vorschau Band 2 vorerst raus, Harry 12.12.)
     y = B.doc_head(*X.LESER_HEAD)
     y = B.text(B.ML, y, bw, X.LESER_TEXT, "Serif", 11.4, 16.6, gap=9)
     B.fc(B.INK); c.setFont("SerifBI", 18); c.drawString(B.ML, y - 8, X.LESER_NAME); c.setFillGray(0)
     B.new_page()
-    # Seite 100: Dienstnummer, Rezension, Kontakt
+    # Seite 102: Dienstnummer, Rezension, Kontakt
     y = B.doc_head("BIS ZUM NÄCHSTEN FALL", "Euer Ausweis zählt weiter", "Sterne, Dienstgrad, Dienstnummer")
     y = B.text(B.ML, y, bw, X.VORSCHAU_NOTE, "Serif", 10.8, 15.4) - 16
     for lab in ["Akte Rot · Dienstnummer", "Akte Blau · Dienstnummer"]:

@@ -44,7 +44,7 @@ RIGHT_MSG = ("Richtig! Angelika Wohlfahrt war am Steg. Alle anderen sind für 23
              "Lest jetzt die Auflösung von Akt 3 im Buch.")
 HINTS = [
     ("Frage 1 · Am Steg",
-     "Füllt den Zeitstrahl (Seite 70). Für jede Person gibt es mindestens einen Beleg mit Uhrzeit: Kamera, Kontrollgerät, Kasse, Chat.",
+     "Füllt den Zeitstrahl (Seite 72). Für jede Person gibt es mindestens einen Beleg mit Uhrzeit: Kamera, Kontrollgerät, Kasse, Chat.",
      "Marco und Nova: Van-Kamera (B-13). Sven: Kontrollgerät (R-13). Böttcher: Sven um 23:58 und die Kasse (R-15). Rita: ihre Clogs (B-14) und ihr Armband (B-17, Nachtrag 2). Wer bleibt übrig?",
      "Antwort 2: Angelika Wohlfahrt. Sie ist um 23:48 Uhr Richtung Steg gelaufen und um 0:11 Uhr zurück. In ihren Clogs steckt graue Lasur vom Steg."),
     ("Frage 2 · Die Mappe",
