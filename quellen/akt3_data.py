@@ -84,7 +84,7 @@ SVEN = [
     ("A", "Nee. Ich war ja an der Schranke und auf der Zeltwiese. Von dort sieht man den Weg zum Steg nicht."),
 ]
 
-BLOCK_INTRO = ("Asservat 14: Notizblock der Interessengemeinschaft, gefunden am Montag im Vorzelt von Parzelle 7. Kariert, "
+BLOCK_INTRO = ("Asservat 14: Notizblock der Interessengemeinschaft, sichergestellt bei den Durchsuchungen am Montag (wo genau, steht im Protokoll von Akte Blau). Kariert, "
                "grüner Kopf. Die oberen Blätter sind abgerissen, das oberste übrige Blatt ist leer.")
 BLOCK_KT = ("Kriminaltechnik: Wer fest schreibt, drückt die Schrift ins Blatt darunter. Wir haben das Blatt mit rotem Kontrastpulver "
             "bestäubt. Mit bloßem Auge erkennt ihr kaum mehr als Flecken. Der Spurenscanner in der Web-App filtert das Rot heraus.")
