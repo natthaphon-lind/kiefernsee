@@ -99,7 +99,7 @@ VERHOER = [
      "(Sie schaut auf das Beweisstück. Ihre Hände rutschen von der Handtasche.) Des … des konn a jeder sei.",
      "Zeigt ihr, dass sie um Mitternacht unterwegs zum Steg war – oder dass der Steg an ihr klebt."),
     ("Und an Zettl? Den konn a jeder gschriem hom. De Blöck san doch bei der Versammlung auf alle Tisch gleng.",
-     ["R-14"],
+     ["R-14", "B-14"],
      "(Lange Pause.) Aus mein Block. Jo mei. I schreib hoit vui.",
      "Woher stammt der Zettel genau? Es gibt einen Block, in dem er noch steckt."),
     ("I hob den Mo ned ogfasst. Der is ausgrutscht, auf der nassn Farb. Des war doch ois no ned trucka.",

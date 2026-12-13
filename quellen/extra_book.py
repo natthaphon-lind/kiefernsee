@@ -44,7 +44,7 @@ def ue_intro():
     y -= 4
     c.setFillColorRGB(0.99, 0.95, 0.85); c.roundRect(B.ML, y - 64, bw, 64, 6, fill=1, stroke=0); c.setFillGray(0)
     c.setFont("SansB", 11); c.drawString(B.ML + 14, y - 22, "Ihr kennt das schon?")
-    B.text(B.ML + 14, y - 40, bw - 28, "Dann überspringt den Übungsfall und startet direkt mit Akt 1 auf Seite 12.",
+    B.text(B.ML + 14, y - 40, bw - 28, "Dann überspringt den Übungsfall und startet direkt mit dem Prolog auf Seite 12.",
            "Serif", 10.4, 14)
     B.new_page()
 
@@ -183,7 +183,7 @@ def ue_learn():
     y -= 20
     B.fc(B.ROT); c.roundRect(B.ML, y - 120, bw, 120, 8, fill=1, stroke=0)
     c.setFillGray(1); c.setFont("SansB", 22); c.drawCentredString(B.W / 2, y - 52, "Jetzt wird es ernst.")
-    c.setFont("Serif", 12); c.drawCentredString(B.W / 2, y - 78, "Blättert um: Akt 1 beginnt.")
+    c.setFont("Serif", 12); c.drawCentredString(B.W / 2, y - 78, "Blättert um: Der Fall beginnt.")
     c.setFillGray(0)
     B.new_page()
 
