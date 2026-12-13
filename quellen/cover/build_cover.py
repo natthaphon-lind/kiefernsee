@@ -1,12 +1,12 @@
 """Gesamtcover (Rückseite + Rücken + Vorderseite) für KDP-Taschenbuch.
 
-Ermittlungsfall Campingplatz · 8,5 x 11 in · 100 Seiten · Standardfarbe (0,002252 in/Seite)
+Ermittlungsfall Campingplatz · 8,5 x 11 in · 102 Seiten · Standardfarbe (0,002252 in/Seite)
 Aufruf: python3 build_cover.py <arbeitsordner> <ausgabe.pdf>   (GUIDES=1 zeichnet Hilfslinien)
 
 Arbeitsordner braucht:
   cover_v2_x4.png   Vorderseite, mit upscale.py (Real-ESRGAN x4plus, ncnn/CPU) aus cover_v2.jpg (1082x1400) hochskaliert
   (app_screen.png liegt neben diesem Skript, neu erzeugen mit: node app_screenshot.js ../../index.html app_screen.png)
-  sp-020.png, sp-021.png   Buchseiten 20/21 als Beispiel-Doppelseite (pdftoppm -f 20 -l 21 -r 150 -png <Innenteil.pdf> sp)
+  sp-022.png, sp-023.png   Buchseiten 22/23 als Beispiel-Doppelseite (pdftoppm -f 22 -l 23 -r 150 -png <Innenteil.pdf> sp)
 Bei neuer Seitenzahl PAGES anpassen: Rücken = Seiten x 0,002252 in.
 """
 import os, sys
@@ -21,7 +21,7 @@ OUT = sys.argv[2]
 FONTS = os.environ.get("KIEF_FONTS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts")).rstrip("/") + "/"
 
 # ---------- Maße (Zoll) ----------
-PAGES = 100
+PAGES = 102
 PAPER = 0.002252            # KDP Standardfarbe
 TRIM_W, TRIM_H = 8.5, 11.0
 BLEED = 0.125
@@ -199,7 +199,7 @@ y -= 16
 sp_h = 3.0 * IN
 pw = sp_h * 8.5 / 11
 px = L
-for i, f in enumerate(["sp-020.png", "sp-021.png"]):
+for i, f in enumerate(["sp-022.png", "sp-023.png"]):
     im = Image.open(WORK + f)
     bpx = round(im.width * BLEED / (TRIM_W + BLEED))      # Beschnitt abschneiden
     bpy = round(im.height * BLEED / FULL_H)

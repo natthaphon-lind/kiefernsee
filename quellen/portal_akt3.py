@@ -16,7 +16,7 @@ S["r13"] = card("r13", "R-13 · Sicherheitsdienst Ruppert · Auslesung Montag, 2
 
 S["r14"] = card("r14", "R-14 · Asservat 14 · Kriminaltechnik, Montag, 28.09.", "Der Spurenscanner",
                 f"<p>{E(A.BLOCK_INTRO)}</p><p>{E(A.BLOCK_KT)}</p>"
-                '<p><b>Haltet das Handy über das Blatt auf Seite 58 im Buch.</b> Das Blatt soll den Rahmen füllen. Viel Licht, kein Schatten.</p>'
+                '<p><b>Haltet das Handy über das Blatt auf Seite 60 im Buch.</b> Das Blatt soll den Rahmen füllen. Viel Licht, kein Schatten.</p>'
                 '<div class="hrow"><button type="button" id="scStart">📷 Scanner starten</button>'
                 '<label class="btnlike ghost" for="scFile">🖼️ Foto hochladen</label><input id="scFile" type="file" accept="image/*" capture="environment" hidden></div>'
                 '<div id="scBox" hidden class="scanwrap"><video id="scVid" playsinline muted></video><canvas id="scCv"></canvas>'
@@ -223,7 +223,7 @@ JS = r'''<script>
     if(G&&G.sealed(3)){ m.className="msg"; m.textContent="Akt 3 ist schon versiegelt."; return }
     for(var i=0;i<3;i++){ if(a[i]!==RIGHT[i]){ if(G) G.wrong(3); m.className="msg bad"; m.textContent="Hauptkommissarin Wendland schüttelt den Kopf. "+WRONG[i]+" (−2 Punkte)"; return } }
     if(G) G.right(3);
-    m.className="msg ok"; m.textContent='''+json.dumps(A.RIGHT_MSG.replace("Lest jetzt die Auflösung von Akt 3 im Buch.", "Bevor ihr die Auflösung lest: Jeder versiegelt jetzt unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Dann geht es im Buch auf Seite 74 weiter."), ensure_ascii=False)+r''';
+    m.className="msg ok"; m.textContent='''+json.dumps(A.RIGHT_MSG.replace("Lest jetzt die Auflösung von Akt 3 im Buch.", "Bevor ihr die Auflösung lest: Jeder versiegelt jetzt unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Dann geht es im Buch auf Seite 76 weiter."), ensure_ascii=False)+r''';
   });
   var H='''+json.dumps([list(h) for h in A.HINTS], ensure_ascii=False)+r''', box=$("hintBox3");
   H.forEach(function(h,qi){

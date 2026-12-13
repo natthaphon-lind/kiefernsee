@@ -371,7 +371,7 @@ RULES = [
     ("Ihr seid zwei Ermittler",
      "Einer übernimmt Akte Rot, der andere Akte Blau. Zu dritt oder zu viert bildet ihr zwei Teams."),
     ("So sitzt ihr",
-     "Setzt euch gegenüber, das Buch liegt aufgeschlagen zwischen euch. Auf den Akten-Doppelseiten ab Seite 16 (im Übungsfall schon auf Seite 8 und 9) gehört die linke "
+     "Setzt euch gegenüber, das Buch liegt aufgeschlagen zwischen euch. Auf den Akten-Doppelseiten ab Seite 18 (im Übungsfall schon auf Seite 8 und 9) gehört die linke "
      "Seite Akte Rot, die rechte Seite Akte Blau. Seiten „Für beide“ lest ihr gemeinsam. Die blauen Seiten stehen für Rot auf dem Kopf – für "
      "Blau stehen sie richtig herum. So lest ihr beide gleichzeitig und blättert gemeinsam weiter."),
     ("Die goldene Regel",
@@ -384,7 +384,7 @@ RULES = [
      "Ermittlerportal ergänzt es mit Tonaufnahmen, Fotos, Videos und der Prüfung eurer Antworten. Zum Start scannt ihr "
      "den QR-Code im Brief der Kommissarin, dort steht auch das Kennwort. Danach findet ihr alles im Menü der Web-App – die QR-Codes im Buch sind nur Abkürzungen. Jeder braucht dafür sein eigenes Handy."),
     ("Vier Teile: drei Akte und das Finale",
-     "Jeder Akt endet mit drei Fragen. Einigt euch auf die Antworten und prüft sie im Portal (Seiten 27, 49 und 71). Kreuzt nur mit Bleistift an, dann könnt ihr später radieren und neu spielen. "
+     "Jeder Akt endet mit drei Fragen. Einigt euch auf die Antworten und prüft sie im Portal (Seiten 29, 51 und 73). Kreuzt nur mit Bleistift an, dann könnt ihr später radieren und neu spielen. "
      "Hängt ihr fest, helfen Hinweise in drei Stufen: kleiner Tipp, großer Tipp, Lösung. Im Finale schreibt ihr "
      "die Anklage und sitzt mit im Verhör: Bei jeder Lüge legt ihr das passende Beweisstück vor – per Aktenetikett "
      "unten rechts auf jeder Akte."),
@@ -471,7 +471,7 @@ def task_page():
                  "Euer Auftrag von Hauptkommissarin Wendland")
     y = text(ML, y, W - ML - MR,
              "So geht ihr vor: Schaut euch zuerst gemeinsam den Lageplan an. Dann blättert ihr durch die fünf "
-             "Akten-Doppelseiten (Seite 16 bis 25): links Rot, rechts Blau. Jeder liest seine Seite und erzählt, was er gefunden hat. "
+             "Akten-Doppelseiten (Seite 18 bis 27): links Rot, rechts Blau. Jeder liest seine Seite und erzählt, was er gefunden hat. "
              "Achtung: Einige Spuren sehen wichtig aus und sind es nicht. Andere sehen harmlos aus und sind "
              "der Schlüssel.", "Serif", 10.6, 15) - 6
     for (k, qq, opts) in Q:
@@ -483,7 +483,7 @@ def task_page():
         c.setFont("SansB", fs); c.drawString(ML + 80, y - 24, qq)
         y -= bh + 12
     text(ML, y - 4, W - ML - MR,
-         "Ermittelt erst, dann entscheidet: Die Antwortmöglichkeiten stehen auf Seite 27. Schlagt sie erst auf, wenn ihr eine "
+         "Ermittelt erst, dann entscheidet: Die Antwortmöglichkeiten stehen auf Seite 29. Schlagt sie erst auf, wenn ihr eine "
          "eigene Theorie habt. Dort prüft ihr eure Antworten im Ermittlerportal und versiegelt euren Verdacht. Erst danach lest ihr die Auflösung.", "SerifI", 10.4, 14.5)
     new_page()
 
@@ -929,7 +929,7 @@ def sheet_page():
 
 def section_short(a, b, cc):
     if (a, b, cc) == RIGHT:
-        return ("Richtig!", "Weiter: Seite 30")
+        return ("Richtig!", "Weiter: Seite 32")
     for k, (x, r) in enumerate(zip((a, b, cc), RIGHT), 1):
         if x != r:
             return ("Leider falsch.", f"Prüft Frage {k}")
@@ -970,7 +970,7 @@ def code_page():
     for i, t in enumerate(["Einigt euch auf je eine Antwort.",
                            "Einer von euch öffnet in der Web-App „Akt 1 lösen“ (oder scannt den Code) und wählt dieselben Antworten. Ein Handy reicht. "
                            "Bei „Leider falsch“ zeigt die Web-App, welche Frage noch nicht passt. Jeder Fehlversuch kostet 2 Punkte.",
-                           "Bei „Richtig!“ versiegelt jeder unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Erst dann geht es auf Seite 30 weiter."], 1):
+                           "Bei „Richtig!“ versiegelt jeder unter „Akt abschließen“ geheim seinen Hauptverdacht, Akte Blau übergibt per Code an Akte Rot. Erst dann geht es auf Seite 32 weiter."], 1):
         c.setFillColorRGB(1, 0.8, 0.35); c.setFont("SansB", 11); c.drawString(ML + 18, yy, f"{i}.")
         yy = text(ML + 36, yy, bw - 36 - 160, t, "Serif", 11, 15, gray=1, gap=5)
     c.setFillGray(0)
@@ -1084,19 +1084,21 @@ WG.APP = IMG + "app/"; WG.page_start(B_SELF); WG.page_play(B_SELF)   # 4 | 5
 import extra_book as EB
 EB._init(B_SELF)
 EB.uebungsfall()                   # 6 … 11
-task_page(); cast_page()           # 12 | 13
-map_page(); seat_page()            # 14 | 15
+import prolog_book as PB
+PB.build(B_SELF)                   # 12 | 13 Prolog (Doppelseite)
+task_page(); cast_page()           # 14 | 15
+map_page(); seat_page()            # 16 | 17
 for r, b in [(r1, b1), (r2, b2), (r3, b3), (r4, b4), (r5, b5)]:
-    r(); b()                       # 16 | 17 … 24 | 25
-sheet_page(); code_page()          # 26 | 27
-hints_page(); notes_page()         # 28 | 29
-solution_page()                    # 30
+    r(); b()                       # 18 | 19 … 26 | 27
+sheet_page(); code_page()          # 28 | 29
+hints_page(); notes_page()         # 30 | 31
+solution_page()                    # 32
 import akt2_book as A2B
-A2B.build(B_SELF)                  # 31 … 52
+A2B.build(B_SELF)                  # 33 … 54
 import akt3_book as A3B
-A3B.build(B_SELF)                  # 53 … 74 (mit Nebenspur Rita 66 … 69)
+A3B.build(B_SELF)                  # 55 … 76 (mit Nebenspur Rita 68 … 71)
 import finale_book as FB
-FB.build(B_SELF)                   # 75 … 100
+FB.build(B_SELF)                   # 77 … 102
 c._code = []   # nur die Verschiebung der leeren Folgeseite, keine Inhalte
 c.save()
 print("Seiten:", PAGE[0] - 1)

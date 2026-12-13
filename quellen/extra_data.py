@@ -251,7 +251,7 @@ VORSCHAU = ("„Montag, 8:10 Uhr. Ein Hotelzimmer, von innen abgeschlossen. Ein 
 VORSCHAU_NOTE = ("Euer nächster Fall wartet. Euer Dienstgrad, eure Sterne und eure Dienstnummer laufen weiter. Notiert eure "
                  "Dienstnummer hier, falls ihr das Handy wechselt.")
 
-# Epilog an die Leser (Buch S. 99) und Kontakt/Rezension (S. 100)
+# Epilog an die Leser (Buch S. 101) und Kontakt/Rezension (S. 102)
 LESER_HEAD = ("EPILOG", "Liebe Ermittlerinnen, liebe Ermittler,", "ein paar Zeilen zum Schluss")
 LESER_TEXT = (
     "ihr habt es geschafft. Zwei Akten, drei Akte, ein Verhör – und am Ende eine Wahrheit, die keiner von euch allein "
