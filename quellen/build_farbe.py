@@ -323,11 +323,47 @@ def form_table(x, y, w, rows, lw=150, size=9.6, lead=13):
     return y
 
 
-# ================= SEITE 1: Titel =================
+# ================= SEITE 1: Vorwort des Autors + Impressum =================
+VORWORT = """schön, dass ihr da seid! Bevor Kommissarin Wendland euch gleich an den Kiefernsee schickt, ein paar Zeilen von mir – ganz ohne Aktenzeichen.
+Dieses Buch ist kein Krimi zum Zurücklehnen. Ihr lest ihn nicht, ihr löst ihn. Und zwar zu zweit: Einer bekommt Akte Rot, der andere Akte Blau, und keiner von euch sieht das ganze Bild. Ihr werdet euch Protokolle vorlesen, Zeugen auf dem Handy zuhören, Fotos drehen und wenden – und irgendwann ganz sicher sein, wer es war. Wahrscheinlich zu früh. Das gehört dazu.
+Mein Tipp: Kocht euch einen Kaffee oder öffnet eine Flasche Wein, legt beide Handys griffbereit und einen Stift daneben. Plant etwa drei Stunden ein oder verteilt den Fall auf mehrere Abende. Die Akten laufen euch nicht weg. Der Täter übrigens auch nicht.
+Streit über die richtige Theorie ist ausdrücklich erlaubt. Ein heimlicher Blick auf die Seite des anderen nicht.
+Viel Spaß am Kiefernsee! Die Dauercamper erwarten euch schon – nicht alle freundlich."""
+
+IMPRESSUM = [
+    ("Titel:", "Ermittlungsfall Campingplatz – Das Krimispiel zu zweit. Fall 1: Ausverkauf am Kiefernsee"),
+    ("Autor:", "Natthaphon Lind"),
+    ("Selfpublishing über:", "Amazon Kindle Direct Publishing (KDP)"),
+]
+IMPRESSUM_TEXT = """Copyright © 2026
+Alle Rechte vorbehalten.
+Die Inhalte dieses Buches wurden mit größter Sorgfalt erstellt. Dennoch kann keine Haftung für Aktualität, Vollständigkeit oder Richtigkeit übernommen werden.
+Die Verwendung der Inhalte dieses Buches, auch auszugsweise, ist ohne ausdrückliche schriftliche Genehmigung des Autors nicht gestattet. Die in diesem Buch dargestellten Empfehlungen, Hinweise und Links dienen ausschließlich der Information. Für die Inhalte externer Seiten sind ausschließlich deren Betreiber verantwortlich.
+Stand der Informationen: Dezember 2026"""
+
+
 def title_page():
-    # neues Cover (Variante B), randlos, Format 8,5 x 11 Zoll
-    c.drawImage(IMG + "cover_v2.jpg", 0, -BLEED, W + BLEED, H + 2 * BLEED)
-    c.showPage(); PAGE[0] += 1
+    bw = W - ML - MR
+    y = H - MT - 10
+    c.setFont("SansB", 9); c.setFillColorRGB(0.45, 0.5, 0.55)
+    c.drawString(ML, y, "ERMITTLUNGSFALL CAMPINGPLATZ  ·  FALL 1: AUSVERKAUF AM KIEFERNSEE"); c.setFillGray(0)
+    y -= 34; c.setFont("SansB", 24); c.drawString(ML, y, "Bevor ihr loslegt")
+    y -= 18; c.setFont("SerifI", 11); c.setFillGray(0.3); c.drawString(ML, y, "Ein Wort vom Autor"); c.setFillGray(0)
+    y -= 34
+    c.setFont("Serif", 11.6); c.drawString(ML, y, "Liebe Ermittlerinnen, liebe Ermittler,"); y -= 25
+    y = text(ML, y, bw, VORWORT, "Serif", 11.6, 17, gap=8)
+    c.setFont("SerifBI", 18); c.drawString(ML, y - 10, "Natthaphon Lind")
+    # Impressum unten auf der Seite
+    yi = MB + 150
+    c.setStrokeColorRGB(0.12, 0.42, 0.40); c.setLineWidth(1.4); c.line(ML, yi + 30, ML + 46, yi + 30)
+    c.setFont("SansB", 11); c.drawString(ML, yi + 12, "Impressum")
+    yy = yi - 6
+    for lab, val in IMPRESSUM:
+        c.setFont("SerifB", 8.6); c.drawString(ML, yy, lab)
+        lw = c.stringWidth(lab, "SerifB", 8.6) + 4
+        c.setFont("Serif", 8.6); c.drawString(ML + lw, yy, val); yy -= 11.6
+    text(ML, yy, bw, IMPRESSUM_TEXT, "Serif", 8.6, 11.6, gap=2)
+    new_page()
 
 
 # ================= SEITE 2: Spielanleitung =================
