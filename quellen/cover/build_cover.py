@@ -257,7 +257,7 @@ for col, head, rest in USPS:
 # Hinweis: was man braucht
 y -= 6
 c.setFillColorRGB(0.85, 0.88, 0.94); c.setFont("PopM", 10)
-c.drawString(L, y, "Ihr braucht: 2 Smartphones mit Kamera und Internet und einen Stift.")
+c.drawString(L, y, "Ihr braucht: 2 Smartphones, Internet, Zettel und einen Stift.")
 
 # Autor unten links in der Leiste
 c.setFillColorRGB(1, 1, 1); c.setFont("LoraB", 13)
