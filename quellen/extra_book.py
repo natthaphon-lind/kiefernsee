@@ -344,7 +344,7 @@ def dienstbuch():
     for h, f in heads:
         c.setFont("SansB", 9.4); c.drawString(x + 6, y - 15, h); x += bw * f
     c.setFillGray(0); y -= 22
-    for r in range(8):
+    for r in range(7):
         rh = 58
         c.setStrokeGray(0.6); c.setLineWidth(0.6); c.rect(B.ML, y - rh, bw, rh, fill=0, stroke=1)
         x = B.ML
@@ -353,6 +353,17 @@ def dienstbuch():
         y -= rh
     c.setFont("SerifI", 9.6); c.setFillGray(0.4)
     c.drawString(B.ML, y - 18, "Tipp: Mit Bleistift oder Kuli – dieses Blatt darf voll werden."); c.setFillGray(0)
+    # Download-Kasten (QR auf Weiterleitung dienstbuch.html -> dienstbuch.pdf)
+    kh = 96; ky = y - 34 - kh
+    c.setFillColorRGB(0.97, 0.97, 0.95); c.setStrokeGray(0.75); c.setLineWidth(0.8)
+    c.roundRect(B.ML, ky, bw, kh, 6, fill=1, stroke=1); c.setFillGray(0)
+    q = 76; qx = B.ML + bw - q - 12; qy = ky + (kh - q) / 2
+    w = QrCodeWidget(B.PORTAL + X.DIENSTBUCH_PFAD); w.barWidth = q; w.barHeight = q; w.barBorder = 2
+    c.setFillGray(1); c.rect(qx - 2, qy - 2, q + 4, q + 4, fill=1, stroke=0); c.setFillGray(0)
+    d = Drawing(q, q); d.add(w); renderPDF.draw(d, c, qx, qy)
+    c.setFont("SansB", 12); c.drawString(B.ML + 16, ky + kh - 26, "Mehr Platz für den nächsten Fall?")
+    B.text(B.ML + 16, ky + kh - 46, bw - 130, "Scannt den Code: Dort gibt es das Dienstbuch als PDF zum Ausdrucken. "
+           "Legt das Blatt ins Buch und tragt dort jeden weiteren Fall ein.", "Serif", 10, 14)
     B.new_page()
 
 
@@ -430,7 +441,8 @@ def vorschau():
     B.text(B.ML + q + 28, y - 60, kw - q - 40, "Scannt den Code und schreibt eine ehrliche Rezension. Das dauert zwei Minuten und hilft sehr.", "Serif", 10, 14)
     x2 = B.ML + kw + gap + 16
     c.setFont("SansB", 12); c.drawString(x2, y - 28, "Etwas klappt nicht?")
-    yy = B.text(x2, y - 52, kw - 32, "Ein Rätsel hakt, die Web-App streikt oder ihr habt eine Idee für den nächsten Fall? "
+    yy = B.text(x2, y - 52, kw - 32, "Ein Rätsel hakt oder die Web-App streikt? "
                 "Schreibt mir, ich lese jede Nachricht:", "Serif", 10, 14)
     c.setFont("MonoB", 10.5); c.drawString(x2, yy - 8, X.KONTAKT_MAIL)
+    B.text(x2, yy - 34, kw - 32, "Ideen für den nächsten Fall? Tragt sie in der Web-App unter „Eure Meinung“ ein.", "SerifI", 9.6, 13.4)
     B.new_page()

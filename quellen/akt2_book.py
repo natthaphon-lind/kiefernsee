@@ -240,21 +240,10 @@ def rule(y):
 def b6():
     B.flip(); B.akte_tab("blau")
     y = B.doc_head("B-6  ·  AKTE BLAU", "Aus dem Archiv der Rezeption", "Bodengutachten von 1996 (Auszug)")
-    y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.GUTACHTEN_HEAD, "SerifI", 10.2, 14) - 8
-    bw = B.W - B.ML - B.MR - 40
-    c.setFillColorRGB(0.97, 0.95, 0.88); c.setStrokeGray(0.6)
-    rows_h = sum(max(B.lines_h(v, "Mono", 9.4, bw - 150, 13), 13) + 12 for _, v in A.GUTACHTEN) + 110
-    c.rect(B.ML, y - rows_h, bw, rows_h, fill=1, stroke=1); c.setFillGray(0)
-    c.setFont("MonoB", 10.5); c.drawCentredString(B.ML + bw / 2, y - 24, "INGENIEURBÜRO HARTWIG · SEEBRÜCK")
-    c.setFont("Mono", 8.5); c.drawCentredString(B.ML + bw / 2, y - 38, "Baugrund · Altlasten · Gewässer")
-    yy = y - 62
-    for k, v in A.GUTACHTEN:
-        c.setFont("MonoB", 9.2); c.drawString(B.ML + 16, yy, k + ":")
-        yy = B.text(B.ML + 130, yy, bw - 150, v, "Mono", 9.4, 13, gap=0) - 10
-    c.saveState(); c.translate(B.ML + bw - 210, y - rows_h + 26); c.rotate(4)
-    c.setFillColorRGB(0.35, 0.35, 0.38); c.setFont("SerifBI", 12); c.drawString(0, 0, A.GUTACHTEN_NOTE.split(": ", 1)[1])
-    c.restoreState(); c.setFillGray(0)
-    c.setFont("Sans", 8); c.setFillGray(0.4); c.drawString(B.ML, y - rows_h - 14, A.GUTACHTEN_NOTE.split(":")[0] + " (unten rechts)."); c.setFillGray(0)
+    y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, A.GUTACHTEN_HEAD, "SerifI", 10.2, 14) - 12
+    ph = y - 90; pw = ph * 1086 / 1448
+    B.photo("gutachten_karton.jpg", B.ML + 5, y - ph, pw, ph,
+            caption="Lichtbild: Karton „Vater, 1990–1999“ im Archiv der Rezeption, Sa 26.09.")
     B.new_page()
 
 

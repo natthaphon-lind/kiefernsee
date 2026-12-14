@@ -114,16 +114,9 @@ def r18():
 def b18():
     B.flip(); B.akte_tab("blau")
     y = B.doc_head("B-18  ·  AKTE BLAU", "Brandners Notizbuch", "Aus der roten Mappe")
-    y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, F.NOTIZBUCH_HEAD, "SerifI", 10, 14) - 10
-    bw = B.W - B.ML - B.MR - 40
-    bh = sum(B.lines_h(v, "SerifI", 11.4, bw - 130, 16) + 18 for _, v in F.NOTIZBUCH) + 40
-    c.setFillColorRGB(0.98, 0.97, 0.93); c.setStrokeGray(0.7); c.rect(B.ML, y - bh, bw, bh, fill=1, stroke=1)
-    c.setStrokeColorRGB(0.85, 0.35, 0.35); c.setLineWidth(0.8); c.line(B.ML + 100, y, B.ML + 100, y - bh)
-    yy = y - 30
-    for d, v in F.NOTIZBUCH:
-        B.fc(B.INK); c.setFont("SerifBI", 10.6); c.drawRightString(B.ML + 92, yy, d)
-        yy = B.text(B.ML + 112, yy, bw - 130, v, "SerifI", 11.4, 16, gap=0) - 18
-        c.setFillGray(0)
+    y = B.text(B.ML, y, B.W - B.ML - B.MR - 40, F.NOTIZBUCH_HEAD, "SerifI", 10, 14) - 12
+    ph = y - 90; pw = ph * 1086 / 1448
+    B.photo("notizbuch_brandner.jpg", B.ML + 5, y - ph, pw, ph)
     B.new_page()
 
 

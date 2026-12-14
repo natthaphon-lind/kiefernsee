@@ -672,21 +672,9 @@ SVEN = [
 def r3():
     akte_tab("rot")
     y = doc_head("R-3  ·  AKTE ROT", "Rundgangsprotokoll Sicherheitsdienst",
-                 "Kopie, handschriftlich geführt von Sven Ruppert, Nacht von Freitag auf Samstag")
-    x0, w0 = ML + 6, W - ML - MR - 36
-    c.setFillColorRGB(1, 0.98, 0.84); c.setStrokeGray(0.55); c.rect(x0, 70, w0, y - 64, fill=1, stroke=1); c.setFillGray(0)
-    c.setFont("FormB", 9); c.drawString(x0 + 12, y - 18, "SICHERHEITSDIENST RUPPERT  ·  Objekt: Camping Kiefernsee  ·  Datum: 25./26.09.")
-    c.setStrokeColorRGB(0.9, 0.45, 0.45); c.setLineWidth(0.8); c.line(x0 + 64, y - 26, x0 + 64, 70)
-    ly = y - 50; lead = 19
-    for t, e in SVEN:
-        ls = simpleSplit(e, "SerifI", 12, w0 - 90)
-        fc(INK); c.setFont("SerifB", 12); c.drawString(x0 + 14, ly, t)
-        for l in ls:
-            fc(INK); c.setFont("SerifI", 12); c.drawString(x0 + 74, ly, l)
-            c.setStrokeColorRGB(0.7, 0.8, 0.92); c.setLineWidth(0.4); c.line(x0 + 70, ly - 5, x0 + w0 - 10, ly - 5)
-            ly -= lead
-        ly -= 8
-    fc(INK); c.setFont("SerifBI", 16); c.drawString(x0 + w0 - 150, 100, "S. Ruppert"); c.setFillGray(0)
+                 "Original auf dem Klemmbrett, handschriftlich geführt von Sven Ruppert, Nacht von Freitag auf Samstag")
+    ph = y - 78; pw = ph * 1086 / 1448
+    photo("protokoll_sven.jpg", (W - pw) / 2 - 10, y - ph, pw, ph)
     new_page()
 
 
@@ -889,7 +877,7 @@ def b4():
 
 
 NOTES = [
-    (0.0, "BOOTSVERLEIH", "Tretboote „Kevin“ und „Chantal“ (neu, Kunststoff). Schlüssel an der Rezeption. "
+    (0.0, "BOOTSVERLEIH", "Tretboote „Kevin“ und „Chantal“ (neu, aus Plastik). Schlüssel an der Rezeption. "
      "Fahrten nur 9 bis 19 Uhr. Nachts sind die Boote angekettet!\n– Marco", 2),
     (1.0, "WICHTIG", "Die Holzbank am Badestrand wurde abgebaut (morsch). Am Strand gibt es jetzt nur "
      "noch Sand und Kunststoffliegen.\n– Die Platzleitung", -2),
@@ -906,7 +894,7 @@ def b5():
                  "Fotografiert am Samstag, 26.09., 8:00 Uhr")
     # Foto der Pinnwand mit den Zetteln (ein Bild, keine doppelten Zettel)
     bw0 = W - ML - MR
-    bh0 = bw0 * 939 / 1200
+    bh0 = bw0 * 1086 / 1448
     by0 = y - bh0
     photo("brett.jpg", ML, by0, bw0, bh0, border=False)
     c.setFont("Sans", 7.5); c.setFillGray(0.35)
