@@ -410,7 +410,7 @@ def rules_page():
     c.setFillColorRGB(1, 0.95, 0.80); c.setStrokeColorRGB(0.85, 0.7, 0.4); c.roundRect(ML, y - 70, W - ML - MR, 70, 4, fill=1, stroke=1)
     c.setFillGray(0); c.setFont("SansB", 10); c.drawString(ML + 12, y - 18, "Ihr braucht")
     text(ML + 12, y - 34, W - ML - MR - 24,
-         "Zwei Handys mit Kamera und Internet, einen Stift, etwas Zeit – und gern ein Getränk. Jede Akte gibt es "
+         "Zwei Smartphones, Internet, Zettel und einen Stift, etwas Zeit – und gern ein Getränk. Jede Akte gibt es "
          "auch im Ermittlerportal: Kennwort eingeben, Rot oder Blau wählen. Spuren, Notizbogen und Auflösung "
          "stehen hier im Buch.", "Serif", 9.6, 13)
     new_page()
