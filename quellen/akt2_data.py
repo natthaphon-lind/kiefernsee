@@ -163,6 +163,7 @@ STEG_SPUREN = [
     ("Spur C", "Gr. 37/38, grobes Profil mit runden Noppen (vermutlich Gartenclogs), hin bis zum Stegende und zurück – unbekannt"),
     ("Spur D", "Hundepfoten, klein, vom Ufer bis zum Stegende – vermutlich Pepper (Novas Story, 1:28)"),
     ("Spur E", "Arbeitsschuhe, Gr. 46, hin bis zur Kette und zurück, schon angetrocknet und damit älter – Marco Lenz (Abschließen gegen 18:45, abgeglichen)"),
+    ("Spur F", "Turnschuhe, Gr. 37, nur bis zur Stegmitte und zurück, sehr frisch – Nova Sommer (mit Pepper, Story 1:28, abgeglichen)"),
 ]
 SIGGI_HEAD = "Samstag, 26.09., 16:20 Uhr, Parzelle 14. Befragung durch KK Brüggemann"
 SIGGI = [

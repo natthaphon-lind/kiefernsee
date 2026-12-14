@@ -31,7 +31,7 @@ Q = [("Frage 1", "Wer war zwischen 23:50 und 0:10 Uhr am Steg?",
      ("Frage 2", "Wo steckt die rote Mappe vermutlich?",
       ["im Altkleidercontainer an der Schranke", "im Gartenzwerg Hubert in Angelikas Beet", "in Novas Van unter der Sitzbank", "im Gartenzwerg Hubert auf Herberts Grab"]),
      ("Frage 3", "Wo war Mark Böttcher um Mitternacht wirklich?",
-      ["im Büro der Rezeption, durchgehend bis nach halb eins", "nur kurz im Büro (23:58), davor und danach am Steg", "noch in der Seeklause", "bei Marco Lenz in Novas Van"])]
+      ["allein im Büro der Rezeption, rund um Mitternacht", "nur kurz im Büro (23:58), davor und danach am Steg", "noch in der Seeklause", "bei Marco Lenz in Novas Van"])]
 RIGHT = (2, 4, 1)
 WRONG = ["Frage 1 passt noch nicht. Tragt jede Person in den Zeitstrahl ein. Wer hat zwischen 23:50 und 0:10 Uhr einen Beleg, "
          "dass er woanders war – und wer nicht?",
@@ -54,7 +54,7 @@ HINTS = [
     ("Frage 3 · Böttcher",
      "Böttcher sagt nichts mehr. Aber andere haben ihn gesehen – oder eine Maschine hat ihn gebucht.",
      "Sven Ruppert war um 23:58 Uhr an der Rezeption (R-13). Die Kiosk-Kasse öffnet ihr mit der Artikelnummer vom Bon (R-15) und der Preisliste (B-16).",
-     "Antwort 1: im Büro der Rezeption, durchgehend. Sven hat ihn um 23:58 Uhr gesehen, und die Kasse bucht um 23:47, 0:04 und 0:31 Uhr Korn auf „Chef“. Für den Steg blieb keine Zeit."),
+     "Antwort 1: allein im Büro der Rezeption. Die Kasse bucht um 23:47 und 0:04 Uhr Korn auf „Chef“, dazwischen sieht Sven ihn um 23:58 Uhr (später noch einmal 0:31). Für den Steg blieb keine Zeit."),
 ]
 
 # ---------------- AKTE ROT ----------------
@@ -216,7 +216,7 @@ NOVA2 = [
 RITA2_HEAD = "Montag, 28.09., 9:15 Uhr, Parzelle 3. Befragung durch KK Brüggemann. Rita Schäfer, 59"
 RITA2 = [
     ("F", "Frau Schäfer, Sie wohnen gleich oberhalb vom Steg. Haben Sie Freitagnacht nichts gehört?"),
-    ("A", "Ohne meine Hörgeräte hör ich nur, was richtig laut ist. Der Wecker ist am Armband, der vibriert. Ich lag um halb elf im Bett. Um fünf muss ich backen."),
+    ("A", "Ohne meine Hörgeräte hör ich nur, was richtig laut ist. Der Wecker ist am Armband, der vibriert. Ich lag um halb elf im Bett. Um fünf kommt der Bäcker."),
     ("F", "Ihre Clogs?"),
     ("A", "Die hab ich seit Mittwoch nicht angehabt. Gucken Sie doch nach, die sind voller Staub."),
 ]

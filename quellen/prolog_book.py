@@ -24,7 +24,7 @@ IMG_W, IMG_H = 1536, 1024
 SCHLUSS = "Ab jetzt seid ihr dran."
 ANRUF_TITEL = "Euer Handy klingelt."
 ANRUF_TEXT = ("Ihr seid auf dem Weg zum Kiefernsee, da ruft Hauptkommissarin Wendland an. "
-              "Scannt den Code und hört gemeinsam zu. Danach blättert ihr um: Dort liegt euer erster Auftrag.")
+              "Akte Rot scannt den Code, stellt laut, und ihr hört gemeinsam zu. Danach blättert ihr um: Dort liegt euer erster Auftrag.")
 ANRUF_KLEIN = "Web-App: Anruf Wendland  ·  ca. 50 Sekunden"
 
 
