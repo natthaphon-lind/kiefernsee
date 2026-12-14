@@ -285,7 +285,7 @@ def info_bar(front, y0, labels=("2 SPIELER", "ca. 3 STUNDEN", "AB 12 JAHREN", "B
     icons = [people, clock, agebox if age else None, phone]
     gap = 26 * SS; sep = 70 * SS
     widths = [(s + gap if ic else 0) + f.getlength(t) for ic, t in zip(icons, labels)]
-    x = (W * SS - sum(widths) - sep * 3) / 2; cy = (24 + (H - 24) / 2) * SS
+    x = (W * SS - sum(widths) - sep * 3) / 2; cy = (H - 100 - 46) * SS   # Unterkante Symbole 100 px (0,33 in) über Beschnittkante = innerhalb Sicherheitsabstand
     for k, (ic, t) in enumerate(zip(icons, labels)):
         if ic:
             ic(x, cy - s / 2); x += s + gap
