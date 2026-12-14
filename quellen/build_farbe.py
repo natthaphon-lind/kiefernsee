@@ -339,6 +339,7 @@ IMPRESSUM_TEXT = """Copyright © 2026
 Alle Rechte vorbehalten.
 Die Inhalte dieses Buches wurden mit größter Sorgfalt erstellt. Dennoch kann keine Haftung für Aktualität, Vollständigkeit oder Richtigkeit übernommen werden.
 Die Verwendung der Inhalte dieses Buches, auch auszugsweise, ist ohne ausdrückliche schriftliche Genehmigung des Autors nicht gestattet. Die in diesem Buch dargestellten Empfehlungen, Hinweise und Links dienen ausschließlich der Information. Für die Inhalte externer Seiten sind ausschließlich deren Betreiber verantwortlich.
+Die Stimmen im Ermittlerportal sind KI-generiert.
 Stand der Informationen: Dezember 2026"""
 
 
