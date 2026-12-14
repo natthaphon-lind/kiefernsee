@@ -57,7 +57,7 @@ HUBERT_FUND = [
                        "gleiche Faser wie unter Brandners Fingernägeln (R-17). Ergebnis vom Dienstag, 8:15 Uhr."),
 ]
 
-NOTIZBUCH_HEAD = "Asservat 31b · Notizbuch von Holger Brandner, letzte Seiten (Abschrift der Kriminaltechnik)"
+NOTIZBUCH_HEAD = "Asservat 31b · Notizbuch von Holger Brandner, letzte beschriebene Seite (Foto der Kriminaltechnik)"
 NOTIZBUCH = [
     ("12.07.", "Telefonat Böttcher. Frage nach Altlasten: „Nein, nichts. Sauberer Boden.“ Schriftlich bestätigen lassen! → Mail kam."),
     ("10.09.", "Sparkasse Seebrück drängt Böttcher. Der MUSS verkaufen. Gut für uns."),
@@ -163,7 +163,7 @@ AUFLOESUNG = [
      "Ob das als Totschlag gilt, entscheidet das Gericht. Gemordet hat sie nicht: Sie wollte Brandner abschrecken, nicht töten."),
     ("Mark Böttcher",
      "Er wusste seit März von den Fässern und hat Brandner schriftlich belogen. Gegen ihn ermitteln jetzt das Betrugsdezernat und die "
-     "Untere Wasserbehörde. Der Verkauf ist geplatzt, der Platz kommt unter Zwangsverwaltung."),
+     "Untere Wasserbehörde. Einen Verkauf gibt es nicht mehr, der Platz kommt unter Zwangsverwaltung."),
     ("Marco Lenz",
      "Er hat gelogen, um seinen Job zu retten. Den Job hat er trotzdem verloren – und Nova Sommer gewonnen. Die beiden sind mit dem Van Richtung Ostsee."),
     ("Der Kiefernsee",

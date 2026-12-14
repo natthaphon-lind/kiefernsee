@@ -168,8 +168,8 @@ ZEITUNG_TEXT = (
     "Erste Kriminalhauptkommissarin Jutta Wendland. Die beiden seien für eine Beförderung vorgeschlagen. Namen nannte sie nicht.")
 ZEITUNG_BOX_TITLE = "Altöl im Schilf: Betreiber unter Verdacht"
 ZEITUNG_BOX = ("Bei den Ermittlungen fanden Taucher alte Ölfässer im Schilf. Gegen den Platzbetreiber ermittelt das "
-               "Betrugsdezernat: Er soll von den Fässern gewusst und es dem Käufer verschwiegen haben. Der Verkauf ist "
-               "geplatzt. Die Dauercamper dürfen vorerst bleiben.")
+               "Betrugsdezernat: Er soll von den Fässern gewusst und es dem Investor verschwiegen haben. Auf dem Platz "
+               "atmen die Dauercamper erst einmal auf, auch wenn der Grund dafür ein trauriger ist.")
 ZEITUNG_KURZ = [("Wetter", "Sonntag sonnig, 17 Grad, schwacher Wind aus Südwest."),
                 ("Kleingärten", "Gartenzwerg Gustav ist von seiner Weltreise zurück. Die Klasse 5b sagt Danke."),
                 ("Seeklause", "Ab Montag Winterpause. Wirt Kalle Strunk: „Bis April, Leute!“")]
@@ -270,4 +270,5 @@ BAND2_TEXT = (
     "Geschichte – und jede lügt an einer anderen Stelle.\n"
     "„Ihr kennt das Prinzip“, sagt Wendland. „Rot und Blau. Diesmal ist die Spur nur ein bisschen kälter.“")
 KONTAKT_MAIL = "ermittlungsfall@icloud.com"
+DIENSTBUCH_PFAD = "dienstbuch.html"     # Weiterleitung auf dienstbuch.pdf (Ausdruck)
 REZENSION_PFAD = "rezension.html"       # Weiterleitung auf GitHub Pages, Ziel nach Veröffentlichung eintragen
